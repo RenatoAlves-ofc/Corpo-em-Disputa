@@ -79,7 +79,7 @@ export default function HomePageClientContent() {
     title: t(feature.titleKey),
     icon: feature.icon,
     description: t(feature.descriptionKey)
-  })), [t, language]); // Add language to dependencies to re-translate titles if language changes during tour (unlikely but good practice)
+  })), [t, language]);
 
   const handleStartTour = () => {
     setCurrentHighlightIndex(0);
@@ -144,7 +144,7 @@ export default function HomePageClientContent() {
 
   return (
     <>
-      <SectionContainer className="pt-16 pb-10 md:pt-24 md:pb-16 text-center bg-background dark:bg-card">
+      <SectionContainer className="pt-16 pb-10 md:pt-24 md:pb-16 text-center bg-card dark:bg-background">
         <AnimatedScrollWrapper animation="translate-y-up">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl text-foreground">
             {t('homePage.hero.title')}
@@ -196,7 +196,7 @@ export default function HomePageClientContent() {
         </div>
       </SectionContainer>
 
-      <SectionContainer className="bg-background dark:bg-card">
+      <SectionContainer className="bg-card dark:bg-background">
          <AnimatedScrollWrapper animation="fade-in">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">

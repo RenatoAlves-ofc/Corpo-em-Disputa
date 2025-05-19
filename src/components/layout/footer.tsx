@@ -28,7 +28,9 @@ export default function Footer() {
 
   useEffect(() => {
     setIsClient(true);
-    setCurrentUrl(window.location.href);
+    if (typeof window !== "undefined") {
+      setCurrentUrl(window.location.href);
+    }
   }, []);
   
   const handleCopyLink = async () => {
@@ -157,7 +159,7 @@ export default function Footer() {
                             aria-label="Ampliar QR Code"
                           >
                             <Image
-                              src={`https://placehold.co/150x150.png?text=${encodeURIComponent('QR ' + (new URL(currentUrl).pathname.substring(0,10) || "/"))}`}
+                              src={`https://placehold.co/150x150.png?text=${encodeURIComponent(isClient ? new URL(currentUrl).pathname.substring(0,10) || "/" : "...")}`}
                               alt="QR Code (clique para ampliar)"
                               width={150}
                               height={150}
@@ -180,7 +182,7 @@ export default function Footer() {
 
       {isClient && currentUrl && (
         <Dialog open={isQrDialogOpen} onOpenChange={setIsQrDialogOpen}>
-          <DialogContent className="sm:max-w-xs p-4">
+          <DialogContent className="sm:max-w-xs p-4" hideCloseButton={true}>
             <DialogHeader className="mb-2">
               <DialogTitle className="text-center">QR Code da Página</DialogTitle>
               <DialogDescription className="text-center">
@@ -189,7 +191,7 @@ export default function Footer() {
             </DialogHeader>
             <div className="flex justify-center py-2">
                 <Image
-                  src={`https://placehold.co/250x250.png?text=${encodeURIComponent('QR ' + (new URL(currentUrl).pathname || "/"))}`}
+                  src={`https://placehold.co/250x250.png?text=${encodeURIComponent(isClient ? new URL(currentUrl).pathname || "/" : "...")}`}
                   alt="QR Code ampliado"
                   width={250}
                   height={250}
@@ -203,4 +205,3 @@ export default function Footer() {
     </footer>
   );
 }
-

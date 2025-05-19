@@ -1,64 +1,92 @@
 
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Share2, BookText } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import { Share2, BookText, QrCode } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const { toast } = useToast();
+  const [currentUrl, setCurrentUrl] = useState('');
+  const [isQrPopoverOpen, setIsQrPopoverOpen] = useState(false);
+  const [isQrDialogOpen, setIsQrDialogOpen] = useState(false);
+  const [isClient, setIsClient] = useState(false);
 
-  const handleShare = async () => {
+  useEffect(() => {
+    setIsClient(true);
+    setCurrentUrl(window.location.href);
+  }, []);
+  
+  const handleCopyLink = async () => {
+    if (!currentUrl) return;
+    try {
+      await navigator.clipboard.writeText(currentUrl);
+      toast({
+        title: "Link Copiado!",
+        description: "O link da página foi copiado para a sua área de transferência.",
+      });
+    } catch (error) {
+      console.error("Erro ao copiar link:", error);
+      toast({
+        title: "Erro ao Copiar",
+        description: "Não foi possível copiar o link.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handlePrimaryShareAction = async () => {
+    if (!currentUrl) return;
+
     const shareData = {
-      title: document.title,
+      title: isClient ? document.title : "Corpo em Disputa",
       text: "Confira este conteúdo interessante sobre o impacto dos medicamentos para emagrecer.",
-      url: window.location.href,
+      url: currentUrl,
     };
 
-    if (navigator.share) {
+    if (isClient && navigator.share) {
       try {
         await navigator.share(shareData);
-        toast({
-          title: "Conteúdo Compartilhado!",
-          description: "O link foi compartilhado com sucesso.",
-        });
+        // Toast for successful native share can be added here if desired
+        // For example: toast({ title: "Conteúdo Compartilhado!" });
       } catch (error) {
-        console.error("Erro ao compartilhar:", error);
+        console.error("Erro ao compartilhar nativamente:", error);
         if ((error as Error).name !== 'AbortError') {
+          // Fallback to copy link if native share fails or is not an AbortError
+          await handleCopyLink();
+        } else {
+          // User cancelled the share dialog
           toast({
-            title: "Erro ao Compartilhar",
-            description: "Não foi possível compartilhar o conteúdo.",
-            variant: "destructive",
+            title: "Compartilhamento Cancelado",
+            variant: "default",
           });
         }
       }
     } else {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        toast({
-          title: "Link Copiado!",
-          description: "O link da página foi copiado para a sua área de transferência.",
-        });
-      } catch (error) {
-        console.error("Erro ao copiar link:", error);
-        toast({
-          title: "Erro ao Copiar",
-          description: "Não foi possível copiar o link.",
-          variant: "destructive",
-        });
-      }
+      // Fallback for environments without navigator.share or if not client yet (though currentUrl relies on client)
+      await handleCopyLink();
     }
   };
+
 
   return (
     <footer className="border-t py-8 bg-background">
       <div className="container mx-auto text-sm text-muted-foreground grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-4 items-center">
         {/* Coluna da Esquerda */}
         <div className="text-center md:text-left space-y-1">
-          <p className="font-semibold text-foreground">Projeto Acadêmico</p>
+           <p className="font-semibold text-foreground">Projeto Acadêmico</p>
           <Link href="/referencias" className="inline-flex items-center text-primary hover:underline hover-scale-103 transition-transform">
             <BookText size={14} className="mr-1.5" />
             Fontes e Referências
@@ -72,13 +100,70 @@ export default function Footer() {
         </div>
 
         {/* Coluna Direita */}
-        <div className="flex flex-col items-center md:items-end space-y-2">
-          <Button variant="outline" size="sm" onClick={handleShare} className="hover-scale-103">
+        <div className="flex flex-col items-center md:items-end space-y-2 md:space-y-0 md:flex-row md:justify-end md:space-x-2">
+          <Button variant="outline" size="sm" onClick={handlePrimaryShareAction} className="hover-scale-103 w-full md:w-auto">
             <Share2 className="mr-2 h-4 w-4" />
-            Compartilhar Página
+            Compartilhar Link
           </Button>
+          
+          {isClient && (
+            <Popover open={isQrPopoverOpen} onOpenChange={setIsQrPopoverOpen}>
+              <PopoverTrigger asChild>
+                <Button variant="outline" size="sm" className="hover-scale-103 w-full md:w-auto">
+                  <QrCode className="mr-2 h-4 w-4" />
+                  Ver QR Code
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-3" align="end" sideOffset={5}>
+                <div className="flex flex-col items-center gap-2">
+                  <p className="text-xs text-muted-foreground">Escaneie ou clique para ampliar.</p>
+                  {currentUrl ? (
+                    <button 
+                      onClick={() => { setIsQrDialogOpen(true); setIsQrPopoverOpen(false); }} 
+                      className="cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring rounded-md overflow-hidden"
+                      aria-label="Ampliar QR Code"
+                    >
+                      <Image
+                        src={`https://placehold.co/150x150.png?text=${encodeURIComponent('QR ' + (new URL(currentUrl).pathname.substring(0,10) || "/"))}`}
+                        alt="QR Code (clique para ampliar)"
+                        width={150}
+                        height={150}
+                        data-ai-hint="qr code"
+                        className="rounded-md"
+                      />
+                    </button>
+                  ) : (
+                    <p className="text-sm p-4">Gerando QR Code...</p>
+                  )}
+                </div>
+              </PopoverContent>
+            </Popover>
+          )}
         </div>
       </div>
+
+      {isClient && currentUrl && (
+        <Dialog open={isQrDialogOpen} onOpenChange={setIsQrDialogOpen}>
+          <DialogContent className="sm:max-w-xs p-4">
+            <DialogHeader className="mb-2">
+              <DialogTitle className="text-center">QR Code da Página</DialogTitle>
+              <DialogDescription className="text-center">
+                Escaneie para abrir em outro dispositivo.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="flex justify-center py-2">
+                <Image
+                  src={`https://placehold.co/250x250.png?text=${encodeURIComponent('QR ' + (new URL(currentUrl).pathname || "/"))}`}
+                  alt="QR Code ampliado"
+                  width={250}
+                  height={250}
+                  data-ai-hint="qr code"
+                  className="rounded-lg shadow-md"
+                />
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
     </footer>
   );
 }

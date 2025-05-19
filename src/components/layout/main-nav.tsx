@@ -107,7 +107,7 @@ function ZoomController() {
           onChange={handleInputChange}
           onBlur={handleInputBlur}
           onKeyDown={handleInputKeyDown}
-          className="w-16 h-7 px-1 text-center text-xs tabular-nums"
+          className="w-16 h-7 px-1 text-center text-xs tabular-nums bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
           min="75"
           max="125"
           aria-label="Nível de zoom em porcentagem"

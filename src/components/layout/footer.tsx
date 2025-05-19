@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
+// import Link from "next/link"; // Replaced by DelayedLink
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -16,6 +16,7 @@ import {
 import { Share2, BookText, QrCode, Link as LinkIcon } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/language-context";
+import { DelayedLink } from "@/components/shared/delayed-link"; // Import DelayedLink
 
 export default function Footer() {
   const { t } = useLanguage();
@@ -57,8 +58,8 @@ export default function Footer() {
     if (!currentUrl) return;
 
     const shareData = {
-      title: isClient ? document.title : t('pageTitle'), // Assumes pageTitle is a general key
-      text: t('pageDescription'), // Assumes pageDescription is a general key
+      title: isClient ? document.title : t('pageTitle'), 
+      text: t('pageDescription'), 
       url: currentUrl,
     };
 
@@ -102,10 +103,10 @@ export default function Footer() {
     <footer className="border-t py-8 bg-background">
       <div className="container mx-auto text-sm text-muted-foreground grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-4 items-center">
         <div className="text-center md:text-left space-y-1">
-          <Link href="/referencias" className="inline-flex items-center text-primary hover:underline hover-scale-103 transition-transform">
+          <DelayedLink href="/referencias" className="inline-flex items-center text-primary hover:underline hover-scale-103 transition-transform"> {/* Use DelayedLink */}
             <BookText size={14} className="mr-1.5" />
             {t('footer.sourcesLink')}
-          </Link>
+          </DelayedLink>
         </div>
 
         <div className="text-center space-y-1">
@@ -201,5 +202,3 @@ export default function Footer() {
     </footer>
   );
 }
-
-    

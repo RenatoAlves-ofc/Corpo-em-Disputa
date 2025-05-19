@@ -1,7 +1,6 @@
 
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Leaf, ZoomIn, ZoomOut, Menu, Languages } from "lucide-react";
 import { ThemeToggleButton } from "@/components/theme/theme-toggle-button";
@@ -13,6 +12,7 @@ import { Slider } from "@/components/ui/slider";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/language-context"; 
+import { DelayedLink } from "@/components/shared/delayed-link"; // Import DelayedLink
 
 type NavItemConfig = {
   href: string;
@@ -49,7 +49,7 @@ function ZoomController() {
     }
     return () => {
       if (isClient) {
-        document.body.style.zoom = '100%'; // Reset zoom on component unmount
+        document.body.style.zoom = '100%'; 
       }
     };
   }, [zoomLevel, isClient]);
@@ -91,10 +91,15 @@ function ZoomController() {
     updateZoom(zoomLevel + 1);
   };
 
+  const translatedDecreaseAriaLabel = t('zoomController.decreaseAriaLabel') || "Diminuir zoom";
+  const translatedIncreaseAriaLabel = t('zoomController.increaseAriaLabel') || "Aumentar zoom";
+  const translatedInputAriaLabel = t('zoomController.inputAriaLabel') || "Porcentagem do zoom";
+  const translatedTitle = t('zoomController.title', { zoomLevel: zoomLevel.toString() }) || `Controlador de Zoom: ${zoomLevel}%`;
+
+
   if (!isClient) {
-    // Placeholder for SSR to avoid layout shift and hydration errors
     return (
-      <div className="flex flex-col items-center gap-1 w-auto" title={t('zoomController.title', { zoomLevel: 100 })}>
+      <div className="flex flex-col items-center gap-1 w-auto" title={translatedTitle}>
         <div className="flex items-center gap-1 mt-0.5">
           <div className="w-16 h-7 px-1 text-center text-xs tabular-nums bg-transparent"/>
           <span className="text-xs text-muted-foreground">%</span>
@@ -109,24 +114,9 @@ function ZoomController() {
   }
 
   return (
-    <div className="flex flex-col items-center gap-0.5 w-auto" title={t('zoomController.title', { zoomLevel: zoomLevel.toString() })}>
-      <div className="flex items-center gap-1">
-        <Input
-          id="zoom-percentage-label"
-          type="number"
-          value={inputValue}
-          onChange={handleInputChange}
-          onBlur={handleInputBlur}
-          onKeyDown={handleInputKeyDown}
-          className="w-14 h-7 px-1 text-center text-xs tabular-nums bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
-          min="75"
-          max="125"
-          aria-label={t('zoomController.inputAriaLabel')}
-        />
-        <span className="text-xs text-muted-foreground">%</span>
-      </div>
+    <div className="flex flex-col items-center gap-0.5 w-auto" title={translatedTitle}>
        <div className="flex items-center gap-1">
-        <Button variant="ghost" size="icon" onClick={decreaseZoom} className="h-7 w-7" aria-label={t('zoomController.decreaseAriaLabel')}>
+        <Button variant="ghost" size="icon" onClick={decreaseZoom} className="h-7 w-7" aria-label={translatedDecreaseAriaLabel}>
           <ZoomOut className="h-4 w-4" />
         </Button>
         <Slider
@@ -138,9 +128,24 @@ function ZoomController() {
           onValueChange={handleSliderChange}
           aria-labelledby="zoom-percentage-label"
         />
-        <Button variant="ghost" size="icon" onClick={increaseZoom} className="h-7 w-7" aria-label={t('zoomController.increaseAriaLabel')}>
+        <Button variant="ghost" size="icon" onClick={increaseZoom} className="h-7 w-7" aria-label={translatedIncreaseAriaLabel}>
           <ZoomIn className="h-4 w-4" />
         </Button>
+      </div>
+      <div className="flex items-center gap-1">
+        <Input
+          id="zoom-percentage-label"
+          type="number"
+          value={inputValue}
+          onChange={handleInputChange}
+          onBlur={handleInputBlur}
+          onKeyDown={handleInputKeyDown}
+          className="w-14 h-7 px-1 text-center text-xs tabular-nums bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
+          min="75"
+          max="125"
+          aria-label={translatedInputAriaLabel}
+        />
+        <span className="text-xs text-muted-foreground">%</span>
       </div>
     </div>
   );
@@ -162,7 +167,7 @@ export default function MainNav() {
   };
 
   const NavLink = ({ href, labelKey }: { href: string; labelKey: string }) => (
-    <Link
+    <DelayedLink // Use DelayedLink
       href={href}
       className={cn(
         "text-sm font-medium transition-colors hover:text-primary",
@@ -172,16 +177,16 @@ export default function MainNav() {
       aria-current={pathname === href ? "page" : undefined}
     >
       {t(labelKey)}
-    </Link>
+    </DelayedLink>
   );
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
-        <Link href="/" className="flex items-center gap-2" onClick={() => setIsSheetOpen(false)}>
+        <DelayedLink href="/" className="flex items-center gap-2" onClick={() => setIsSheetOpen(false)}> {/* Use DelayedLink */}
           <Leaf className="h-6 w-6 text-primary" />
           <span className="font-bold text-lg">{t('siteTitle')}</span>
-        </Link>
+        </DelayedLink>
 
         <nav className="hidden md:flex items-center space-x-4 lg:space-x-6">
           {navItemConfigs.map((item) => (
@@ -213,10 +218,10 @@ export default function MainNav() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[280px] sm:w-[320px]">
               <div className="flex flex-col space-y-4 p-4">
-                <Link href="/" className="flex items-center gap-2 mb-3" onClick={() => setIsSheetOpen(false)}>
+                <DelayedLink href="/" className="flex items-center gap-2 mb-3" onClick={() => setIsSheetOpen(false)}> {/* Use DelayedLink */}
                   <Leaf className="h-7 w-7 text-primary" />
                   <span className="font-bold text-xl">{t('siteTitle')}</span>
-                </Link>
+                </DelayedLink>
                 <nav className="flex flex-col space-y-3">
                   {navItemConfigs.map((item) => (
                     <NavLink key={item.href} href={item.href} labelKey={item.labelKey} />

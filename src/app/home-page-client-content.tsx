@@ -2,7 +2,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+// import Link from "next/link"; // Replaced by DelayedLink
 import { ArrowRight, FlaskConical, MonitorSmartphone, BarChart3, BookOpenText, FileQuestion, GalleryVerticalEnd } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,6 +10,7 @@ import { SectionContainer } from "@/components/shared/section-container";
 import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
 import { useLanguage } from "@/contexts/language-context";
 import { useEffect } from "react";
+import { DelayedLink } from "@/components/shared/delayed-link"; // Import DelayedLink
 
 interface FeatureConfig {
   icon: JSX.Element;
@@ -87,9 +88,9 @@ export default function HomePageClientContent() {
         </AnimatedScrollWrapper>
         <AnimatedScrollWrapper animation="fade-in" delay={0.2}>
           <Button asChild size="lg" className="mt-10 hover-scale-103">
-            <Link href="/medicamentos">
+            <DelayedLink href="/medicamentos"> {/* Use DelayedLink */}
               {t('homePage.hero.ctaButton')} <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
+            </DelayedLink>
           </Button>
         </AnimatedScrollWrapper>
       </SectionContainer>
@@ -117,9 +118,9 @@ export default function HomePageClientContent() {
                 </CardContent>
                 <div className="p-6 pt-0">
                   <Button asChild variant="outline" className="w-full hover-scale-103">
-                    <Link href={feature.href}>
+                    <DelayedLink href={feature.href}> {/* Use DelayedLink */}
                       {t('homePage.featureButton')} <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
+                    </DelayedLink>
                   </Button>
                 </div>
               </Card>
@@ -151,5 +152,3 @@ export default function HomePageClientContent() {
     </>
   );
 }
-
-    

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, FileText, MessageSquareText, Pill, Tv } from "lucide-react";
+import { ArrowRight, FlaskConical, MonitorSmartphone, BarChart3, LibraryBig } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { SectionContainer } from "@/components/shared/section-container";
@@ -8,39 +8,32 @@ import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wra
 
 const features = [
   {
-    icon: <Pill className="w-8 h-8 mb-4 text-primary" />,
+    icon: <FlaskConical className="w-10 h-10 mb-4 text-primary" />,
     title: "Medicamentos Sob Lupa",
-    description: "Explore os tipos, riscos e regulamentações de medicamentos para emagrecer.",
+    description: "Explore os tipos, riscos e regulações dos medicamentos usados para emagrecer.",
     href: "/medicamentos",
-    aiHint: "pills medication"
+    aiHint: "science lab"
   },
   {
-    icon: <Tv className="w-8 h-8 mb-4 text-primary" />,
+    icon: <MonitorSmartphone className="w-10 h-10 mb-4 text-primary" />,
     title: "Mídia e Padrões Estéticos",
-    description: "Analise a influência da mídia e redes sociais na percepção corporal.",
+    description: "Entenda como a mídia e as redes sociais influenciam a percepção do corpo e a busca por medicamentos.",
     href: "/midia-e-estetica",
-    aiHint: "social media"
+    aiHint: "social media influencer"
   },
   {
-    icon: <MessageSquareText className="w-8 h-8 mb-4 text-primary" />,
-    title: "Depoimentos Reais",
-    description: "Leia relatos de quem vivenciou o uso desses medicamentos.",
-    href: "/depoimentos",
-    aiHint: "people talking"
-  },
-  {
-    icon: <FileText className="w-8 h-8 mb-4 text-primary" />,
+    icon: <BarChart3 className="w-10 h-10 mb-4 text-primary" />,
     title: "Dados e Evidências",
-    description: "Acesse estatísticas e estudos científicos sobre o tema.",
+    description: "Veja o que dizem as pesquisas científicas e os números mais recentes sobre o tema.",
     href: "/dados-reais",
-    aiHint: "charts data"
+    aiHint: "scientific charts"
   },
   {
-    icon: <BookOpen className="w-8 h-8 mb-4 text-primary" />,
+    icon: <LibraryBig className="w-10 h-10 mb-4 text-primary" />,
     title: "Fontes e Referências",
-    description: "Consulte as fontes que embasam nosso conteúdo.",
+    description: "Consulte as bases que sustentam nosso conteúdo.",
     href: "/referencias",
-    aiHint: "books library"
+    aiHint: "books knowledge"
   },
 ];
 
@@ -73,19 +66,19 @@ export default function HomePage() {
             Navegue Pelas Seções
           </h2>
         </AnimatedScrollWrapper>
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           {features.map((feature, index) => (
             <AnimatedScrollWrapper 
               key={feature.title} 
               animation="fade-in" 
-              delay={0.1 * (index % 3)} // Stagger animation for rows
+              delay={0.1 * (index % 2)} // Stagger animation for 2 columns
             >
               <Card className="h-full flex flex-col hover:shadow-xl transition-shadow duration-300 group-hover-scale-102">
-                <CardHeader>
+                <CardHeader className="items-center text-center md:items-start md:text-left">
                   {feature.icon}
                   <CardTitle className="text-xl">{feature.title}</CardTitle>
                 </CardHeader>
-                <CardContent className="flex-grow">
+                <CardContent className="flex-grow text-center md:text-left">
                   <CardDescription>{feature.description}</CardDescription>
                 </CardContent>
                 <div className="p-6 pt-0">
@@ -112,11 +105,11 @@ export default function HomePage() {
           </p>
            <Image 
             src="https://i.ibb.co/1f6Zn4By/corpo-em-disputa.png" 
-            alt="Imagem representando o conceito de 'Corpo em Disputa'" 
+            alt="Imagem conceitual abstrata representando a complexidade do corpo e saúde" 
             width={400} 
             height={400}
             className="mt-8 rounded-lg shadow-lg mx-auto group-hover-scale-102"
-            data-ai-hint="conceptual health"
+            data-ai-hint="conceptual health diversity"
           />
         </div>
          </AnimatedScrollWrapper>

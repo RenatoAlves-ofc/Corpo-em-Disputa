@@ -69,12 +69,14 @@ export default function Footer() {
           console.log("Ação de compartilhar cancelada pelo usuário.");
           toast({
             title: "Compartilhamento Cancelado",
+            description: "A ação de compartilhar foi cancelada.",
+            variant: "default"
           });
         } else if (err.name === 'NotAllowedError') {
           console.warn("Permissão para Web Share API negada. Recorrendo à cópia do link.", err);
           toast({
             title: "Compartilhamento Indisponível",
-            description: "Não foi possível usar o compartilhamento nativo. O link será copiado.",
+            description: "Não foi possível usar o compartilhamento nativo. O link da página foi copiado.",
             variant: "default", 
           });
           await handleCopyLink(); 
@@ -82,13 +84,14 @@ export default function Footer() {
           console.error("Erro inesperado ao usar Web Share API. Recorrendo à cópia do link.", err);
           toast({
             title: "Erro ao Compartilhar",
-            description: "Ocorreu um erro. O link será copiado como alternativa.",
+            description: "Ocorreu um erro ao tentar compartilhar. O link da página foi copiado como alternativa.",
             variant: "destructive",
           });
           await handleCopyLink(); 
         }
       }
     } else {
+      // Fallback para copiar o link se navigator.share não estiver disponível
       await handleCopyLink();
     }
   };
@@ -104,9 +107,10 @@ export default function Footer() {
           </Link>
         </div>
 
-        <div className="text-center">
-          <p>&copy; {currentYear} Corpo em Disputa.</p>
-          <p>Todos os direitos reservados.</p>
+        <div className="text-center space-y-1">
+          <p>&copy; {currentYear} Corpo em Disputa. Todos os direitos reservados.</p>
+          <p className="text-xs">Conteúdo atualizado em {currentYear}.</p>
+          <p className="text-xs">Política de Uso (Conteúdo Educacional)</p>
         </div>
 
         <div className="flex flex-col items-center md:items-end">

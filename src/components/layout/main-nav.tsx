@@ -3,15 +3,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Leaf, ZoomIn, ZoomOut } from "lucide-react";
+import { Leaf, ZoomIn, ZoomOut, Menu, Languages } from "lucide-react"; // Adicionado Languages
 import { ThemeToggleButton } from "@/components/theme/theme-toggle-button";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu } from "lucide-react";
 import React, { useState, useEffect } from "react";
 import { Slider } from "@/components/ui/slider";
 import { Input } from "@/components/ui/input";
+import { useToast } from "@/hooks/use-toast"; // Adicionado useToast
 
 const navItems = [
   { href: "/", label: "Início" },
@@ -30,8 +30,13 @@ function ZoomController() {
 
   useEffect(() => {
     setIsClient(true);
-    setInputValue(zoomLevel.toString());
+    // Initialize inputValue with zoomLevel when client is ready
+    // and ensure it's done only once or when zoomLevel truly changes from external source
   }, []);
+
+  useEffect(() => {
+    setInputValue(zoomLevel.toString());
+  }, [zoomLevel]);
 
   useEffect(() => {
     if (isClient) {
@@ -47,7 +52,6 @@ function ZoomController() {
   const updateZoom = (newZoom: number) => {
     const clampedZoom = Math.max(75, Math.min(125, newZoom));
     setZoomLevel(clampedZoom);
-    setInputValue(clampedZoom.toString());
   };
 
   const handleSliderChange = (value: number[]) => {
@@ -63,14 +67,14 @@ function ZoomController() {
     if (!isNaN(parsedValue)) {
       updateZoom(parsedValue);
     } else {
-      setInputValue(zoomLevel.toString());
+      setInputValue(zoomLevel.toString()); // Reset to current valid zoom level if input is invalid
     }
   };
   
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       handleInputBlur();
-      e.currentTarget.blur();
+      (e.target as HTMLInputElement).blur(); // Remove focus from input
     }
   };
 
@@ -84,15 +88,15 @@ function ZoomController() {
 
   if (!isClient) {
     return (
-      <div className="flex flex-col items-center gap-1 w-[180px] md:w-[200px]" title="Controlar zoom da página">
-        <div className="flex items-center gap-1 h-7">
-          <div className="w-12 h-full bg-muted rounded-md animate-pulse" />
-          <span className="text-xs text-muted-foreground">%</span>
-        </div>
+      <div className="flex flex-col items-center gap-2 w-[180px] md:w-[200px]" title="Controlar zoom da página">
         <div className="flex items-center gap-2 h-7 w-full">
           <div className="h-full w-7 bg-muted rounded-md animate-pulse" />
           <div className="w-[100px] md:w-[120px] h-2 bg-muted rounded-full animate-pulse" />
           <div className="h-full w-7 bg-muted rounded-md animate-pulse" />
+        </div>
+        <div className="flex items-center gap-1 h-7 mt-1">
+          <div className="w-12 h-full bg-muted rounded-md animate-pulse" />
+          <span className="text-xs text-muted-foreground">%</span>
         </div>
       </div>
     );
@@ -100,20 +104,6 @@ function ZoomController() {
 
   return (
     <div className="flex flex-col items-center gap-1 w-auto" title={`Zoom da página: ${zoomLevel}%`}>
-      <div className="flex items-center gap-1">
-        <Input
-          type="number"
-          value={inputValue}
-          onChange={handleInputChange}
-          onBlur={handleInputBlur}
-          onKeyDown={handleInputKeyDown}
-          className="w-16 h-7 px-1 text-center text-xs tabular-nums bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
-          min="75"
-          max="125"
-          aria-label="Nível de zoom em porcentagem"
-        />
-        <span className="text-xs text-muted-foreground">%</span>
-      </div>
       <div className="flex items-center gap-2">
         <Button variant="ghost" size="icon" onClick={decreaseZoom} className="h-7 w-7" aria-label="Diminuir zoom">
           <ZoomOut className="h-4 w-4" />
@@ -131,6 +121,21 @@ function ZoomController() {
           <ZoomIn className="h-4 w-4" />
         </Button>
       </div>
+      <div className="flex items-center gap-1 mt-1"> {/* Container for Input and % */}
+        <Input
+          id="zoom-percentage-label"
+          type="number"
+          value={inputValue}
+          onChange={handleInputChange}
+          onBlur={handleInputBlur}
+          onKeyDown={handleInputKeyDown}
+          className="w-16 h-7 px-1 text-center text-xs tabular-nums bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
+          min="75"
+          max="125"
+          aria-label="Nível de zoom em porcentagem"
+        />
+        <span className="text-xs text-muted-foreground">%</span>
+      </div>
     </div>
   );
 }
@@ -138,6 +143,17 @@ function ZoomController() {
 export default function MainNav() {
   const pathname = usePathname();
   const [isSheetOpen, setIsSheetOpen] = React.useState(false);
+  const { toast } = useToast();
+  const [currentLanguage, setCurrentLanguage] = useState<'pt' | 'en'>('pt');
+
+  const toggleLanguage = () => {
+    const newLang = currentLanguage === 'pt' ? 'en' : 'pt';
+    setCurrentLanguage(newLang);
+    toast({
+      title: "Idioma Alterado (Simulação)",
+      description: `Idioma alterado para ${newLang === 'pt' ? 'Português' : 'Inglês'}. A funcionalidade de tradução completa do conteúdo não está implementada.`,
+    });
+  };
 
   const NavLink = ({ href, label }: { href: string; label: string }) => (
     <Link
@@ -160,16 +176,25 @@ export default function MainNav() {
           <span className="font-bold text-lg">Corpo em Disputa</span>
         </Link>
 
-        <nav className="hidden md:flex items-center space-x-4 lg:space-x-6"> {/* Adjusted spacing for more items */}
+        <nav className="hidden md:flex items-center space-x-4 lg:space-x-6">
           {navItems.map((item) => (
             <NavLink key={item.href} href={item.href} label={item.label} />
           ))}
         </nav>
         
-        <div className="flex items-center gap-2 md:gap-3">
+        <div className="flex items-center gap-1 md:gap-2"> {/* Reduced gap for fitting new button */}
           <div className="hidden md:flex">
             <ZoomController />
           </div>
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            onClick={toggleLanguage} 
+            aria-label={`Alterar idioma para ${currentLanguage === 'pt' ? 'Inglês' : 'Português'}`}
+            className="hidden md:inline-flex h-9 w-9" // Standard icon button size
+          >
+            <Languages className="h-5 w-5" />
+          </Button>
           <ThemeToggleButton />
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild className="md:hidden">
@@ -190,6 +215,12 @@ export default function MainNav() {
                  <div className="pt-4 border-t border-border">
                    <ZoomController />
                  </div>
+                 <div className="pt-4 mt-4 border-t border-border">
+                    <Button variant="outline" onClick={toggleLanguage} className="w-full">
+                      <Languages className="mr-2 h-5 w-5" />
+                      Alterar para {currentLanguage === 'pt' ? 'Inglês' : 'Português'}
+                    </Button>
+                  </div>
               </div>
             </SheetContent>
           </Sheet>

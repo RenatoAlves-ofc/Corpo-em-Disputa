@@ -7,11 +7,9 @@ import { SectionContainer } from "@/components/shared/section-container";
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { AlertCircle, ShieldCheck, Info, Loader2 } from "lucide-react";
+import { AlertCircle, ShieldCheck, Info } from "lucide-react";
 import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
 import { useLanguage } from "@/contexts/language-context";
-import { generateImage, type GenerateImageInput } from "@/ai/flows/generate-image-flow";
-import { useToast } from "@/hooks/use-toast"; // Added useToast
 
 interface MedicationDisplayData {
   id: string;
@@ -19,10 +17,8 @@ interface MedicationDisplayData {
   description: string;
   risks: string[];
   regulations: string[];
-  originalImageSrc: string; 
+  originalImageSrc: string;
   aiHint: string;
-  generatedImageSrc?: string | null; 
-  isGeneratingImage?: boolean;
 }
 
 const medicationsBaseDetails = [
@@ -34,7 +30,6 @@ const medicationsBaseDetails = [
 
 export default function MedicamentosClientContent() {
   const { t, language } = useLanguage();
-  const { toast } = useToast(); // Initialized useToast
   const [medicationData, setMedicationData] = useState<MedicationDisplayData[]>([]);
 
   useEffect(() => {
@@ -58,45 +53,10 @@ export default function MedicamentosClientContent() {
         regulations,
         originalImageSrc: medBase.placeholderImage,
         aiHint: medBase.aiHint,
-        generatedImageSrc: undefined, 
-        isGeneratingImage: false,
       };
     });
     setMedicationData(initialData);
   }, [t, language]);
-
-
-  const fetchAndSetImage = async (medId: string, medName: string, hint: string) => {
-    setMedicationData(prev => prev.map(m => m.id === medId ? { ...m, isGeneratingImage: true, generatedImageSrc: null } : m));
-    try {
-      const input: GenerateImageInput = { prompt: hint };
-      const result = await generateImage(input);
-      setMedicationData(prev => prev.map(m => m.id === medId ? { ...m, generatedImageSrc: result.imageDataUri, isGeneratingImage: false } : m));
-      console.log(`Generated image data URI for '${medName}':`, result.imageDataUri);
-      toast({
-        title: t('medicamentosPage.toast.imageGeneratedTitle'),
-        description: t('medicamentosPage.toast.imageGeneratedDescription', { medicationName: medName }),
-      });
-    } catch (error) {
-      console.error(`Failed to generate image for ${medName}:`, error);
-      setMedicationData(prev => prev.map(m => m.id === medId ? { ...m, generatedImageSrc: undefined, isGeneratingImage: false } : m)); 
-      toast({
-        title: t('medicamentosPage.toast.imageErrorTitle'),
-        description: t('medicamentosPage.toast.imageErrorDescription', { medicationName: medName }),
-        variant: "destructive",
-      });
-    }
-  };
-  
-  useEffect(() => {
-    medicationData.forEach(med => {
-      if (med.generatedImageSrc === undefined && !med.isGeneratingImage && med.aiHint && med.name) { 
-        fetchAndSetImage(med.id, med.name, med.aiHint);
-      }
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [medicationData]);
-
 
   return (
     <SectionContainer>
@@ -111,20 +71,12 @@ export default function MedicamentosClientContent() {
             <Card className="h-full flex flex-col overflow-hidden hover:shadow-lg transition-shadow duration-300 group-hover-scale-102">
               <CardHeader>
                 <div className="relative w-full h-48 mb-4 rounded-md overflow-hidden bg-muted">
-                  {med.isGeneratingImage || med.generatedImageSrc === null ? (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center text-muted-foreground">
-                      <Loader2 className="w-8 h-8 animate-spin mb-2" />
-                      <p className="text-xs">{t('medicamentosPage.medicationCard.generatingImage')}</p>
-                    </div>
-                  ) : null}
                   <Image
-                    src={med.generatedImageSrc || med.originalImageSrc}
+                    src={med.originalImageSrc}
                     alt={t('medicamentosPage.medicationCard.imageAlt', { medicationName: med.name })}
                     layout="fill"
                     objectFit="cover"
                     data-ai-hint={med.aiHint}
-                    className={(med.isGeneratingImage || med.generatedImageSrc === null) ? 'opacity-30' : 'opacity-100'}
-                    unoptimized={!!med.generatedImageSrc} 
                   />
                 </div>
                 <CardTitle className="text-2xl">{med.name}</CardTitle>
@@ -174,15 +126,6 @@ export default function MedicamentosClientContent() {
         <p className="text-muted-foreground">
           {t('medicamentosPage.importantConsiderations.paragraph3')}
         </p>
-         <button 
-          onClick={() => {
-            setMedicationData(prev => prev.map(m => ({...m, generatedImageSrc: undefined, isGeneratingImage: false})))
-          }}
-          className="mt-4 text-xs text-primary underline opacity-50 hover:opacity-100"
-          aria-label={t('medicamentosPage.regenerateImagesTestButtonLabel')}
-        >
-           {t('medicamentosPage.regenerateImagesTestButton')}
-        </button>
       </AnimatedScrollWrapper>
     </SectionContainer>
   );

@@ -3,7 +3,7 @@
 
 import { SectionContainer } from "@/components/shared/section-container";
 import { PageHeader } from "@/components/shared/page-header";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BookOpenText, Info } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
@@ -51,28 +51,29 @@ export default function GlossarioClientContent() {
       )}
 
       {glossaryTerms && glossaryTerms.length > 0 ? (
-        <AnimatedScrollWrapper>
-          <h2 className="text-2xl font-semibold mb-6 text-foreground flex items-center">
-            <BookOpenText className="w-7 h-7 mr-3 text-primary" /> {t('glossarioPage.termSectionTitle')}
-          </h2>
-          <Accordion type="single" collapsible className="w-full">
+        <>
+          <AnimatedScrollWrapper>
+            <h2 className="text-2xl font-semibold mb-6 text-foreground flex items-center">
+              <BookOpenText className="w-7 h-7 mr-3 text-primary" /> {t('glossarioPage.termSectionTitle')}
+            </h2>
+          </AnimatedScrollWrapper>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
             {glossaryTerms.map((item, index) => (
               <AnimatedScrollWrapper key={item.id} delay={index * 0.1}>
-                <AccordionItem value={item.id}>
-                  <AccordionTrigger className="text-lg hover:text-primary transition-colors">
-                    {item.name}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground leading-relaxed p-4 bg-card rounded-b-md">
-                    {item.definition}
-                     <p className="mt-3 text-xs italic text-muted-foreground/80">
-                        {t('glossarioPage.termDisclaimer')}
+                <Card className="h-full flex flex-col hover:shadow-lg transition-shadow duration-300">
+                  <CardHeader>
+                    <CardTitle className="text-xl text-primary">{item.name}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex-grow">
+                    <p className="text-muted-foreground leading-relaxed">
+                      {item.definition}
                     </p>
-                  </AccordionContent>
-                </AccordionItem>
+                  </CardContent>
+                </Card>
               </AnimatedScrollWrapper>
             ))}
-          </Accordion>
-        </AnimatedScrollWrapper>
+          </div>
+        </>
       ) : (
         !pageAlert?.title && ( 
           <AnimatedScrollWrapper>

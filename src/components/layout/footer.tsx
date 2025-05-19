@@ -22,7 +22,7 @@ export default function Footer() {
   const [currentUrl, setCurrentUrl] = useState('');
   
   const [isSharePopoverOpen, setIsSharePopoverOpen] = useState(false);
-  const [isQrCodePopoverOpen, setIsQrCodePopoverOpen] = useState(false);
+  const [isQrCodePopoverOpen, setIsQrCodePopoverOpen] = useState(false); // For the nested QR popover
   const [isQrDialogOpen, setIsQrDialogOpen] = useState(false);
   const [isClient, setIsClient] = useState(false);
 
@@ -134,7 +134,7 @@ export default function Footer() {
                     size="sm"
                     onClick={() => {
                       handlePrimaryShareAction();
-                      setIsSharePopoverOpen(false);
+                      setIsSharePopoverOpen(false); // Close main popover after action
                     }}
                     className="justify-start px-2 py-1.5"
                   >
@@ -142,6 +142,7 @@ export default function Footer() {
                     Compartilhar Link
                   </Button>
 
+                  {/* Nested Popover for QR Code */}
                   <Popover open={isQrCodePopoverOpen} onOpenChange={setIsQrCodePopoverOpen}>
                     <PopoverTrigger asChild>
                        <Button variant="ghost" size="sm" className="justify-start px-2 py-1.5 w-full">
@@ -159,7 +160,7 @@ export default function Footer() {
                             aria-label="Ampliar QR Code"
                           >
                             <Image
-                              src={`https://placehold.co/150x150.png?text=${encodeURIComponent(isClient ? new URL(currentUrl).pathname.substring(0,10) || "/" : "...")}`}
+                              src={`https://placehold.co/150x150.png?text=${encodeURIComponent(isClient && currentUrl ? new URL(currentUrl).pathname.substring(0,10) || "/" : "...")}`}
                               alt="QR Code (clique para ampliar)"
                               width={150}
                               height={150}
@@ -180,9 +181,10 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* Dialog for enlarged QR Code */}
       {isClient && currentUrl && (
         <Dialog open={isQrDialogOpen} onOpenChange={setIsQrDialogOpen}>
-          <DialogContent className="sm:max-w-xs p-4" hideCloseButton={true}>
+          <DialogContent className="sm:max-w-xs p-4" hideCloseButton={true}> {/* hideCloseButton={true} é usado aqui */}
             <DialogHeader className="mb-2">
               <DialogTitle className="text-center">QR Code da Página</DialogTitle>
               <DialogDescription className="text-center">
@@ -191,7 +193,7 @@ export default function Footer() {
             </DialogHeader>
             <div className="flex justify-center py-2">
                 <Image
-                  src={`https://placehold.co/250x250.png?text=${encodeURIComponent(isClient ? new URL(currentUrl).pathname || "/" : "...")}`}
+                  src={`https://placehold.co/250x250.png?text=${encodeURIComponent(isClient && currentUrl ? new URL(currentUrl).pathname || "/" : "...")}`}
                   alt="QR Code ampliado"
                   width={250}
                   height={250}

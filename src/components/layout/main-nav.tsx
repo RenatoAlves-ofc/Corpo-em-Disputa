@@ -16,7 +16,7 @@ const navItems = [
   { href: "/midia-e-estetica", label: "Mídia e Estética" },
   { href: "/depoimentos", label: "Depoimentos" },
   { href: "/dados-reais", label: "Dados Reais" },
-  { href: "/referencias", label: "Referências" },
+  // { href: "/referencias", label: "Referências" }, // Removido
 ];
 
 export default function MainNav() {

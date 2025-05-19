@@ -62,7 +62,12 @@ export default function ReferenciasPage() {
                   {category.links.map((link, linkIndex) => (
                      <AnimatedScrollWrapper key={link.url} animation="fade-in" delay={(linkIndex * 0.05) + (categoryIndex * 0.1)}>
                         <li className="text-muted-foreground hover:text-primary transition-colors">
-                          <Link href={link.url} target="_blank" rel="noopener noreferrer" className="flex items-center group">
+                          <Link 
+                            href={link.url} 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            className="flex items-center group hover-scale-103 transition-transform duration-200 ease-out"
+                          >
                             {link.name}
                             <ExternalLink size={16} className="ml-2 opacity-0 group-hover:opacity-100 transition-opacity" />
                           </Link>

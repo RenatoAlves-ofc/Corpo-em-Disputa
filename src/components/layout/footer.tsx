@@ -22,7 +22,7 @@ export default function Footer() {
   const [currentUrl, setCurrentUrl] = useState('');
   
   const [isSharePopoverOpen, setIsSharePopoverOpen] = useState(false);
-  const [isQrCodePopoverOpen, setIsQrCodePopoverOpen] = useState(false); // For the nested QR popover
+  const [isQrCodePopoverOpen, setIsQrCodePopoverOpen] = useState(false); 
   const [isQrDialogOpen, setIsQrDialogOpen] = useState(false);
   const [isClient, setIsClient] = useState(false);
 
@@ -63,38 +63,32 @@ export default function Footer() {
     if (isClient && navigator.share) {
       try {
         await navigator.share(shareData);
-        // Optional: Toast for successful native share
-        // toast({ title: "Conteúdo Compartilhado!", description: "Obrigado por compartilhar." });
       } catch (error) {
         const err = error as Error;
         if (err.name === 'AbortError') {
-          // User cancelled the share dialog
           console.log("Ação de compartilhar cancelada pelo usuário.");
           toast({
             title: "Compartilhamento Cancelado",
           });
         } else if (err.name === 'NotAllowedError') {
-          // Permission denied or not allowed by browser policy
           console.warn("Permissão para Web Share API negada. Recorrendo à cópia do link.", err);
           toast({
             title: "Compartilhamento Indisponível",
             description: "Não foi possível usar o compartilhamento nativo. O link será copiado.",
             variant: "default", 
           });
-          await handleCopyLink(); // Fallback
+          await handleCopyLink(); 
         } else {
-          // Other unexpected errors
           console.error("Erro inesperado ao usar Web Share API. Recorrendo à cópia do link.", err);
           toast({
             title: "Erro ao Compartilhar",
             description: "Ocorreu um erro. O link será copiado como alternativa.",
             variant: "destructive",
           });
-          await handleCopyLink(); // Fallback
+          await handleCopyLink(); 
         }
       }
     } else {
-      // Fallback for browsers that don't support navigator.share or if not client
       await handleCopyLink();
     }
   };
@@ -103,7 +97,6 @@ export default function Footer() {
   return (
     <footer className="border-t py-8 bg-background">
       <div className="container mx-auto text-sm text-muted-foreground grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-4 items-center">
-        {/* Coluna da Esquerda */}
         <div className="text-center md:text-left space-y-1">
           <Link href="/referencias" className="inline-flex items-center text-primary hover:underline hover-scale-103 transition-transform">
             <BookText size={14} className="mr-1.5" />
@@ -111,13 +104,11 @@ export default function Footer() {
           </Link>
         </div>
 
-        {/* Coluna Central */}
         <div className="text-center">
           <p>&copy; {currentYear} Corpo em Disputa.</p>
           <p>Todos os direitos reservados.</p>
         </div>
 
-        {/* Coluna Direita */}
         <div className="flex flex-col items-center md:items-end">
           {isClient && (
             <Popover open={isSharePopoverOpen} onOpenChange={setIsSharePopoverOpen}>
@@ -134,7 +125,7 @@ export default function Footer() {
                     size="sm"
                     onClick={() => {
                       handlePrimaryShareAction();
-                      setIsSharePopoverOpen(false); // Close main popover after action
+                      setIsSharePopoverOpen(false); 
                     }}
                     className="justify-start px-2 py-1.5"
                   >
@@ -142,7 +133,6 @@ export default function Footer() {
                     Compartilhar Link
                   </Button>
 
-                  {/* Nested Popover for QR Code */}
                   <Popover open={isQrCodePopoverOpen} onOpenChange={setIsQrCodePopoverOpen}>
                     <PopoverTrigger asChild>
                        <Button variant="ghost" size="sm" className="justify-start px-2 py-1.5 w-full">
@@ -157,11 +147,11 @@ export default function Footer() {
                           <button 
                             onClick={() => { setIsQrDialogOpen(true); setIsQrCodePopoverOpen(false); setIsSharePopoverOpen(false); }} 
                             className="cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring rounded-md overflow-hidden"
-                            aria-label="Ampliar QR Code"
+                            aria-label="Ampliar QR Code da página"
                           >
                             <Image
-                              src={`https://placehold.co/150x150.png?text=${encodeURIComponent(isClient && currentUrl ? new URL(currentUrl).pathname.substring(0,10) || "/" : "...")}`}
-                              alt="QR Code (clique para ampliar)"
+                              src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(currentUrl)}&format=png`}
+                              alt={`QR Code para ${currentUrl} (clique para ampliar)`}
                               width={150}
                               height={150}
                               data-ai-hint="qr code"
@@ -181,10 +171,9 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Dialog for enlarged QR Code */}
       {isClient && currentUrl && (
         <Dialog open={isQrDialogOpen} onOpenChange={setIsQrDialogOpen}>
-          <DialogContent className="sm:max-w-xs p-4" hideCloseButton={true}> {/* hideCloseButton={true} é usado aqui */}
+          <DialogContent className="sm:max-w-xs p-4" hideCloseButton={true}>
             <DialogHeader className="mb-2">
               <DialogTitle className="text-center">QR Code da Página</DialogTitle>
               <DialogDescription className="text-center">
@@ -193,8 +182,8 @@ export default function Footer() {
             </DialogHeader>
             <div className="flex justify-center py-2">
                 <Image
-                  src={`https://placehold.co/250x250.png?text=${encodeURIComponent(isClient && currentUrl ? new URL(currentUrl).pathname || "/" : "...")}`}
-                  alt="QR Code ampliado"
+                  src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(currentUrl)}&format=png`}
+                  alt={`QR Code ampliado para ${currentUrl}`}
                   width={250}
                   height={250}
                   data-ai-hint="qr code"

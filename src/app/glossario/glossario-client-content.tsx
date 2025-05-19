@@ -23,7 +23,8 @@ export default function GlossarioClientContent() {
     document.documentElement.lang = language;
   }, [language]);
 
-  const glossaryTerms: GlossaryTerm[] = (t('glossarioPage.terms') || []).map((term: any) => ({
+  const termsFromT = t('glossarioPage.terms');
+  const glossaryTerms: GlossaryTerm[] = (Array.isArray(termsFromT) ? termsFromT : []).map((term: any) => ({
     id: term.id,
     name: term.name, 
     definition: term.definition 
@@ -74,9 +75,11 @@ export default function GlossarioClientContent() {
         </AnimatedScrollWrapper>
       ) : (
         !pageAlert?.title && ( 
-          <p className="text-muted-foreground text-center py-10">
-            {t('glossarioPage.noTerms')}
-          </p>
+          <AnimatedScrollWrapper>
+            <p className="text-muted-foreground text-center py-10">
+              {t('glossarioPage.noTerms')}
+            </p>
+          </AnimatedScrollWrapper>
         )
       )}
     </SectionContainer>

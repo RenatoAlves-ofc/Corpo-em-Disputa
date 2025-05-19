@@ -24,7 +24,8 @@ export default function MitosVerdadesClientContent() {
     document.documentElement.lang = language;
   }, [language]);
 
-  const mythTruthItems: MythTruthItem[] = (t('mitosVerdadesPage.items') || []).map((item: any) => ({
+  const itemsFromT = t('mitosVerdadesPage.items');
+  const mythTruthItems: MythTruthItem[] = (Array.isArray(itemsFromT) ? itemsFromT : []).map((item: any) => ({
     id: item.id,
     myth: item.myth,
     truth: item.truth,
@@ -79,9 +80,11 @@ export default function MitosVerdadesClientContent() {
         </AnimatedScrollWrapper>
       ) : (
          !pageAlert?.title && (
-          <p className="text-muted-foreground text-center py-10">
-            {t('mitosVerdadesPage.noItems')}
-          </p>
+          <AnimatedScrollWrapper>
+            <p className="text-muted-foreground text-center py-10">
+              {t('mitosVerdadesPage.noItems')}
+            </p>
+          </AnimatedScrollWrapper>
         )
       )}
     </SectionContainer>

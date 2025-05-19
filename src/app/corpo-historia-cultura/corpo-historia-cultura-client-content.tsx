@@ -26,11 +26,12 @@ export default function CorpoHistoriaCulturaClientContent() {
     document.documentElement.lang = language;
   }, [language]);
 
-  const culturalPoints: CulturalPoint[] = (t('corpoHistoriaCulturaPage.points') || []).map((point: any) => ({
+  const pointsFromT = t('corpoHistoriaCulturaPage.points');
+  const culturalPoints: CulturalPoint[] = (Array.isArray(pointsFromT) ? pointsFromT : []).map((point: any) => ({
     id: point.id,
     title: point.title,
     description: point.description,
-    imageSrc: `https://placehold.co/600x400.png`, // Default placeholder
+    imageSrc: `https://placehold.co/600x400.png`, 
     aiHint: point.aiHint
   }));
   
@@ -61,7 +62,7 @@ export default function CorpoHistoriaCulturaClientContent() {
               <GalleryVerticalEnd className="w-7 h-7 mr-3 text-primary" /> {t('corpoHistoriaCulturaPage.pointSectionTitle')}
             </h2>
           </AnimatedScrollWrapper>
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {culturalPoints.map((point, index) => (
               <AnimatedScrollWrapper key={point.id} delay={index * 0.1}>
                 <Card className="h-full flex flex-col overflow-hidden hover:shadow-xl transition-shadow duration-300 group-hover-scale-102">
@@ -95,13 +96,15 @@ export default function CorpoHistoriaCulturaClientContent() {
         </>
       ) : (
         !pageAlert?.title && (
-          <p className="text-muted-foreground text-center py-10">
-            {t('corpoHistoriaCulturaPage.noItems')}
-          </p>
+          <AnimatedScrollWrapper>
+            <p className="text-muted-foreground text-center py-10">
+              {t('corpoHistoriaCulturaPage.noItems')}
+            </p>
+          </AnimatedScrollWrapper>
         )
       )}
     </SectionContainer>
   );
 }
-
+    
     

@@ -2,8 +2,9 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Share2 } from "lucide-react";
+import { Share2, BookText } from "lucide-react"; // Adicionado BookText
 import { useToast } from "@/hooks/use-toast";
 
 export default function Footer() {
@@ -26,7 +27,6 @@ export default function Footer() {
         });
       } catch (error) {
         console.error("Erro ao compartilhar:", error);
-        // Não mostrar toast de erro se o usuário cancelar o compartilhamento
         if ((error as Error).name !== 'AbortError') {
           toast({
             title: "Erro ao Compartilhar",
@@ -55,20 +55,26 @@ export default function Footer() {
 
   return (
     <footer className="border-t py-8 bg-background">
-      <div className="container mx-auto text-sm text-muted-foreground grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-        {/* Coluna da Esquerda (vazia no desktop, oculta no mobile se não tiver conteúdo) */}
-        <div className="hidden md:block">
-          {/* Espaço reservado para a primeira coluna no layout de desktop */}
+      <div className="container mx-auto text-sm text-muted-foreground grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-4 items-center">
+        {/* Coluna da Esquerda */}
+        <div className="text-center md:text-left space-y-1">
+          <p className="font-semibold text-foreground">Projeto Acadêmico</p>
+          <p>Este site é parte de um Trabalho de Conclusão de Curso.</p>
+          <Link href="/referencias" className="inline-flex items-center text-primary hover:underline hover-scale-103 transition-transform">
+            <BookText size={14} className="mr-1.5" />
+            Fontes e Referências
+          </Link>
         </div>
 
         {/* Coluna Central */}
-        <div className="text-center md:col-start-2">
-          <p>&copy; {currentYear} Corpo em Disputa. Todos os direitos reservados.</p>
+        <div className="text-center">
+          <p>&copy; {currentYear} Corpo em Disputa.</p>
+          <p>Todos os direitos reservados.</p>
         </div>
 
         {/* Coluna Direita */}
-        <div className="flex flex-col items-center md:items-end space-y-2 md:col-start-3">
-          <p className="mt-1 text-center md:text-right">Um olhar crítico sobre a medicalização do corpo.</p>
+        <div className="flex flex-col items-center md:items-end space-y-2">
+          {/* Slogan removido daqui */}
           <Button variant="outline" size="sm" onClick={handleShare} className="hover-scale-103">
             <Share2 className="mr-2 h-4 w-4" />
             Compartilhar Página

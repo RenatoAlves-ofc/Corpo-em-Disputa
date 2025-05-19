@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, FlaskConical, MonitorSmartphone, BarChart3, LibraryBig } from "lucide-react";
@@ -28,13 +29,13 @@ const features = [
     href: "/dados-reais",
     aiHint: "scientific charts"
   },
-  {
-    icon: <LibraryBig className="w-10 h-10 mb-4 text-primary" />,
-    title: "Fontes e Referências",
-    description: "Consulte as bases que sustentam nosso conteúdo.",
-    href: "/referencias",
-    aiHint: "books knowledge"
-  },
+  // { // "Fontes e Referências" removido desta seção conforme solicitado
+  //   icon: <LibraryBig className="w-10 h-10 mb-4 text-primary" />,
+  //   title: "Fontes e Referências",
+  //   description: "Consulte as bases que sustentam nosso conteúdo.",
+  //   href: "/referencias",
+  //   aiHint: "books knowledge"
+  // },
 ];
 
 export default function HomePage() {
@@ -66,12 +67,12 @@ export default function HomePage() {
             Navegue Pelas Seções
           </h2>
         </AnimatedScrollWrapper>
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"> {/* Ajustado para lg:grid-cols-3 para acomodar 3 itens */}
           {features.map((feature, index) => (
             <AnimatedScrollWrapper 
               key={feature.title} 
               animation="fade-in" 
-              delay={0.1 * (index % 2)} // Stagger animation for 2 columns
+              delay={0.1 * index} 
             >
               <Card className="h-full flex flex-col hover:shadow-xl transition-shadow duration-300 group-hover-scale-102">
                 <CardHeader className="items-center text-center md:items-start md:text-left">

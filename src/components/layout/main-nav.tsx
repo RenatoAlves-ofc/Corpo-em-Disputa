@@ -17,7 +17,6 @@ const navItems = [
   { href: "/", label: "Início" },
   { href: "/medicamentos", label: "Medicamentos" },
   { href: "/midia-e-estetica", label: "Mídia e Estética" },
-  { href: "/depoimentos", label: "Depoimentos" },
   { href: "/dados-reais", label: "Dados Reais" },
 ];
 

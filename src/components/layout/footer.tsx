@@ -15,10 +15,10 @@ import {
 } from "@/components/ui/dialog";
 import { Share2, BookText, QrCode, Link as LinkIcon } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { useLanguage } from "@/contexts/language-context"; // Added
+import { useLanguage } from "@/contexts/language-context";
 
 export default function Footer() {
-  const { t, language } = useLanguage(); // Added
+  const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
   const { toast } = useToast();
   const [currentUrl, setCurrentUrl] = useState('');
@@ -40,14 +40,14 @@ export default function Footer() {
     try {
       await navigator.clipboard.writeText(currentUrl);
       toast({
-        title: "Link Copiado!", // TODO: Translate
-        description: "O link da página foi copiado para a sua área de transferência.", // TODO: Translate
+        title: t('footer.toast.linkCopiedTitle'),
+        description: t('footer.toast.linkCopiedDescription'),
       });
     } catch (error) {
       console.error("Erro ao copiar link:", error);
       toast({
-        title: "Erro ao Copiar", // TODO: Translate
-        description: "Não foi possível copiar o link.", // TODO: Translate
+        title: t('footer.toast.copyErrorTitle'),
+        description: t('footer.toast.copyErrorDescription'),
         variant: "destructive",
       });
     }
@@ -57,8 +57,8 @@ export default function Footer() {
     if (!currentUrl) return;
 
     const shareData = {
-      title: isClient ? document.title : t('pageTitle'),
-      text: t('pageDescription'), // Using generic page description for now
+      title: isClient ? document.title : t('pageTitle'), // Assumes pageTitle is a general key
+      text: t('pageDescription'), // Assumes pageDescription is a general key
       url: currentUrl,
     };
 
@@ -70,23 +70,23 @@ export default function Footer() {
         if (err.name === 'AbortError') {
           console.log("Ação de compartilhar cancelada pelo usuário.");
           toast({
-            title: "Compartilhamento Cancelado", // TODO: Translate
-            description: "A ação de compartilhar foi cancelada.", // TODO: Translate
+            title: t('footer.toast.shareCancelledTitle'),
+            description: t('footer.toast.shareCancelledDescription'),
             variant: "default"
           });
         } else if (err.name === 'NotAllowedError') {
           console.warn("Permissão para Web Share API negada. Recorrendo à cópia do link.", err);
           toast({
-            title: "Compartilhamento Indisponível", // TODO: Translate
-            description: "Não foi possível usar o compartilhamento nativo. O link da página foi copiado.", // TODO: Translate
+            title: t('footer.toast.shareUnavailableTitle'),
+            description: t('footer.toast.shareUnavailableDescription'),
             variant: "default", 
           });
           await handleCopyLink(); 
         } else {
           console.error("Erro inesperado ao usar Web Share API. Recorrendo à cópia do link.", err);
           toast({
-            title: "Erro ao Compartilhar", // TODO: Translate
-            description: "Ocorreu um erro ao tentar compartilhar. O link da página foi copiado como alternativa.", // TODO: Translate
+            title: t('footer.toast.shareErrorTitle'),
+            description: t('footer.toast.shareErrorDescription'),
             variant: "destructive",
           });
           await handleCopyLink(); 
@@ -120,7 +120,7 @@ export default function Footer() {
               <PopoverTrigger asChild>
                 <Button variant="outline" size="sm" className="hover-scale-103 w-full md:w-auto">
                   <Share2 className="mr-2 h-4 w-4" />
-                  Compartilhar {/* TODO: Translate */}
+                  {t('footer.shareButton')}
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-auto p-2" align="end" sideOffset={5}>
@@ -135,28 +135,28 @@ export default function Footer() {
                     className="justify-start px-2 py-1.5"
                   >
                     <LinkIcon className="mr-2 h-4 w-4" />
-                    Compartilhar Link {/* TODO: Translate */}
+                    {t('footer.shareLinkButton')}
                   </Button>
 
                   <Popover open={isQrCodePopoverOpen} onOpenChange={setIsQrCodePopoverOpen}>
                     <PopoverTrigger asChild>
                        <Button variant="ghost" size="sm" className="justify-start px-2 py-1.5 w-full">
                         <QrCode className="mr-2 h-4 w-4" />
-                        Gerar QR Code {/* TODO: Translate */}
+                        {t('footer.generateQRButton')}
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-3" align="end" side="left" sideOffset={5}>
                        <div className="flex flex-col items-center gap-2">
-                        <p className="text-xs text-muted-foreground">Escaneie ou clique para ampliar.</p> {/* TODO: Translate */}
+                        <p className="text-xs text-muted-foreground">{t('footer.qrScanOrClick')}</p>
                         {currentUrl ? (
                           <button 
                             onClick={() => { setIsQrDialogOpen(true); setIsQrCodePopoverOpen(false); setIsSharePopoverOpen(false); }} 
                             className="cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring rounded-md overflow-hidden"
-                            aria-label="Ampliar QR Code da página" // TODO: Translate
+                            aria-label={t('footer.qrAltExpand')}
                           >
                             <Image
                               src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(currentUrl)}&format=png`}
-                              alt={`QR Code para ${currentUrl} (clique para ampliar)`} // TODO: Translate (dynamic part)
+                              alt={t('footer.qrAltForPage', { url: currentUrl })}
                               width={150}
                               height={150}
                               data-ai-hint="qr code"
@@ -164,7 +164,7 @@ export default function Footer() {
                             />
                           </button>
                         ) : (
-                          <p className="text-sm p-4">Gerando QR Code...</p> // TODO: Translate
+                          <p className="text-sm p-4">{t('footer.qrGenerating')}</p>
                         )}
                       </div>
                     </PopoverContent>
@@ -180,15 +180,15 @@ export default function Footer() {
         <Dialog open={isQrDialogOpen} onOpenChange={setIsQrDialogOpen}>
           <DialogContent className="sm:max-w-xs p-4" hideCloseButton={true}>
             <DialogHeader className="mb-2">
-              <DialogTitle className="text-center">QR Code da Página</DialogTitle> {/* TODO: Translate */}
+              <DialogTitle className="text-center">{t('footer.qrDialogTitle')}</DialogTitle>
               <DialogDescription className="text-center">
-                Escaneie para abrir em outro dispositivo. {/* TODO: Translate */}
+                {t('footer.qrDialogDescription')}
               </DialogDescription>
             </DialogHeader>
             <div className="flex justify-center py-2">
                 <Image
                   src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(currentUrl)}&format=png`}
-                  alt={`QR Code ampliado para ${currentUrl}`} // TODO: Translate (dynamic part)
+                  alt={t('footer.qrAltExpandedForPage', { url: currentUrl })}
                   width={250}
                   height={250}
                   data-ai-hint="qr code"
@@ -201,3 +201,5 @@ export default function Footer() {
     </footer>
   );
 }
+
+    

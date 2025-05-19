@@ -1,11 +1,44 @@
 
 {
+  "siteName": "Body Undone",
   "pageTitle": "Body Undone | Corpo em Disputa",
   "pageDescription": "Critically exploring the use of weight-loss drugs and their impacts on health, social media, and aesthetic standards.",
   "hero": {
     "title": "Body Undone",
-    "subtitle": "A platform to critically explore the use of weight-loss drugs and their complex impacts on health, social dynamics, and contemporary aesthetic standards.",
-    "ctaButton": "Start Exploring"
+    "subtitle": "A critical exploration of the use of weight-loss drugs, media impacts, and aesthetic standards in contemporary society.",
+    "ctaButton": "Explore Medications"
+  },
+  "sectionsTitle": "Browse Sections",
+  "featureButton": "Learn More",
+  "features": {
+    "medications": {
+      "title": "Medications Under Scrutiny",
+      "description": "Types, risks, and regulations of drugs used for weight loss."
+    },
+    "media": {
+      "title": "Media and Aesthetic Standards",
+      "description": "The influence of media on body perception and the medicalization of appearance."
+    },
+    "data": {
+      "title": "Data and Evidence",
+      "description": "Statistics, studies, and information from reliable sources on the topic."
+    },
+    "glossary": {
+      "title": "Critical Body Glossary",
+      "description": "Understand terms like 'medicalization', 'fatphobia', 'diet culture', and more."
+    },
+    "myths": {
+      "title": "Myths and Truths",
+      "description": "Debunking popular beliefs about weight loss and health."
+    },
+    "history": {
+      "title": "Body in History and Culture",
+      "description": "How beauty standards and body perception have changed over time."
+    }
+  },
+  "commitment": {
+    "title": "Our Commitment",
+    "text": "This space is dedicated to critical and conscious information about health, body, and society. We believe in the importance of well-informed decisions, respect for body diversity, and promoting well-being that goes beyond the scale."
   },
   "navigation": {
     "home": "Home",
@@ -13,53 +46,90 @@
     "mediaAndAesthetics": "Media & Aesthetics",
     "realData": "Real Data",
     "glossary": "Glossary",
-    "mythsAndTruths": "Myths & Facts",
+    "mythsAndTruths": "Myths & Truths",
     "historyAndCulture": "History & Culture"
   },
-  "sectionsTitle": "Browse The Sections",
-  "features": {
-    "medications": {
-      "title": "Medications Under Scrutiny",
-      "description": "Explore the types, risks, and regulations of medications used for weight loss."
-    },
-    "media": {
-      "title": "Media & Aesthetic Standards",
-      "description": "Understand how media and social networks influence body perception and the pursuit of medication."
-    },
-    "data": {
-      "title": "Data & Evidence",
-      "description": "See what scientific research and the latest numbers say about the topic."
-    },
-    "glossary": {
-      "title": "Critical Body Glossary",
-      "description": "Understand key terms like 'medicalization,' 'fatphobia,' 'diet culture,' and other important concepts."
-    },
-    "myths": {
-      "title": "Myths & Facts",
-      "description": "We debunk popular beliefs and miracle promises about weight loss and diets."
-    },
-    "history": {
-      "title": "The Body in History & Culture",
-      "description": "Explore how beauty standards and body perception have changed over time."
-    }
-  },
-  "featureButton": "Learn More",
-  "commitment": {
-    "title": "Our Commitment",
-    "text": "\"Body Undone\" is a space dedicated to critical and conscious information. We do not promote or discourage the use of medications, but we seek to offer a comprehensive and evidence-based overview so you can form your own opinion. Our content is for informational purposes only and does not substitute professional medical advice."
-  },
-  "footer": {
-    "copyright": "© {{year}} Body Undone. All rights reserved.",
-    "sourcesLink": "Sources and References",
-    "policy": "Usage Policy (Educational Content)",
-    "lastUpdated": "Content updated in {{year}}."
-  },
   "toast": {
-    "languageChangedTo": "Language changed to {{lang}}.",
-    "fullSiteTranslationNotImplemented": "Navigation labels have been changed. Full site content translation is not implemented."
+    "languageChangedTo": "Language changed to {{lang}}",
+    "fullSiteTranslationNotImplemented": "Navigation labels have been updated. Full site content translation is not yet implemented.",
+    "linkCopiedTitle": "Link Copied!",
+    "linkCopiedDescription": "The page link has been copied to your clipboard.",
+    "copyErrorTitle": "Error Copying",
+    "copyErrorDescription": "Could not copy the link.",
+    "shareCancelledTitle": "Sharing Cancelled",
+    "shareCancelledDescription": "The sharing action was cancelled.",
+    "shareUnavailableTitle": "Sharing Unavailable",
+    "shareUnavailableDescription": "Could not use native sharing. The page link has been copied.",
+    "shareErrorTitle": "Error Sharing",
+    "shareErrorDescription": "An error occurred while trying to share. The page link has been copied as an alternative."
   },
   "lang": {
     "pt": "Portuguese",
     "en": "English"
+  },
+  "footer": {
+    "sourcesLink": "Sources and References",
+    "copyright": "© {{year}} Body Undone. All rights reserved.",
+    "lastUpdated": "Content updated in {{year}}.",
+    "policy": "Usage Policy (placeholder)",
+    "shareButton": "Share",
+    "shareLinkButton": "Share Link",
+    "generateQRButton": "Generate QR Code",
+    "qrScanOrClick": "Scan or click to enlarge.",
+    "qrAltExpand": "Enlarge page QR Code",
+    "qrAltForPage": "QR Code for {{url}} (click to enlarge)",
+    "qrGenerating": "Generating QR Code...",
+    "qrDialogTitle": "Page QR Code",
+    "qrDialogDescription": "Scan to open on another device.",
+    "qrAltExpandedForPage": "Enlarged QR Code for {{url}}"
+  },
+  "dadosReais": {
+    "page": {
+      "title": "Real Data and Scientific Evidence",
+      "subtitle": "Statistics, studies, and information from reliable sources on weight loss and health."
+    },
+    "alert": {
+      "title": "Dynamic Information",
+      "description": "The summaries below are generated by artificial intelligence to provide a quick overview of the content. Click the title to access the original source for complete information."
+    },
+    "criticalAnalysis": {
+      "title": "The Importance of Critical Analysis",
+      "paragraph1": "The data and studies presented here offer an overview of the topic, but it is crucial to interpret them cautiously and in the appropriate context. Science is constantly evolving, and new discoveries may emerge.",
+      "paragraph2": "Always check the publication dates and consider the methodology of the studies. If in doubt, consult experts and additional academic sources."
+    },
+    "sampleArticles": {
+      "article1": {
+        "title": "Global Obesity Trends WHO 2023",
+        "source": "World Health Organization (WHO)"
+      },
+      "article2": {
+        "title": "Semaglutide Effectiveness Lancet 2022",
+        "source": "The Lancet"
+      },
+      "article3": {
+        "title": "ANVISA Medication Regulation Update 2024",
+        "source": "ANVISA (Brazilian Health Regulatory Agency)"
+      },
+      "article4": {
+        "title": "Social Media Impact on Body Image PubMed 2023",
+        "source": "PubMed Central"
+      }
+    },
+    "articleCard": {
+      "sourcePrefix": "Source:",
+      "summaryAITitle": "Summary (AI):",
+      "summaryError": "Failed to generate summary. Try again.",
+      "summaryPlaceholder": "Click the button below to generate a concise summary of this article using artificial intelligence.",
+      "buttonGenerateNewSummary": "Generate New Summary",
+      "buttonSummarizeAI": "Summarize Article (AI)",
+      "buttonReadFull": "Read Full Article",
+      "toastSummaryGeneratedTitle": "Summary Generated",
+      "toastSummaryGeneratedDescription": "The article summary was successfully loaded.",
+      "toastSummaryErrorTitle": "Error Summarizing",
+      "toastSummaryErrorDescription": "Could not generate the article summary.",
+      "imageAlt": "Illustration for {{title}}"
+    }
   }
 }
+
+    

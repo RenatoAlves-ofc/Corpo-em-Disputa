@@ -1,11 +1,44 @@
 
 {
+  "siteName": "Corpo em Disputa",
   "pageTitle": "Corpo em Disputa | Body Undone",
   "pageDescription": "Explorando criticamente o uso de medicamentos para emagrecer e seus impactos na saúde, mídias sociais e padrões estéticos.",
   "hero": {
     "title": "Corpo em Disputa",
-    "subtitle": "Uma plataforma para explorar criticamente o uso de medicamentos para emagrecer e seus complexos impactos na saúde, nas dinâmicas sociais e nos padrões estéticos contemporâneos.",
-    "ctaButton": "Comece a Explorar"
+    "subtitle": "Uma exploração crítica sobre o uso de medicamentos para emagrecer, os impactos da mídia e os padrões estéticos na sociedade contemporânea.",
+    "ctaButton": "Explorar Medicamentos"
+  },
+  "sectionsTitle": "Navegue Pelas Seções",
+  "featureButton": "Saiba Mais",
+  "features": {
+    "medications": {
+      "title": "Medicamentos Sob Lupa",
+      "description": "Tipos, riscos e regulações dos fármacos usados para perda de peso."
+    },
+    "media": {
+      "title": "Mídia e Padrões Estéticos",
+      "description": "A influência da mídia na percepção corporal e na medicalização da aparência."
+    },
+    "data": {
+      "title": "Dados e Evidências",
+      "description": "Estatísticas, estudos e informações de fontes confiáveis sobre o tema."
+    },
+    "glossary": {
+      "title": "Glossário Crítico do Corpo",
+      "description": "Entenda termos como 'medicalização', 'gordofobia', 'cultura da dieta' e mais."
+    },
+    "myths": {
+      "title": "Mitos e Verdades",
+      "description": "Desmistificando crenças populares sobre emagrecimento e saúde."
+    },
+    "history": {
+      "title": "Corpo na História e Cultura",
+      "description": "Como os padrões de beleza e a percepção do corpo mudaram ao longo do tempo."
+    }
+  },
+  "commitment": {
+    "title": "Nosso Compromisso",
+    "text": "Este espaço é dedicado à informação crítica e consciente sobre saúde, corpo e sociedade. Acreditamos na importância de decisões bem informadas, no respeito à diversidade corporal e na promoção de um bem-estar que vai além da balança."
   },
   "navigation": {
     "home": "Início",
@@ -16,50 +49,87 @@
     "mythsAndTruths": "Mitos e Verdades",
     "historyAndCulture": "História e Cultura"
   },
-  "sectionsTitle": "Navegue Pelas Seções",
-  "features": {
-    "medications": {
-      "title": "Medicamentos Sob Lupa",
-      "description": "Explore os tipos, riscos e regulações dos medicamentos usados para emagrecer."
-    },
-    "media": {
-      "title": "Mídia e Padrões Estéticos",
-      "description": "Entenda como a mídia e as redes sociais influenciam a percepção do corpo e a busca por medicamentos."
-    },
-    "data": {
-      "title": "Dados e Evidências",
-      "description": "Veja o que dizem as pesquisas científicas e os números mais recentes sobre o tema."
-    },
-    "glossary": {
-      "title": "Glossário Crítico do Corpo",
-      "description": "Entenda termos chave como 'medicalização', 'gordofobia', 'cultura da dieta' e outros conceitos importantes."
-    },
-    "myths": {
-      "title": "Mitos e Verdades",
-      "description": "Desmistificamos crenças populares e promessas milagrosas sobre emagrecimento e dietas."
-    },
-    "history": {
-      "title": "O Corpo na História e Cultura",
-      "description": "Explore como os padrões de beleza e a percepção corporal mudaram ao longo do tempo."
-    }
-  },
-  "featureButton": "Saiba Mais",
-  "commitment": {
-    "title": "Nosso Compromisso",
-    "text": "\"Corpo em Disputa\" é um espaço dedicado à informação crítica e consciente. Não promovemos nem desaconselhamos o uso de medicamentos, mas buscamos oferecer um panorama abrangente e baseado em evidências para que você possa formar sua própria opinião. Nosso conteúdo é apenas para fins informativos e não substitui o aconselhamento médico profissional."
-  },
-  "footer": {
-    "copyright": "© {{year}} Corpo em Disputa. Todos os direitos reservados.",
-    "sourcesLink": "Fontes e Referências",
-    "policy": "Política de Uso (Conteúdo Educacional)",
-    "lastUpdated": "Conteúdo atualizado em {{year}}."
-  },
   "toast": {
-    "languageChangedTo": "Idioma alterado para {{lang}}.",
-    "fullSiteTranslationNotImplemented": "Os rótulos de navegação foram alterados. A tradução completa do conteúdo do site não está implementada."
+    "languageChangedTo": "Idioma alterado para {{lang}}",
+    "fullSiteTranslationNotImplemented": "Os rótulos de navegação foram atualizados. A tradução completa do conteúdo do site ainda não está implementada.",
+    "linkCopiedTitle": "Link Copiado!",
+    "linkCopiedDescription": "O link da página foi copiado para a sua área de transferência.",
+    "copyErrorTitle": "Erro ao Copiar",
+    "copyErrorDescription": "Não foi possível copiar o link.",
+    "shareCancelledTitle": "Compartilhamento Cancelado",
+    "shareCancelledDescription": "A ação de compartilhar foi cancelada.",
+    "shareUnavailableTitle": "Compartilhamento Indisponível",
+    "shareUnavailableDescription": "Não foi possível usar o compartilhamento nativo. O link da página foi copiado.",
+    "shareErrorTitle": "Erro ao Compartilhar",
+    "shareErrorDescription": "Ocorreu um erro ao tentar compartilhar. O link da página foi copiado como alternativa."
   },
   "lang": {
     "pt": "Português",
     "en": "Inglês"
+  },
+  "footer": {
+    "sourcesLink": "Fontes e Referências",
+    "copyright": "© {{year}} Corpo em Disputa. Todos os direitos reservados.",
+    "lastUpdated": "Conteúdo atualizado em {{year}}.",
+    "policy": "Política de Uso (placeholder)",
+    "shareButton": "Compartilhar",
+    "shareLinkButton": "Compartilhar Link",
+    "generateQRButton": "Gerar QR Code",
+    "qrScanOrClick": "Escaneie ou clique para ampliar.",
+    "qrAltExpand": "Ampliar QR Code da página",
+    "qrAltForPage": "QR Code para {{url}} (clique para ampliar)",
+    "qrGenerating": "Gerando QR Code...",
+    "qrDialogTitle": "QR Code da Página",
+    "qrDialogDescription": "Escaneie para abrir em outro dispositivo.",
+    "qrAltExpandedForPage": "QR Code ampliado para {{url}}"
+  },
+  "dadosReais": {
+    "page": {
+      "title": "Dados Reais e Evidências Científicas",
+      "subtitle": "Estatísticas, estudos e informações de fontes confiáveis sobre emagrecimento e saúde."
+    },
+    "alert": {
+      "title": "Informação Dinâmica",
+      "description": "Os resumos abaixo são gerados por inteligência artificial para fornecer uma visão geral rápida do conteúdo. Clique no título para acessar a fonte original e obter informações completas."
+    },
+    "criticalAnalysis": {
+      "title": "A Importância da Análise Crítica",
+      "paragraph1": "Os dados e estudos apresentados aqui oferecem um panorama sobre o tema, mas é crucial interpretá-los com cautela e no contexto apropriado. A ciência está em constante evolução, e novas descobertas podem surgir.",
+      "paragraph2": "Sempre verifique a data das publicações e considere a metodologia dos estudos. Em caso de dúvidas, consulte especialistas e fontes acadêmicas adicionais."
+    },
+    "sampleArticles": {
+      "article1": {
+        "title": "Tendências Globais da Obesidade OMS 2023",
+        "source": "Organização Mundial da Saúde (OMS)"
+      },
+      "article2": {
+        "title": "Eficácia da Semaglutida Lancet 2022",
+        "source": "The Lancet"
+      },
+      "article3": {
+        "title": "Atualização da Regulação de Medicamentos ANVISA 2024",
+        "source": "ANVISA (Agência Nacional de Vigilância Sanitária)"
+      },
+      "article4": {
+        "title": "Impacto das Mídias Sociais na Imagem Corporal PubMed 2023",
+        "source": "PubMed Central"
+      }
+    },
+    "articleCard": {
+      "sourcePrefix": "Fonte:",
+      "summaryAITitle": "Resumo (IA):",
+      "summaryError": "Falha ao gerar resumo. Tente novamente.",
+      "summaryPlaceholder": "Clique no botão abaixo para gerar um resumo conciso deste artigo utilizando inteligência artificial.",
+      "buttonGenerateNewSummary": "Gerar Novo Resumo",
+      "buttonSummarizeAI": "Resumir Artigo (IA)",
+      "buttonReadFull": "Ler Artigo Completo",
+      "toastSummaryGeneratedTitle": "Resumo Gerado",
+      "toastSummaryGeneratedDescription": "O resumo do artigo foi carregado com sucesso.",
+      "toastSummaryErrorTitle": "Erro ao Resumir",
+      "toastSummaryErrorDescription": "Não foi possível gerar o resumo do artigo.",
+      "imageAlt": "Ilustração para {{title}}"
+    }
   }
 }
+
+    

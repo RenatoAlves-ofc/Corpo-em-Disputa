@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useTransition } from 'react';
@@ -8,12 +9,12 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from "@/components/ui/button";
 import { Loader2, ExternalLink, Sparkles, FileText, AlertTriangle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { Badge } from '@/components/ui/badge';
+import { useLanguage } from '@/contexts/language-context'; // Added
 
 interface Article {
   id: string;
-  title: string;
-  source: string;
+  title: string; // Already translated from parent
+  source: string; // Already translated from parent
   year: number;
   link: string;
   content: string; // Full content for summarization
@@ -25,6 +26,7 @@ interface ArticleSummaryCardProps {
 }
 
 export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
+  const { t } = useLanguage(); // Added
   const [summary, setSummary] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,15 +42,15 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
         const result = await summarizeArticle(input);
         setSummary(result.summary);
         toast({
-          title: "Resumo Gerado",
-          description: "O resumo do artigo foi carregado com sucesso.",
+          title: t('dadosReais.articleCard.toastSummaryGeneratedTitle'),
+          description: t('dadosReais.articleCard.toastSummaryGeneratedDescription'),
         });
       } catch (e) {
         console.error("Error summarizing article:", e);
-        setError("Falha ao gerar resumo. Tente novamente.");
+        setError(t('dadosReais.articleCard.summaryError'));
         toast({
-          title: "Erro ao Resumir",
-          description: "Não foi possível gerar o resumo do artigo.",
+          title: t('dadosReais.articleCard.toastSummaryErrorTitle'),
+          description: t('dadosReais.articleCard.toastSummaryErrorDescription'),
           variant: "destructive",
         });
       } finally {
@@ -63,7 +65,7 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
         <div className="relative w-full h-40 mb-4 rounded-md overflow-hidden">
           <Image
             src={`https://placehold.co/600x400.png?text=${article.title.substring(0,20)}`}
-            alt={`Ilustração para ${article.title}`}
+            alt={t('dadosReais.articleCard.imageAlt', { title: article.title })}
             layout="fill"
             objectFit="cover"
             data-ai-hint={article.aiHint || "data document"}
@@ -75,14 +77,14 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
           </CardTitle>
         </Link>
         <CardDescription>
-          Fonte: {article.source} ({article.year})
+          {t('dadosReais.articleCard.sourcePrefix')} {article.source} ({article.year})
         </CardDescription>
       </CardHeader>
       <CardContent className="flex-grow">
         {summary && (
           <div className="mt-4 p-3 bg-secondary dark:bg-muted/50 rounded-md">
             <h4 className="font-semibold text-sm mb-1 text-primary flex items-center">
-              <Sparkles size={16} className="mr-2" /> Resumo (IA):
+              <Sparkles size={16} className="mr-2" /> {t('dadosReais.articleCard.summaryAITitle')}
             </h4>
             <p className="text-sm text-foreground">{summary}</p>
           </div>
@@ -94,7 +96,7 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
         )}
         {!summary && !error && (
            <p className="text-sm text-muted-foreground mt-2">
-            Clique no botão abaixo para gerar um resumo conciso deste artigo utilizando inteligência artificial.
+            {t('dadosReais.articleCard.summaryPlaceholder')}
           </p>
         )}
       </CardContent>
@@ -109,14 +111,16 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
           ) : (
             <Sparkles className="mr-2 h-4 w-4" />
           )}
-          {summary ? "Gerar Novo Resumo" : "Resumir Artigo (IA)"}
+          {summary ? t('dadosReais.articleCard.buttonGenerateNewSummary') : t('dadosReais.articleCard.buttonSummarizeAI')}
         </Button>
         <Link href={article.link} target="_blank" rel="noopener noreferrer" className="w-full">
          <Button variant="outline" className="w-full hover-scale-103">
-            Ler Artigo Completo <ExternalLink className="ml-2 h-4 w-4" />
+            {t('dadosReais.articleCard.buttonReadFull')} <ExternalLink className="ml-2 h-4 w-4" />
           </Button>
         </Link>
       </CardFooter>
     </Card>
   );
 }
+
+    

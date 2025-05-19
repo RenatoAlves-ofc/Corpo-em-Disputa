@@ -1,9 +1,10 @@
+
 'use server';
 
 /**
  * @fileOverview An AI agent for summarizing articles related to weight loss medications.
  *
- * - summarizeArticle - A function that summarizes an article given its content.
+ * - summarizeArticle - A function that summarizes an article given its content and desired language.
  * - SummarizeArticleInput - The input type for the summarizeArticle function.
  * - SummarizeArticleOutput - The return type for the summarizeArticle function.
  */
@@ -13,6 +14,7 @@ import {z} from 'genkit';
 
 const SummarizeArticleInputSchema = z.object({
   articleContent: z.string().describe('The content of the article to summarize.'),
+  language: z.enum(['pt', 'en']).describe('The language in which the summary should be generated (pt for Portuguese, en for English).')
 });
 export type SummarizeArticleInput = z.infer<typeof SummarizeArticleInputSchema>;
 
@@ -29,8 +31,9 @@ const summarizeArticlePrompt = ai.definePrompt({
   name: 'summarizeArticlePrompt',
   input: {schema: SummarizeArticleInputSchema},
   output: {schema: SummarizeArticleOutputSchema},
-  prompt: `Summarize the following article content in a concise paragraph:
+  prompt: `Summarize the following article content in a concise paragraph. The summary MUST be in {{language}}.
 
+Article Content:
 {{{articleContent}}}`, 
 });
 

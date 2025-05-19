@@ -26,7 +26,7 @@ interface ArticleSummaryCardProps {
 }
 
 export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
-  const { t } = useLanguage(); 
+  const { t, language } = useLanguage(); 
   const [summary, setSummary] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -38,10 +38,13 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
     setError(null);
     startTransition(async () => {
       try {
-        const input: SummarizeArticleInput = { articleContent: article.content };
+        const input: SummarizeArticleInput = { 
+          articleContent: article.content,
+          language: language // Pass the current language
+        };
         const result = await summarizeArticle(input);
         setSummary(result.summary);
-        console.log(`AI Summary for article "${article.title}":`, result.summary); // Added console.log
+        console.log(`AI Summary for article "${article.title}" (lang: ${language}):`, result.summary);
         toast({
           title: t('dadosReais.articleCard.toastSummaryGeneratedTitle'),
           description: t('dadosReais.articleCard.toastSummaryGeneratedDescription'),

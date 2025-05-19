@@ -61,22 +61,38 @@ export default function Footer() {
     if (isClient && navigator.share) {
       try {
         await navigator.share(shareData);
-        // Toast for successful native share can be added here if desired
+        // Optional: Toast for successful native share
+        // toast({ title: "Conteúdo Compartilhado!", description: "Obrigado por compartilhar." });
       } catch (error) {
-        console.error("Erro ao compartilhar nativamente:", error);
-        if ((error as Error).name !== 'AbortError') {
-          // Fallback to copy link if native share fails for reasons other than user cancellation
-          await handleCopyLink();
-        } else {
-          // User cancelled the share action
+        const err = error as Error;
+        if (err.name === 'AbortError') {
+          // User cancelled the share dialog
+          console.log("Ação de compartilhar cancelada pelo usuário.");
           toast({
             title: "Compartilhamento Cancelado",
-            variant: "default", // Or "info" or a custom variant
           });
+        } else if (err.name === 'NotAllowedError') {
+          // Permission denied or not allowed by browser policy
+          console.warn("Permissão para Web Share API negada. Recorrendo à cópia do link.", err);
+          toast({
+            title: "Compartilhamento Indisponível",
+            description: "Não foi possível usar o compartilhamento nativo. O link será copiado.",
+            variant: "default", 
+          });
+          await handleCopyLink(); // Fallback
+        } else {
+          // Other unexpected errors
+          console.error("Erro inesperado ao usar Web Share API. Recorrendo à cópia do link.", err);
+          toast({
+            title: "Erro ao Compartilhar",
+            description: "Ocorreu um erro. O link será copiado como alternativa.",
+            variant: "destructive",
+          });
+          await handleCopyLink(); // Fallback
         }
       }
     } else {
-      // Fallback for browsers that don't support navigator.share
+      // Fallback for browsers that don't support navigator.share or if not client
       await handleCopyLink();
     }
   };
@@ -87,7 +103,6 @@ export default function Footer() {
       <div className="container mx-auto text-sm text-muted-foreground grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-4 items-center">
         {/* Coluna da Esquerda */}
         <div className="text-center md:text-left space-y-1">
-           <p className="font-semibold text-foreground">Projeto Acadêmico</p>
           <Link href="/referencias" className="inline-flex items-center text-primary hover:underline hover-scale-103 transition-transform">
             <BookText size={14} className="mr-1.5" />
             Fontes e Referências
@@ -132,7 +147,7 @@ export default function Footer() {
                         Gerar QR Code
                       </Button>
                     </PopoverTrigger>
-                    <PopoverContent className="w-auto p-3" align="end" side="left" sideOffset={5}> {/* Adjusted side and sideOffset */}
+                    <PopoverContent className="w-auto p-3" align="end" side="left" sideOffset={5}>
                        <div className="flex flex-col items-center gap-2">
                         <p className="text-xs text-muted-foreground">Escaneie ou clique para ampliar.</p>
                         {currentUrl ? (
@@ -165,7 +180,7 @@ export default function Footer() {
 
       {isClient && currentUrl && (
         <Dialog open={isQrDialogOpen} onOpenChange={setIsQrDialogOpen}>
-          <DialogContent className="sm:max-w-xs p-4"> {/* DialogContent here does not include the default X button */}
+          <DialogContent className="sm:max-w-xs p-4">
             <DialogHeader className="mb-2">
               <DialogTitle className="text-center">QR Code da Página</DialogTitle>
               <DialogDescription className="text-center">
@@ -188,3 +203,4 @@ export default function Footer() {
     </footer>
   );
 }
+

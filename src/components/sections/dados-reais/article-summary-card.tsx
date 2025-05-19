@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState, useTransition } from 'react';
+import React, { useState, useTransition, useEffect } from 'react'; // Added useEffect
 import Image from 'next/image';
 import Link from 'next/link';
 import { summarizeArticle, type SummarizeArticleInput } from '@/ai/flows/summarize-article';
@@ -32,6 +32,12 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
+
+  // Effect to clear summary and error when language changes
+  useEffect(() => {
+    setSummary(null);
+    setError(null);
+  }, [language]);
 
   const handleSummarize = () => {
     setIsLoading(true);

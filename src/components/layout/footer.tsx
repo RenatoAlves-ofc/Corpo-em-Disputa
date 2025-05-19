@@ -13,14 +13,16 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { Share2, BookText, QrCode } from "lucide-react";
+import { Share2, BookText, QrCode, Link as LinkIcon } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const { toast } = useToast();
   const [currentUrl, setCurrentUrl] = useState('');
-  const [isQrPopoverOpen, setIsQrPopoverOpen] = useState(false);
+  
+  const [isSharePopoverOpen, setIsSharePopoverOpen] = useState(false);
+  const [isQrCodePopoverOpen, setIsQrCodePopoverOpen] = useState(false);
   const [isQrDialogOpen, setIsQrDialogOpen] = useState(false);
   const [isClient, setIsClient] = useState(false);
 
@@ -60,14 +62,11 @@ export default function Footer() {
       try {
         await navigator.share(shareData);
         // Toast for successful native share can be added here if desired
-        // For example: toast({ title: "Conteúdo Compartilhado!" });
       } catch (error) {
         console.error("Erro ao compartilhar nativamente:", error);
         if ((error as Error).name !== 'AbortError') {
-          // Fallback to copy link if native share fails or is not an AbortError
           await handleCopyLink();
         } else {
-          // User cancelled the share dialog
           toast({
             title: "Compartilhamento Cancelado",
             variant: "default",
@@ -75,7 +74,6 @@ export default function Footer() {
         }
       }
     } else {
-      // Fallback for environments without navigator.share or if not client yet (though currentUrl relies on client)
       await handleCopyLink();
     }
   };
@@ -100,41 +98,61 @@ export default function Footer() {
         </div>
 
         {/* Coluna Direita */}
-        <div className="flex flex-col items-center md:items-end space-y-2 md:space-y-0 md:flex-row md:justify-end md:space-x-2">
-          <Button variant="outline" size="sm" onClick={handlePrimaryShareAction} className="hover-scale-103 w-full md:w-auto">
-            <Share2 className="mr-2 h-4 w-4" />
-            Compartilhar Link
-          </Button>
-          
+        <div className="flex flex-col items-center md:items-end">
           {isClient && (
-            <Popover open={isQrPopoverOpen} onOpenChange={setIsQrPopoverOpen}>
+            <Popover open={isSharePopoverOpen} onOpenChange={setIsSharePopoverOpen}>
               <PopoverTrigger asChild>
                 <Button variant="outline" size="sm" className="hover-scale-103 w-full md:w-auto">
-                  <QrCode className="mr-2 h-4 w-4" />
-                  Ver QR Code
+                  <Share2 className="mr-2 h-4 w-4" />
+                  Compartilhar
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-auto p-3" align="end" sideOffset={5}>
-                <div className="flex flex-col items-center gap-2">
-                  <p className="text-xs text-muted-foreground">Escaneie ou clique para ampliar.</p>
-                  {currentUrl ? (
-                    <button 
-                      onClick={() => { setIsQrDialogOpen(true); setIsQrPopoverOpen(false); }} 
-                      className="cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring rounded-md overflow-hidden"
-                      aria-label="Ampliar QR Code"
-                    >
-                      <Image
-                        src={`https://placehold.co/150x150.png?text=${encodeURIComponent('QR ' + (new URL(currentUrl).pathname.substring(0,10) || "/"))}`}
-                        alt="QR Code (clique para ampliar)"
-                        width={150}
-                        height={150}
-                        data-ai-hint="qr code"
-                        className="rounded-md"
-                      />
-                    </button>
-                  ) : (
-                    <p className="text-sm p-4">Gerando QR Code...</p>
-                  )}
+              <PopoverContent className="w-auto p-2" align="end" sideOffset={5}>
+                <div className="flex flex-col gap-1">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      handlePrimaryShareAction();
+                      setIsSharePopoverOpen(false);
+                    }}
+                    className="justify-start px-2 py-1.5"
+                  >
+                    <LinkIcon className="mr-2 h-4 w-4" />
+                    Compartilhar Link
+                  </Button>
+
+                  <Popover open={isQrCodePopoverOpen} onOpenChange={setIsQrCodePopoverOpen}>
+                    <PopoverTrigger asChild>
+                       <Button variant="ghost" size="sm" className="justify-start px-2 py-1.5 w-full">
+                        <QrCode className="mr-2 h-4 w-4" />
+                        Gerar QR Code
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-3" align="end" side="left" sideOffset={5}> {/* Adjusted side and sideOffset */}
+                       <div className="flex flex-col items-center gap-2">
+                        <p className="text-xs text-muted-foreground">Escaneie ou clique para ampliar.</p>
+                        {currentUrl ? (
+                          <button 
+                            onClick={() => { setIsQrDialogOpen(true); setIsQrCodePopoverOpen(false); setIsSharePopoverOpen(false); }} 
+                            className="cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring rounded-md overflow-hidden"
+                            aria-label="Ampliar QR Code"
+                          >
+                            <Image
+                              src={`https://placehold.co/150x150.png?text=${encodeURIComponent('QR ' + (new URL(currentUrl).pathname.substring(0,10) || "/"))}`}
+                              alt="QR Code (clique para ampliar)"
+                              width={150}
+                              height={150}
+                              data-ai-hint="qr code"
+                              className="rounded-md"
+                            />
+                          </button>
+                        ) : (
+                          <p className="text-sm p-4">Gerando QR Code...</p>
+                        )}
+                      </div>
+                    </PopoverContent>
+                  </Popover>
                 </div>
               </PopoverContent>
             </Popover>

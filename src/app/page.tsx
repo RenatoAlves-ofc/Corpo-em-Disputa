@@ -113,7 +113,7 @@ export default function HomePage() {
            <Image 
             src="https://i.ibb.co/1f6Zn4By/corpo-em-disputa.png" 
             alt="Imagem representando o conceito de 'Corpo em Disputa'" 
-            width={600} 
+            width={400} 
             height={400}
             className="mt-8 rounded-lg shadow-lg mx-auto group-hover-scale-102"
             data-ai-hint="conceptual health"

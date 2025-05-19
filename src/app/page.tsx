@@ -1,7 +1,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, FlaskConical, MonitorSmartphone, BarChart3, LibraryBig } from "lucide-react";
+import { ArrowRight, FlaskConical, MonitorSmartphone, BarChart3, BookOpenText, FileQuestion, GalleryVerticalEnd } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { SectionContainer } from "@/components/shared/section-container";
@@ -29,19 +29,33 @@ const features = [
     href: "/dados-reais",
     aiHint: "scientific charts"
   },
-  // { // "Fontes e Referências" removido desta seção conforme solicitado
-  //   icon: <LibraryBig className="w-10 h-10 mb-4 text-primary" />,
-  //   title: "Fontes e Referências",
-  //   description: "Consulte as bases que sustentam nosso conteúdo.",
-  //   href: "/referencias",
-  //   aiHint: "books knowledge"
-  // },
+  {
+    icon: <BookOpenText className="w-10 h-10 mb-4 text-primary" />,
+    title: "Glossário Crítico do Corpo",
+    description: "Entenda termos chave como 'medicalização', 'gordofobia', 'cultura da dieta' e outros conceitos importantes.",
+    href: "/glossario",
+    aiHint: "knowledge definitions"
+  },
+  {
+    icon: <FileQuestion className="w-10 h-10 mb-4 text-primary" />,
+    title: "Mitos e Verdades",
+    description: "Desmistificamos crenças populares e promessas milagrosas sobre emagrecimento e dietas.",
+    href: "/mitos-e-verdades",
+    aiHint: "question mark truth"
+  },
+  {
+    icon: <GalleryVerticalEnd className="w-10 h-10 mb-4 text-primary" />,
+    title: "O Corpo na História e Cultura",
+    description: "Explore como os padrões de beleza e a percepção corporal mudaram ao longo do tempo.",
+    href: "/corpo-historia-cultura",
+    aiHint: "history art body"
+  },
 ];
 
 export default function HomePage() {
   return (
     <>
-      <SectionContainer className="pt-16 pb-10 md:pt-24 md:pb-16 text-center bg-secondary dark:bg-card">
+      <SectionContainer className="pt-16 pb-10 md:pt-24 md:pb-16 text-center bg-background dark:bg-card">
         <AnimatedScrollWrapper animation="translate-y-up">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl text-foreground">
             Corpo em Disputa
@@ -67,7 +81,7 @@ export default function HomePage() {
             Navegue Pelas Seções
           </h2>
         </AnimatedScrollWrapper>
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"> {/* Ajustado para lg:grid-cols-3 para acomodar 3 itens */}
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {features.map((feature, index) => (
             <AnimatedScrollWrapper 
               key={feature.title} 
@@ -95,7 +109,7 @@ export default function HomePage() {
         </div>
       </SectionContainer>
       
-      <SectionContainer className="bg-secondary dark:bg-card">
+      <SectionContainer className="bg-background dark:bg-card"> {/* Updated from bg-secondary to bg-background */}
          <AnimatedScrollWrapper animation="fade-in">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">

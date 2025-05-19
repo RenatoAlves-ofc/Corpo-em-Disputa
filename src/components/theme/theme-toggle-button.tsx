@@ -1,6 +1,5 @@
 "use client"
 
-import *<h1>Corpo em Disputa</h1>
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 

@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -54,10 +55,10 @@ export default function Footer() {
 
   return (
     <footer className="border-t py-8 bg-background">
-      <div className="container mx-auto text-center text-sm text-muted-foreground">
-        <p>&copy; {currentYear} Corpo em Disputa. Todos os direitos reservados.</p>
-        <p className="mt-1">Um olhar crítico sobre a medicalização do corpo.</p>
-        <div className="mt-4">
+      <div className="container mx-auto text-sm text-muted-foreground">
+        <p className="text-center">&copy; {currentYear} Corpo em Disputa. Todos os direitos reservados.</p>
+        <p className="mt-1 text-right">Um olhar crítico sobre a medicalização do corpo.</p>
+        <div className="mt-4 text-right">
           <Button variant="outline" size="sm" onClick={handleShare} className="hover-scale-103">
             <Share2 className="mr-2 h-4 w-4" />
             Compartilhar Página

@@ -9,15 +9,15 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from "@/components/ui/button";
 import { Loader2, ExternalLink, Sparkles, FileText, AlertTriangle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { useLanguage } from '@/contexts/language-context'; // Added
+import { useLanguage } from '@/contexts/language-context'; 
 
 interface Article {
   id: string;
-  title: string; // Already translated from parent
-  source: string; // Already translated from parent
+  title: string; 
+  source: string; 
   year: number;
   link: string;
-  content: string; // Full content for summarization
+  content: string; 
   aiHint?: string;
 }
 
@@ -26,7 +26,7 @@ interface ArticleSummaryCardProps {
 }
 
 export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
-  const { t } = useLanguage(); // Added
+  const { t } = useLanguage(); 
   const [summary, setSummary] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -41,6 +41,7 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
         const input: SummarizeArticleInput = { articleContent: article.content };
         const result = await summarizeArticle(input);
         setSummary(result.summary);
+        console.log(`AI Summary for article "${article.title}":`, result.summary); // Added console.log
         toast({
           title: t('dadosReais.articleCard.toastSummaryGeneratedTitle'),
           description: t('dadosReais.articleCard.toastSummaryGeneratedDescription'),
@@ -122,5 +123,3 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
     </Card>
   );
 }
-
-    

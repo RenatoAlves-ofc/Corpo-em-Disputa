@@ -1,7 +1,7 @@
 {
   "siteName": "Body Undone",
-  "pageTitle": "Body Undone | Exploring Weight Loss Drugs",
-  "pageDescription": "Critically exploring the use of weight loss drugs and their impacts on health, social media, and aesthetic standards.",
+  "pageTitle": "Body Undone | Home",
+  "pageDescription": "Critically explore the use of weight-loss drugs, their impact on health, social media, and aesthetic standards.",
   "navigation": {
     "home": "Home",
     "medications": "Medications",
@@ -13,418 +13,466 @@
   },
   "hero": {
     "title": "Body Undone",
-    "subtitle": "A critical exploration of weight loss drugs, media impact, and contemporary aesthetic standards.",
-    "ctaButton": "Explore Medications"
+    "subtitle": "A critical analysis of weight-loss drugs, media influence, and the complex aesthetic standards of today.",
+    "ctaButton": "Start Exploring"
   },
-  "sectionsTitle": "Browse Sections",
+  "sectionsTitle": "Browse The Sections",
   "featureButton": "Learn More",
   "features": {
     "medications": {
       "title": "Medications Under Scrutiny",
-      "description": "Types, risks, and regulations of weight loss medications."
+      "description": "Explore the types, risks, and regulations of drugs used for weight loss."
     },
     "media": {
       "title": "Media and Aesthetic Standards",
-      "description": "The influence of media and social networks on body perception."
+      "description": "Understand how media and social networks influence body perception."
     },
     "data": {
       "title": "Data and Evidence",
-      "description": "Scientific research and recent numbers on the topic."
+      "description": "See what scientific research and the latest numbers say about the topic."
     },
     "glossary": {
       "title": "Critical Body Glossary",
-      "description": "Understand key terms like medicalization, fatphobia, and diet culture."
+      "description": "Unravel key terms and concepts about the body, health, and society."
     },
     "myths": {
       "title": "Myths and Truths",
-      "description": "Debunking popular beliefs about weight loss and diets."
+      "description": "Confront popular beliefs with evidence-based facts."
     },
     "history": {
       "title": "The Body in History and Culture",
-      "description": "How beauty standards and body perception have changed over time."
+      "description": "Analyze how beauty ideals and the relationship with the body have evolved over time."
     }
   },
   "commitment": {
     "title": "Our Commitment",
-    "text": "This space is dedicated to a careful and evidence-based analysis of the complex universe of weight loss medications and their intersections with health, society, and culture. Our goal is to provide clear information, promote critical thinking, and encourage open dialogue about aesthetic pressures and the medicalization of the body. We believe in the importance of conscious and well-informed decisions for individual and collective health and well-being."
-  },
-  "toast": {
-    "languageChangedTo": "Language changed to {{lang}}",
-    "fullSiteTranslationNotImplemented": "Navigation labels have been updated. Full site content translation is not yet implemented.",
-    "languageIsNow": "Language is now {{lang}}."
-  },
-  "lang": {
-    "pt": "Portuguese (BR)",
-    "en": "English (EN)"
+    "text": "This space is dedicated to critical and informed reflection. We do not promote the indiscriminate use of medications or simplistic solutions. Our goal is to foster conscious debate, valuing integral health and respect for body diversity. The information presented here does not replace qualified professional advice."
   },
   "footer": {
     "sourcesLink": "Sources and References",
     "copyright": "© {{year}} Body Undone. All rights reserved.",
-    "lastUpdated": "Content updated in {{year}}.",
-    "policy": "Usage Policy (Example)",
+    "policy": "Usage Policy (Placeholder)",
+    "lastUpdated": "Content updated in {{year}}",
     "shareButton": "Share",
     "shareLinkButton": "Share Link",
     "generateQRButton": "Generate QR Code",
-    "qrScanOrClick": "Scan or click to enlarge",
-    "qrGenerating": "Generating QR Code...",
-    "qrAltExpand": "Enlarge page QR Code",
+    "qrScanOrClick": "Scan or click to enlarge.",
+    "qrAltExpand": "Enlarge QR Code",
     "qrAltForPage": "QR Code for page: {{url}}",
-    "qrDialogTitle": "Page QR Code",
-    "qrDialogDescription": "Scan to access this page on another device.",
     "qrAltExpandedForPage": "Enlarged QR Code for page: {{url}}",
+    "qrGenerating": "Generating QR Code...",
+    "qrDialogTitle": "Page QR Code",
+    "qrDialogDescription": "Scan to access on another device.",
     "toast": {
       "linkCopiedTitle": "Link Copied!",
       "linkCopiedDescription": "The page link has been copied to the clipboard.",
       "copyErrorTitle": "Copy Error",
       "copyErrorDescription": "Could not copy the link.",
       "shareCancelledTitle": "Sharing Cancelled",
-      "shareCancelledDescription": "You cancelled the share action.",
+      "shareCancelledDescription": "The share action was cancelled.",
       "shareUnavailableTitle": "Sharing Unavailable",
-      "shareUnavailableDescription": "Native sharing is not available. The link will be copied.",
-      "shareErrorTitle": "Error Sharing",
-      "shareErrorDescription": "An error occurred while trying to share. The link will be copied."
+      "shareUnavailableDescription": "Native sharing is unavailable. The link will be copied instead.",
+      "shareErrorTitle": "Sharing Error",
+      "shareErrorDescription": "An error occurred. The link will be copied as an alternative."
+    }
+  },
+  "toast": {
+    "languageChangedTo": "Language changed to {{lang}}",
+    "fullSiteTranslationNotImplemented": "Navigation labels have been changed. Full site content translation is not yet implemented.",
+    "lang": {
+      "pt": "Portuguese",
+      "en": "English"
     }
   },
   "dadosReais": {
     "page": {
-      "title": "Real Data and Research",
-      "subtitle": "Studies, statistics, and evidence-based information on obesity and medications."
+      "title": "Data and Evidence",
+      "subtitle": "Information and statistics from reliable sources on obesity, medications, and their contexts."
     },
     "alert": {
-      "title": "Focus on Evidence",
-      "description": "This section presents AI-generated summaries (when requested) of relevant articles and data. Always consult the original sources for complete information."
+      "title": "Critical Data Analysis",
+      "description": "The data presented are excerpts from studies and reports. It is crucial to interpret them within the context of their methodologies and not as absolute truths. Science is constantly evolving."
     },
     "sampleArticles": {
       "article1": {
-        "title": "Global Obesity: Facts and Figures",
+        "title": "Global Obesity Overview",
         "source": "World Health Organization (WHO)"
       },
       "article2": {
-        "title": "Efficacy of Semaglutide in Obesity (STEP 1 Study)",
-        "source": "The Lancet"
+        "title": "Efficacy of Semaglutide in Adults with Obesity",
+        "source": "The Lancet (STEP 1 Study)"
       },
       "article3": {
-        "title": "Monitoring of Weight Loss Drugs in Brazil",
-        "source": "ANVISA"
+        "title": "Regulation and Monitoring of Weight Loss Drugs in Brazil",
+        "source": "ANVISA (Brazilian Health Regulatory Agency)"
       },
       "article4": {
-        "title": "Social Media and Body Image: Meta-analysis",
+        "title": "Social Media and Body Image: A Meta-Analysis",
         "source": "PubMed Central (NCBI)"
       }
     },
     "articleCard": {
-      "imageAlt": "Image representing the article: {{title}}",
+      "imageAlt": "Data visualization for the article: {{title}}",
       "sourcePrefix": "Source:",
-      "summaryAITitle": "AI Summary",
+      "summaryAITitle": "AI Summary (Experimental)",
       "summaryError": "Error generating summary. Please try again.",
-      "summaryPlaceholder": "Click below to generate an AI summary of the article.",
-      "toastSummaryGeneratedTitle": "Summary Generated!",
-      "toastSummaryGeneratedDescription": "The article summary has been processed.",
-      "toastSummaryErrorTitle": "Summary Error",
-      "toastSummaryErrorDescription": "Could not generate the summary.",
-      "buttonGenerateNewSummary": "Generate New AI Summary",
+      "summaryPlaceholder": "Click below to generate a summary of this article using AI (experimental).",
       "buttonSummarizeAI": "Summarize with AI",
-      "buttonReadFull": "Read Full Article"
+      "buttonGenerateNewSummary": "Generate New Summary",
+      "buttonReadFull": "Read Full Article",
+      "toastSummaryGeneratedTitle": "Summary Generated!",
+      "toastSummaryGeneratedDescription": "The article summary was successfully generated.",
+      "toastSummaryErrorTitle": "Summary Error",
+      "toastSummaryErrorDescription": "Could not generate the article summary."
     },
     "criticalAnalysis": {
-      "title": "Critical Analysis and Contextualization",
-      "paragraph1": "It is fundamental to interpret data and research with a critical eye. Statistics can reveal trends but do not tell the full story of each individual. The effectiveness of a medication in a clinical study may vary in the daily practice of different populations.",
-      "paragraph2": "Always consider the context: who funded the research? What are the possible conflicts of interest? Are the results applicable to your reality? Scientific information is dynamic; new discoveries can complement or question previous studies. This site aims to foster reflection, not offer absolute truths."
+      "title": "The Importance of Critical Analysis",
+      "paragraph1": "When consuming data and statistics, especially on sensitive topics like health and weight, it is essential to maintain a critical stance. Ask yourself about the origin of the data, the methodology used, possible biases, and who funded the research.",
+      "paragraph2": "No single study offers a complete picture. Science advances through replication, debate, and peer review. Be wary of miraculous solutions or excessive generalizations based on a single piece of data."
     }
+  },
+  "keywords": {
+    "banned": "Banned",
+    "restricted": "Restricted"
   },
   "medicamentosPage": {
     "page": {
-      "title": "Weight Loss Medications",
-      "subtitle": "Information on the main drugs, their risks, and regulations."
+      "title": "Medications Under Scrutiny",
+      "subtitle": "Detailed information about some medications used for weight loss, their risks, and regulatory status."
     },
     "medicationCard": {
-      "imageAlt": "Illustrative image of the medication {{medicationName}}",
+      "imageAlt": "Illustrative image of {{medicationName}}",
       "risksTitle": "Main Risks and Side Effects",
-      "regulationsTitle": "Regulation and Status",
-      "footerNote": "Summary information. Consult a healthcare professional and the package insert for complete details."
+      "regulationsTitle": "Main Regulation",
+      "footerNote": "This information is a summary and does not replace medical consultation. Self-medication is dangerous."
     },
     "medications": {
       "semaglutida": {
-        "name": "Semaglutide (Ozempic, Wegovy, Rybelsus)",
-        "description": "GLP-1 receptor agonist, initially for type 2 diabetes, also approved for obesity. Administered by subcutaneous injection or orally.",
+        "name": "Semaglutide (Ozempic®, Wegovy®, Rybelsus®)",
+        "description": "GLP-1 receptor agonist, initially for type 2 diabetes, also approved for obesity. Administered by injection or orally.",
         "risks": [
           "Nausea, vomiting, diarrhea, constipation",
-          "Pancreatitis",
-          "Diabetic retinopathy (in patients with diabetes)",
-          "Injection site reactions",
-          "Potential risk of thyroid C-cell tumors (observed in rodent studies)"
+          "Pancreatitis (rare, but serious)",
+          "Thyroid C-cell tumors (observed in rodents)",
+          "Diabetic retinopathy (in patients with type 2 diabetes)",
+          "Injection site reactions"
         ],
         "regulations": [
-          "Approved by ANVISA, FDA, EMA",
+          "Approved by ANVISA for diabetes and obesity (Wegovy®)",
+          "Approved by FDA and EMA for similar indications",
           "Sold under medical prescription"
         ]
       },
       "liraglutida": {
-        "name": "Liraglutide (Saxenda, Victoza)",
-        "description": "Another GLP-1 receptor agonist, similar to semaglutide. Used for type 2 diabetes and obesity. Daily subcutaneous injection.",
+        "name": "Liraglutide (Victoza®, Saxenda®)",
+        "description": "Another GLP-1 receptor agonist, used for type 2 diabetes (Victoza®) and obesity (Saxenda®). Daily injection administration.",
         "risks": [
           "Nausea, vomiting, diarrhea",
           "Hypoglycemia (especially if used with other antidiabetics)",
-          "Pancreatitis",
-          "Gallbladder disease",
-          "Potential risk of thyroid C-cell tumors"
+          "Pancreatitis, gallbladder disease",
+          "Increased heart rate",
+          "Risk of thyroid C-cell tumors (in rodents)"
         ],
         "regulations": [
-          "Approved by ANVISA, FDA, EMA",
+          "Approved by ANVISA, FDA, and EMA",
           "Sold under medical prescription"
         ]
       },
       "sibutramina": {
-        "name": "Sibutramine",
-        "description": "Serotonin-norepinephrine reuptake inhibitor, acts on the central nervous system to increase satiety. Controversial use.",
+        "name": "Sibutramine (Reductil®, Sibus®)",
+        "description": "Serotonin and norepinephrine reuptake inhibitor, acts on the central nervous system to increase satiety.",
         "risks": [
           "Increased blood pressure and heart rate",
-          "Insomnia, dry mouth, constipation",
-          "Increased cardiovascular risk (heart attack, stroke)",
-          "Anxiety, mood swings"
+          "Dry mouth, constipation, insomnia",
+          "Anxiety, headaches",
+          "Increased cardiovascular risk in patients with history"
         ],
         "regulations": [
-          "Restricted or banned use in many countries (including USA and EU)",
-          "In Brazil: Controlled sale with special prescription (B2) and liability term"
+          "Restricted use in Brazil (List B2 - anorexigenic psychotropics), with a Term of Responsibility",
+          "Banned in several countries (USA, European Union) due to cardiovascular risks"
         ]
       },
       "anfetaminas": {
         "name": "Amphetamines and Derivatives (Femproporex, Anfepramone, Mazindol)",
-        "description": "Central nervous system stimulants with anorectic effect. High potential for dependence and severe side effects.",
+        "description": "Central nervous system stimulants with a potent anorexigenic effect. High potential for dependence and serious adverse effects.",
         "risks": [
-          "Chemical dependence and tolerance",
-          "Pulmonary hypertension, cardiac arrhythmias",
-          "Psychosis, paranoia, severe anxiety",
-          "Insomnia, irritability"
+          "Chemical and psychological dependence",
+          "Hypertension, tachycardia, arrhythmias",
+          "Insomnia, irritability, amphetamine psychosis",
+          "Long-term brain and cardiovascular damage"
         ],
         "regulations": [
-          "Femproporex, Anfepramone, Mazindol: Had registration canceled and later reinstated in Brazil under strict conditions.",
-          "Banned in many countries",
-          "Sale with special prescription (B2) and strict control"
+          "Femproporex and Anfepramone: List B2 (anorexigenic psychotropics) in Brazil, highly restricted use",
+          "Mazindol: Withdrawn from the market in many countries, including Brazil",
+          "Strongly discouraged by most medical societies for weight loss"
         ]
       }
     },
     "importantConsiderations": {
       "title": "Important Considerations",
-      "paragraph1": "The use of weight loss medications should always be guided and monitored by a qualified healthcare professional. Self-medication is dangerous and can pose serious risks.",
-      "paragraph2": "No medication is a magic solution. The treatment of obesity and overweight usually involves a multidisciplinary approach, including lifestyle changes, balanced nutrition, physical activity, and, when necessary, psychological support.",
-      "paragraph3": "This site does not replace medical consultation. The information presented here is educational and aims to promote critical discussion on the topic."
-    },
-    "keywords": {
-      "banned": "Banned",
-      "restricted": "Restricted"
+      "paragraph1": "Weight loss medications can be useful tools in specific health contexts, such as obesity with comorbidities, always under strict medical supervision. However, they are not magic solutions and carry risks.",
+      "paragraph2": "The pursuit of a body idealized by the media should not be the driving force for using these substances. Aesthetic pressure can lead to decisions detrimental to physical and mental health. It is crucial to openly discuss the risks and benefits with a qualified healthcare professional.",
+      "paragraph3": "Remember: health goes beyond the number on the scale. Prioritize healthy lifestyle habits, multidisciplinary support, and a positive relationship with your body."
     }
   },
   "midiaEsteticaPage": {
     "page": {
-      "title": "Media, Body, and Aesthetic Standards",
-      "subtitle": "Analyzing the influence of media and social networks on our relationship with the body and the pursuit of medications."
+      "title": "Media, Influence, and Aesthetic Culture",
+      "subtitle": "How media narratives and social media dynamics shape our perception of the body and the use of medications."
     },
     "topics": {
       "instagram": {
-        "title": "The Instagram Showcase and Edited Reality",
-        "content": "Instagram often displays a filtered and edited reality, where 'perfect' bodies and idealized lifestyles are the norm. This constant exposure can lead to social comparison, low self-esteem, and the pursuit of quick fixes, like medications, to achieve standards that are often unattainable and even harmful to health. The 'before and after' culture and the direct or indirect promotion of restrictive diets and weight loss products by digital influencers intensify this pressure, especially among younger people."
+        "title": "The Dictatorship of Filters and the 'Perfect Life' on Instagram",
+        "content": "Instagram and other social networks often present an edited and idealized reality. Filters that alter appearance, carefully chosen angles, and the flaunting of a 'perfect' lifestyle create unattainable standards, generating frustration and social comparison. This incessant search for digital validation can drive the use of drastic methods to achieve an 'Instagrammable' body, including medications."
       },
       "disinformation": {
-        "title": "Disinformation and Miraculous Promises Online",
-        "content": "Social media and the internet are fertile grounds for the spread of disinformation about health and weight loss. Promises of quick and easy results, often associated with unregulated products or the misuse of medications, circulate freely. The lack of verification and the speed at which false information spreads can induce people to risk their health in pursuit of an aesthetic ideal, ignoring the dangers of self-medication and substances without scientific proof."
+        "title": "Disinformation and Veiled Advertising of Medications",
+        "content": "Digital influencers, often without health expertise, promote weight-loss drugs covertly or overtly, omitting risks and exaggerating benefits. Misinformation about side effects, drug interactions, and the actual need for use can have serious consequences for those who consume this content uncritically."
       },
       "mentalHealth": {
-        "title": "Impact on Mental Health: Anxiety and Body Dysmorphia",
-        "content": "Aesthetic pressure, amplified by social media, has a significant impact on mental health. The relentless pursuit of an 'ideal' body can trigger or worsen conditions like anxiety, depression, and eating disorders, such as anorexia and bulimia. Body dysmorphia, an excessive preoccupation with perceived flaws in appearance, is also a common consequence, leading to obsessive behaviors and, in some cases, the indiscriminate use of medications to alter physical form."
+        "title": "Impact on Mental Health: Anxiety, Depression, and Body Image",
+        "content": "Constant exposure to 'ideal' bodies and pressure to fit aesthetic standards can trigger or worsen anxiety, depression, eating disorders, and body dysmorphia. The search for medication often arises as a desperate attempt to alleviate this psychological suffering, without addressing the underlying causes."
       },
       "fatphobia": {
-        "title": "Structural Fatphobia and the Medicalization of 'Failure'",
-        "content": "Fatphobia, the prejudice and discrimination against fat people, is deeply rooted in our society and perpetuated by the media. Fat bodies are often associated with illness, laziness, or lack of self-control, ignoring the multifactorial complexity of obesity. This stigmatizing view contributes to excessive medicalization, where the fat body is seen as a 'failure' to be corrected with medications, restrictive diets, or surgeries, often without considering the individual's overall health and well-being."
+        "title": "Structural Fatphobia and the Pathologization of Fat Bodies",
+        "content": "Fatphobia, prejudice against fat people, is rooted in our society and manifests in media, medicine, and social relations. This aversion to fat bodies contributes to the indiscriminate pathologization of obesity and pressure for fat people to seek weight loss at any cost, often resorting to medications without real clinical indication or proper monitoring."
       }
     },
     "reflection": {
-      "title": "Critical Reflection: Beyond the Image",
-      "paragraph": "It is crucial to develop a critical eye towards the messages we consume in the media and on social networks. Questioning imposed standards, valuing body diversity, and prioritizing physical and mental health over unattainable aesthetic ideals are fundamental steps towards a healthier relationship with oneself and the world.",
-      "quote": "\"Beauty begins the moment you decide to be yourself.\" - Coco Chanel (adapted for context)"
+      "title": "Critical Reflection: Who Profits from Your Dissatisfaction?",
+      "paragraph": "It is fundamental to question the narratives presented to us. The beauty, pharmaceutical, and digital influencer industries often profit from body dissatisfaction and the promise of quick fixes. Developing a critical eye towards what we consume in the media is the first step towards a healthier relationship with our body and our choices.",
+      "quote": "\"Beauty is in the eye of the beholder... or the seller?\""
     }
   },
   "glossarioPage": {
     "page": {
       "title": "Critical Body Glossary",
-      "subtitle": "Understand key terms and concepts about body, health, and society."
+      "subtitle": "Unravel key terms and concepts about the body, health, and society."
     },
     "alert": {
       "title": "Under Construction",
-      "description": "This section is being carefully crafted to bring clear and contextualized definitions. Check back soon to explore our glossary!"
-    }
+      "description": "This section is being carefully crafted to bring clear and contextualized definitions. Check back soon for the full content!"
+    },
+    "terms": [
+      {
+        "id": "medicalizacao",
+        "name": "Medicalization",
+        "definition": "Process by which problems that are not intrinsically medical (social, personal, behavioral) come to be defined and treated as medical issues. In the context of the body, it can lead to seeking pharmaceutical solutions for aesthetic concerns or natural variations in body shape."
+      },
+      {
+        "id": "gordofobia",
+        "name": "Fatphobia",
+        "definition": "Prejudice, discrimination, and aversion towards fat people. It manifests in various forms, from hostile comments and social exclusion to medical neglect and difficulty accessing services and spaces. Fatphobia contributes to the internalization of body shame and the incessant pursuit of weight loss."
+      },
+      {
+        "id": "culturaDaDieta",
+        "name": "Diet Culture",
+        "definition": "A set of social beliefs and practices that value a thin body as the ideal of health and beauty, promoting food restriction, calorie counting, and the constant pursuit of weight loss. Diet culture often ignores body diversity and can lead to dysfunctional eating behaviors."
+      },
+      {
+        "id": "padraoEstetico",
+        "name": "Aesthetic Standard",
+        "definition": "A socially constructed ideal of beauty valued in a particular era and culture. These standards are often disseminated by the media and can exert strong pressure on individuals, especially women, to conform to a specific model of body, hair, skin, etc."
+      }
+    ],
+    "termSectionTitle": "Defined Terms"
   },
   "mitosVerdadesPage": {
     "page": {
       "title": "Myths and Truths about Weight Loss",
-      "subtitle": "Unveiling common beliefs and important information based on evidence."
+      "subtitle": "Confront popular beliefs with evidence-based scientific facts."
     },
     "alert": {
       "title": "Under Construction",
-      "description": "We are gathering information and fact-checking to demystify the world of weight loss. Content available soon!"
-    }
+      "description": "We are gathering evidence-based information to debunk common beliefs about weight loss. Check back soon!"
+    },
+    "items": [
+      {
+        "id": "dietasRestritivas",
+        "myth": "Myth: Very restrictive diets are the best way to lose weight quickly.",
+        "truth": "Truth: Highly restrictive diets can lead to initial weight loss but are difficult to sustain long-term and can cause nutritional deficiencies, yo-yo effect, and eating disorders.",
+        "explanation": "The healthiest and most sustainable approach to weight management involves balanced dietary re-education, regular physical activity, and professional guidance, focusing on lasting lifestyle changes."
+      },
+      {
+        "id": "remediosMagicos",
+        "myth": "Myth: There is a magic pill to lose weight effortlessly and without risks.",
+        "truth": "Truth: There are no magic solutions. Weight loss medications, when indicated, are auxiliary tools within a multidisciplinary treatment and always carry risks and potential side effects that must be evaluated by a doctor.",
+        "explanation": "The promise of quick and easy weight loss usually hides health risks or ineffectiveness. Be wary of miraculous products and misleading advertising, especially online."
+      },
+      {
+        "id": "gorduraLocalizada",
+        "myth": "Myth: Specific exercises eliminate localized fat in certain body parts.",
+        "truth": "Truth: Fat loss occurs generally throughout the body, not in a localized manner just with specific exercises for an area. Genetics and body type influence where fat is stored and lost.",
+        "explanation": "Localized exercises strengthen the muscles in the region, which is beneficial, but fat reduction in that specific area depends on an overall caloric deficit, achieved with a balanced diet and exercises that promote energy expenditure."
+      }
+    ],
+    "itemSectionTitle": "Myths Debunked"
   },
   "corpoHistoriaCulturaPage": {
     "page": {
       "title": "The Body in History and Culture",
-      "subtitle": "A journey through the evolution of beauty standards and body perception over time."
+      "subtitle": "A brief exploration of how beauty ideals and body perception have changed over time and across different cultures."
     },
     "alert": {
       "title": "Under Construction",
-      "description": "Get ready for a fascinating journey! This section is being created to explore the diverse cultural and historical facets of the body. Check back soon!"
-    }
+      "description": "This section is being prepared to offer a historical and cultural perspective on beauty standards. Check back soon!"
+    },
+    "points": [
+      {
+        "id": "greciaAntiga",
+        "title": "Ancient Greece: The Harmony of Proportions",
+        "description": "In Ancient Greece, the ideal of male beauty, especially, was centered on proportion, symmetry, and athletic development. Sculptures like Polykleitos' Doryphoros exemplify the search for mathematical perfection of the body. For women, beauty was more associated with fertility and grace.",
+        "aiHint": "greek statue"
+      },
+      {
+        "id": "renascimento",
+        "title": "Renaissance: The Celebration of Curves",
+        "description": "During the European Renaissance, art began to value more curvaceous and robust female bodies, as seen in the works of artists like Titian and Rubens. These forms were associated with health, prosperity, and fertility, contrasting with thinness, which in some periods could be linked to poverty or illness.",
+        "aiHint": "renaissance painting"
+      },
+      {
+        "id": "seculoXXAnos20",
+        "title": "20th Century (1920s): The 'Garçonne' Silhouette",
+        "description": "In the 1920s, after World War I, a new ideal of female beauty emerged: the 'garçonne'. It was characterized by a more androgynous silhouette, with small breasts, narrow hips, and short hair. This standard reflected social changes and the greater freedom women had gained.",
+        "aiHint": "1920s flapper"
+      },
+      {
+        "id": "seculoXXI",
+        "title": "21st Century: Diversity and Digital Pressure",
+        "description": "Currently, multiple aesthetic standards coexist, driven by globalization and social media. There is a growing discourse on valuing body diversity, but paradoxically, the pressure for an often unattainable ideal (thin, toned, 'perfect') is intensified by filters and influencer culture.",
+        "aiHint": "social media diversity"
+      }
+    ],
+    "pointSectionTitle": "Historical and Cultural Perspectives"
   },
   "referenciasPage": {
     "page": {
-      "title": "References and Sources",
-      "subtitle": "Consult the materials that support the content and discussions presented on this site."
+      "title": "Sources and References",
+      "subtitle": "Consult the bases that support the content of this site, organized by relevance and type."
     },
     "categories": [
       {
         "id": "medicamentos",
         "iconName": "Pill",
-        "title": "Weight Loss Medications",
-        "description": "Scientific information, clinical studies, guidelines, and regulations on drugs used for weight loss.",
+        "title": "Weight Loss Medications: Science and Regulation",
+        "description": "Studies, guidelines, and information from official bodies on substances used in the treatment of obesity and for weight loss purposes.",
         "items": [
           {
-            "id": "med-1",
-            "title": "Use of Semaglutide for Obesity: A Systematic Review (Example)",
-            "author": "Journal of Advanced Medical Research",
-            "summary": "This review analyzes the efficacy and safety of semaglutide in patients with obesity, based on randomized clinical trials published between 2022 and 2024. It points to significant weight loss but highlights the need for monitoring gastrointestinal side effects.",
-            "url": "https://www.example.com/semaglutide-review",
-            "type": "Science",
-            "year": 2024
-          },
-          {
-            "id": "med-2",
-            "title": "ANVISA Technical Note on New GLP-1 Agonists (Example)",
+            "id": "anvisa_semaglutida",
+            "title": "Technical Note on Semaglutide for Obesity",
             "author": "ANVISA (Brazilian Health Regulatory Agency)",
-            "summary": "Official ANVISA document establishing criteria for the approval and monitoring of new drugs in the GLP-1 receptor agonist class in Brazil, including pharmacovigilance requirements.",
-            "url": "https://www.gov.br/anvisa/pt-br/example-link",
+            "summary": "Official ANVISA document detailing the approval, indications, risks, and monitoring of semaglutide (Wegovy®) for the treatment of obesity in Brazil.",
+            "url": "https://www.gov.br/anvisa/pt-br",
             "type": "Official Body",
             "year": 2023
-          }
-        ]
-      },
-      {
-        "id": "midia-cultura",
-        "iconName": "Tv",
-        "title": "Media, Influence, and Aesthetic Culture",
-        "description": "Analyses of the role of social and traditional media in constructing aesthetic standards and promoting medicalization.",
-        "items": [
-          {
-            "id": "midia-1",
-            "title": "The Impact of TikTok on the Body Image of Brazilian Adolescents (Example)",
-            "author": "Communication Studies Journal",
-            "summary": "Qualitative research investigating how the consumption of content about diets and 'perfect bodies' on TikTok correlates with body dissatisfaction and the search for quick weight loss solutions among young people.",
-            "url": "https://www.example.com/tiktok-body-image",
-            "type": "Research",
-            "year": 2023
           },
           {
-            "id": "midia-2",
-            "title": "Undisclosed Advertising of Weight Loss Drugs by Influencers: An Ethical Issue (Example)",
-            "author": "Media Observatory",
-            "summary": "Opinion article discussing the ethical and legal implications of undisclosed advertising of weight loss drugs by digital influencers, and the responsibility of platforms.",
-            "url": "https://www.example.com/influencers-ethics",
-            "type": "Opinion Article",
-            "year": 2022
-          }
-        ]
-      },
-      {
-        "id": "psicologico",
-        "iconName": "Brain",
-        "title": "Psychological Impacts and Eating Disorders",
-        "description": "Publications on the relationship between aesthetic pressure, medication use, and mental health, including eating disorders.",
-        "items": [
-          {
-            "id": "psico-1",
-            "title": "The Relationship between Weight Loss Medication Use and Anxiety Symptoms (Example)",
-            "author": "Journal of Mental Health & Clinical Psychology",
-            "summary": "Longitudinal study following patients using weight loss medications, assessing the incidence of anxiety and depression symptoms throughout treatment.",
-            "url": "https://www.example.com/meds-anxiety-study",
+            "id": "thelancet_step1",
+            "title": "Semaglutide Treatment Effect in People with Obesity (STEP 1)",
+            "author": "John P.H. Wilding et al. (The Lancet)",
+            "summary": "Pivotal randomized clinical trial demonstrating the efficacy of weekly semaglutide 2.4mg in weight reduction in adults with obesity, published in The Lancet.",
+            "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(21)00213-0/fulltext",
             "type": "Science",
-            "year": 2024
-          }
-        ]
-      },
-      {
-        "id": "etica-legislacao",
-        "iconName": "Scale",
-        "title": "Ethics, Legislation, and Advertising",
-        "description": "Legal documents, regulations, and ethical discussions on the marketing and advertising of medications.",
-        "items": [
+            "year": 2022
+          },
           {
-            "id": "etica-1",
-            "title": "CFM Resolution No. XXXX/2023 - Medication Prescription (Example)",
+            "id": "cfm_resolucao_anorexigenos",
+            "title": "CFM Resolution on Prescription of Anorectics",
             "author": "Federal Council of Medicine (CFM)",
-            "summary": "Update of CFM guidelines for prescribing weight loss medications, emphasizing individualized assessment and associated risks.",
-            "url": "https://portal.cfm.org.br/example-resolution",
+            "summary": "CFM guidelines and regulations governing the prescription of anorexigenic drugs by doctors in Brazil, including sibutramine, aiming at patient safety.",
+            "url": "https://portal.cfm.org.br",
             "type": "Legal Document",
             "year": 2023
           }
         ]
       },
       {
-        "id": "dados-estatisticas",
-        "iconName": "BarChart3",
-        "title": "Data and Statistics (Brazil and World)",
-        "description": "Reports and quantitative data on medication consumption, obesity, and public health trends.",
+        "id": "midia_influencia",
+        "iconName": "Tv",
+        "title": "Media, Influence, and Aesthetic Culture",
+        "description": "Analyses of the impact of social media, advertising, and beauty standards on body perception and the pursuit of weight loss solutions.",
         "items": [
           {
-            "id": "dados-1",
-            "title": "Global Report on Obesity and Drug Use - WHO 2023 (Example)",
-            "author": "World Health Organization (WHO)",
-            "summary": "Detailed analysis of global obesity trends and the growing market for weight loss drugs, with prevalence data and health expenditure.",
-            "url": "https://www.who.int/example-obesity-report",
-            "type": "Report",
+            "id": "nexo_ozempic",
+            "title": "Ozempic: what science and social media say about the drug",
+            "author": "Nexo Jornal",
+            "summary": "Investigative report by Nexo Jornal that cross-references scientific information about semaglutide with its popularization and discussions on social media, addressing off-label uses and risks.",
+            "url": "https://www.nexojornal.com.br",
+            "type": "Journalism",
             "year": 2023
-          }
-        ]
-      },
-      {
-        "id": "depoimentos-narrativas",
-        "iconName": "MessageSquareText",
-        "title": "Real Testimonials and Narratives (Curated)",
-        "description": "Reports and research bringing to light experiences of users and health professionals, selected with criteria.",
-        "items": [
+          },
           {
-            "id": "depo-1",
-            "title": "Voices of Experience: Reports on Using Ozempic for Weight Loss (Example)",
-            "author": "XYZ News Portal (Example of Curated Journalism)",
-            "summary": "Collection of anonymous testimonials from individuals who used semaglutide (Ozempic) for weight loss, addressing both perceived benefits and challenges/side effects. Content verified and edited for clarity.",
-            "url": "https://www.example.com/ozempic-stories",
+            "id": "apublica_influencers",
+            "title": "Diet influencers: who profits from the promise of easy weight loss?",
+            "author": "Agência Pública",
+            "summary": "Investigation into how digital influencers promote weight loss products and methods, often without scientific basis and with veiled advertising, and the ethical impacts of this.",
+            "url": "https://apublica.org",
             "type": "Journalism",
             "year": 2024
           }
         ]
       },
       {
-        "id": "fontes-institucionais",
-        "iconName": "Building",
-        "title": "Other Relevant Institutional Sources",
-        "description": "Direct links to important organizations in health and regulation.",
+        "id": "impactos_psicologicos",
+        "iconName": "Brain",
+        "title": "Psychological Impacts and Eating Disorders",
+        "description": "Publications on the relationship between body image, aesthetic pressure, mental health, and the development of eating disorders.",
         "items": [
-          { "id": "fi-1", "title": "World Health Organization (WHO)", "author": "WHO", "summary": "Leading international public health organization.", "url": "https://www.who.int", "type": "Official Body" },
-          { "id": "fi-2", "title": "ANVISA", "author": "ANVISA", "summary": "Brazilian Health Regulatory Agency.", "url": "https://www.gov.br/anvisa/pt-br", "type": "Official Body" },
-          { "id": "fi-3", "title": "FDA (U.S. Food and Drug Administration)", "author": "FDA", "summary": "U.S. regulatory agency for food and drugs.", "url": "https://www.fda.gov", "type": "Official Body" },
-          { "id": "fi-4", "title": "Fiocruz (Oswaldo Cruz Foundation)", "author": "Fiocruz", "summary": "Research and development institution in public health in Brazil.", "url": "https://portal.fiocruz.br", "type": "Official Body" },
-          { "id": "fi-5", "title": "PubMed Central", "author": "NCBI", "summary": "Free digital archive of biomedical and life sciences literature.", "url": "https://www.ncbi.nlm.nih.gov/pmc/", "type": "Science" },
-          { "id": "fi-6", "title": "SciELO", "author": "SciELO", "summary": "Online scientific electronic library of scientific journals.", "url": "https://scielo.org", "type": "Science" },
-          { "id": "fi-7", "title": "Nexo Jornal", "author": "Nexo Jornal", "summary": "Brazilian digital newspaper focused on in-depth journalism.", "url": "https://www.nexojornal.com.br", "type": "Journalism" }
+          {
+            "id": "fiocruz_saudemental_imagem",
+            "title": "Mental Health and Body Image in the Digital Age",
+            "author": "Fiocruz (Oswaldo Cruz Foundation)",
+            "summary": "Article or report from Fiocruz discussing how exposure to unrealistic beauty standards in digital media can negatively affect the mental health of young people and adults, contributing to anxiety and body dysmorphia.",
+            "url": "https://portal.fiocruz.br",
+            "type": "Official Body",
+            "year": 2023
+          },
+          {
+            "id": "abeso_diretrizes_obesidade",
+            "title": "Brazilian Guidelines for Obesity",
+            "author": "ABESO (Brazilian Association for the Study of Obesity and Metabolic Syndrome)",
+            "summary": "Comprehensive ABESO document that, among other topics, addresses the psychosocial aspects of obesity and the importance of multidisciplinary care, including mental health.",
+            "url": "https://abeso.org.br/",
+            "type": "Science",
+            "year": 2022
+          }
+        ]
+      },
+      {
+        "id": "dados_estatisticas",
+        "iconName": "BarChart3",
+        "title": "Data and Statistics (Brazil and World)",
+        "description": "Reports and quantitative data on obesity, medication use, and pharmaceutical market trends.",
+        "items": [
+          {
+            "id": "oms_relatorio_obesidade_global",
+            "title": "Global Obesity Report 2024 (Example)",
+            "author": "World Health Organization (WHO)",
+            "summary": "Annual WHO report (hypothetical for 2024, search for the latest) with updated statistics on the prevalence of obesity and overweight in adults and children globally and by region, including Brazil.",
+            "url": "https://www.who.int",
+            "type": "Official Body",
+            "year": 2024
+          },
+          {
+            "id": "iqvia_mercado_farma",
+            "title": "Brazilian Pharmaceutical Market Trends",
+            "author": "IQVIA Brazil",
+            "summary": "Market analysis (usually paid or summarized in news) by IQVIA on the growth of the pharmaceutical sector in Brazil, potentially including data on the sale of weight loss drugs.",
+            "url": "https://www.iqvia.com",
+            "type": "Journalism",
+            "year": 2023
+          }
         ]
       }
     ],
     "nota": {
-      "title": "Note on Sources",
-      "paragraph": "We prioritize official, academic, and media sources with recognized credibility. The list above is not exhaustive and contains illustrative examples; it represents the main types of references used and that can be consulted for the construction of the site's content. We encourage the search for more in-depth knowledge directly from the cited sources and other relevant publications."
+      "title": "Note About Sources",
+      "paragraph": "We prioritize official, academic, and media sources with recognized credibility. The list above is not exhaustive but represents the main types of references used in constructing the site's content. We encourage further in-depth exploration directly from the cited sources."
     },
+    "accessLinkTitle": "Access original source for article: {{title}}",
     "authorInstitutionLabel": "Author/Institution:",
-    "publishedInLabel": "Published in:",
-    "noReferencesInCategory": "No specific references added in this category yet.",
-    "sourceTypeLabel": "Source Type:",
-    "accessLinkTitle": "Access {{title}} (opens in new tab)"
+    "publishedInLabel": "Published in",
+    "noReferencesInCategory": "No references available in this category at the moment."
   }
 }
 

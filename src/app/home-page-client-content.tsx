@@ -2,7 +2,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, FlaskConical, MonitorSmartphone, BarChart3, BookOpenCheck, CheckCircle, FileText } from "lucide-react"; // Updated icons
+import { ArrowRight, FlaskConical, MonitorSmartphone, BarChart3, BookOpenCheck, CheckCircle, FileText } from "lucide-react"; 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { SectionContainer } from "@/components/shared/section-container";
@@ -11,7 +11,7 @@ import { useLanguage } from "@/contexts/language-context";
 import React, { useEffect, useState } from "react";
 import { DelayedLink } from "@/components/shared/delayed-link";
 import { AnimatePresence, motion } from 'framer-motion';
-import { cn } from "@/lib/utils"; // Added import
+import { cn } from "@/lib/utils"; 
 
 interface FeatureConfig {
   icon: JSX.Element;
@@ -19,45 +19,83 @@ interface FeatureConfig {
   descriptionKey: string;
   href: string;
   aiHint: string;
-  bgColorClass?: string; // For subtle background colors
+  bgColorClass?: string; 
 }
 
-// Updated featureConfigs based on the prompt's 4 main sections.
-// Other pages like Glossário, Mitos e Verdades, História e Cultura are still navigable via MainNav.
 const featureConfigs: FeatureConfig[] = [
   {
     icon: <FlaskConical className="w-12 h-12 mb-4 text-primary" />,
-    titleKey: "homePage.features.medications.title", // Re-using existing key, content will be updated in JSON
-    descriptionKey: "homePage.features.medications.description", // Re-using existing key
+    titleKey: "homePage.features.medications.title", 
+    descriptionKey: "homePage.features.medications.description", 
     href: "/medicamentos",
     aiHint: "science lab experiment",
     bgColorClass: "bg-block-pink dark:bg-block-pink"
   },
   {
     icon: <MonitorSmartphone className="w-12 h-12 mb-4 text-primary" />,
-    titleKey: "homePage.features.media.title", // Re-using existing key
-    descriptionKey: "homePage.features.media.description", // Re-using existing key
+    titleKey: "homePage.features.media.title", 
+    descriptionKey: "homePage.features.media.description", 
     href: "/midia-e-estetica",
     aiHint: "social media influence",
     bgColorClass: "bg-block-blue dark:bg-block-blue"
   },
   {
     icon: <BarChart3 className="w-12 h-12 mb-4 text-primary" />,
-    titleKey: "homePage.features.data.title", // Re-using existing key
-    descriptionKey: "homePage.features.data.description", // Re-using existing key
+    titleKey: "homePage.features.data.title", 
+    descriptionKey: "homePage.features.data.description", 
     href: "/dados-reais",
     aiHint: "data charts statistics",
     bgColorClass: "bg-block-pink dark:bg-block-pink"
   },
   {
-    icon: <BookOpenCheck className="w-12 h-12 mb-4 text-primary" />, // Using BookOpenCheck for "Fontes e Referências"
-    titleKey: "homePage.features.references.title", // New key needed
-    descriptionKey: "homePage.features.references.description", // New key needed
+    icon: <BookOpenCheck className="w-12 h-12 mb-4 text-primary" />, 
+    titleKey: "homePage.features.references.title", 
+    descriptionKey: "homePage.features.references.description", 
     href: "/referencias",
     aiHint: "books library knowledge",
     bgColorClass: "bg-block-blue dark:bg-block-blue"
   },
+  {
+    icon: <FileText className="w-12 h-12 mb-4 text-primary" />,
+    titleKey: "homePage.features.glossary.title",
+    descriptionKey: "homePage.features.glossary.description",
+    href: "/glossario",
+    aiHint: "dictionary definition",
+    bgColorClass: "bg-block-pink dark:bg-block-pink"
+  },
+  {
+    icon: <CheckCircle className="w-12 h-12 mb-4 text-primary" />,
+    titleKey: "homePage.features.myths.title",
+    descriptionKey: "homePage.features.myths.description",
+    href: "/mitos-e-verdades",
+    aiHint: "truth versus myth",
+    bgColorClass: "bg-block-blue dark:bg-block-blue"
+  },
+  {
+    icon: <BookOpenCheck className="w-12 h-12 mb-4 text-primary" />, // Re-using icon, consider a different one
+    titleKey: "homePage.features.historyCulture.title",
+    descriptionKey: "homePage.features.historyCulture.description",
+    href: "/corpo-historia-cultura",
+    aiHint: "historical artifacts",
+    bgColorClass: "bg-block-pink dark:bg-block-pink"
+  }
 ];
+
+// Helper function to safely get and format translated string with markup
+const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any): string => {
+  const rawText = tFunction(textKey);
+  if (typeof rawText === 'string') {
+    return rawText
+      .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
+      .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
+  }
+  console.warn(`[HomePageClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
+  // Fallback to the key itself if it's a string, otherwise an empty string.
+  // This helps identify missing/malformed translations during development.
+  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : ''; // Sanitize key just in case
+};
+
 
 export default function HomePageClientContent() {
   const { t, language } = useLanguage();
@@ -69,19 +107,22 @@ export default function HomePageClientContent() {
   const [showTour, setShowTour] = useState(false);
   const [currentHighlightIndex, setCurrentHighlightIndex] = useState(0);
 
-  const tourSections = React.useMemo(() => [
-    { title: t('homePage.features.medications.title'), icon: <FlaskConical/>, description: t('homePage.features.medications.description')},
-    { title: t('homePage.features.media.title'), icon: <MonitorSmartphone/>, description: t('homePage.features.media.description')},
-    { title: t('homePage.features.data.title'), icon: <BarChart3/>, description: t('homePage.features.data.description')},
-    { title: t('homePage.features.references.title'), icon: <BookOpenCheck/>, description: t('homePage.features.references.description')},
-    { title: t('navigation.glossary'), icon: <FileText/>, description: t('glossarioPage.page.subtitle')},
-    { title: t('navigation.mythsAndTruths'), icon: <CheckCircle/>, description: t('mitosVerdadesPage.page.subtitle')},
-    // Add other main pages to the tour if desired
-  ].map(feature => ({
-    ...feature,
-    // Ensure icon is cloned properly for tour styling
-    icon: React.isValidElement(feature.icon) ? feature.icon : <FlaskConical/> 
-  })), [t, language]);
+  const tourSections = React.useMemo(() => {
+    const mainFeatures = featureConfigs.filter(f => f.href !== "/referencias"); // Exclude references from main tour
+    return [
+      ...mainFeatures.map(feature => ({
+        title: t(feature.titleKey),
+        icon: feature.icon,
+        description: t(feature.descriptionKey)
+      })),
+      // Manually add other key pages if not in featureConfigs or if they need custom tour entries
+      // Example:
+      // { title: t('navigation.references'), icon: <BookOpenCheck/>, description: t('referenciasPage.page.subtitle')},
+    ].map(feature => ({
+      ...feature,
+      icon: React.isValidElement(feature.icon) ? feature.icon : <FlaskConical/> 
+    }));
+  }, [t, language]);
 
   const handleStartTour = () => {
     setCurrentHighlightIndex(0);
@@ -121,9 +162,9 @@ export default function HomePageClientContent() {
               <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground">
                 {tourSections[currentHighlightIndex].title}
               </h3>
-               <p className="text-md sm:text-lg text-muted-foreground mt-4 leading-relaxed">
-                {tourSections[currentHighlightIndex].description}
-              </p>
+               <p className="text-md sm:text-lg text-muted-foreground mt-4 leading-relaxed"
+                  dangerouslySetInnerHTML={{ __html: getFormattedHtml(featureConfigs[currentHighlightIndex]?.descriptionKey || '', t) }}
+               />
             </motion.div>
           )}
         </AnimatePresence>
@@ -151,9 +192,9 @@ export default function HomePageClientContent() {
           </h1>
         </AnimatedScrollWrapper>
         <AnimatedScrollWrapper animation="translate-y-up" delay={0.1}>
-          <p className="mt-6 text-lg leading-relaxed text-muted-foreground max-w-2xl mx-auto">
-            {t('homePage.hero.subtitle')}
-          </p>
+          <p className="mt-6 text-lg leading-relaxed text-muted-foreground max-w-2xl mx-auto"
+             dangerouslySetInnerHTML={{ __html: getFormattedHtml('homePage.hero.subtitle', t) }}
+           />
         </AnimatedScrollWrapper>
         <AnimatedScrollWrapper animation="fade-in" delay={0.2}>
           <Button size="lg" className="mt-10 hover-scale-103" onClick={handleStartTour}>
@@ -168,7 +209,7 @@ export default function HomePageClientContent() {
             {t('homePage.sectionsTitle')}
           </h2>
         </AnimatedScrollWrapper>
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2"> {/* 2 columns on desktop */}
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2"> 
           {featureConfigs.map((feature, index) => (
             <AnimatedScrollWrapper
               key={feature.href}
@@ -177,26 +218,15 @@ export default function HomePageClientContent() {
             >
               <Card className={cn(
                 "h-full flex flex-col hover:shadow-xl transition-shadow duration-300 group-hover-scale-102 shadow-md",
-                feature.bgColorClass || 'bg-card' // Apply subtle background color
+                feature.bgColorClass || 'bg-card' 
                 )}>
                 <CardHeader className="items-center text-center p-6">
                   {feature.icon}
                   <CardTitle className="text-2xl mt-2">{t(feature.titleKey)}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex-grow text-center p-6 pt-0">
-                  {/* Example of textual highlights. These would come from JSON or be applied around t() calls */}
                   <CardDescription className="leading-relaxed text-base">
-                    {feature.titleKey === "homePage.features.medications.title" ? (
-                        <span dangerouslySetInnerHTML={{ __html: t('homePage.features.medications.description').replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
-                    ) : feature.titleKey === "homePage.features.media.title" ? (
-                        <span dangerouslySetInnerHTML={{ __html: t('homePage.features.media.description').replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
-                    ) : feature.titleKey === "homePage.features.data.title" ? (
-                         <span dangerouslySetInnerHTML={{ __html: t('homePage.features.data.description').replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
-                    ): feature.titleKey === "homePage.features.references.title" ? (
-                         <span dangerouslySetInnerHTML={{ __html: t('homePage.features.references.description').replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
-                    ) : (
-                      t(feature.descriptionKey)
-                    )}
+                     <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(feature.descriptionKey, t) }} />
                   </CardDescription>
                 </CardContent>
                 <div className="p-6 pt-0">
@@ -218,9 +248,9 @@ export default function HomePageClientContent() {
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             {t('homePage.commitment.title')}
           </h2>
-          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-            {t('homePage.commitment.text')}
-          </p>
+          <p className="mt-6 text-lg leading-relaxed text-muted-foreground"
+             dangerouslySetInnerHTML={{ __html: getFormattedHtml('homePage.commitment.text', t) }}
+          />
            <Image
             src="https://i.ibb.co/1f6Zn4By/corpo-em-disputa.png"
             alt={t('homePage.commitment.imageAlt')}

@@ -7,9 +7,9 @@ import { PageHeader } from "@/components/shared/page-header";
 import { ArticleSummaryCard } from "@/components/sections/dados-reais/article-summary-card";
 import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Info, BarChartHorizontalBig, CheckCircle } from "lucide-react"; // Changed icon
+import { Info, BarChartHorizontalBig, CheckCircle } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
-import { cn } from "@/lib/utils"; // Added import
+import { cn } from "@/lib/utils";
 
 interface SampleArticle {
   id: string;
@@ -60,6 +60,19 @@ const sampleArticlesData: SampleArticle[] = [
   }
 ];
 
+// Helper function to safely get and format translated string with markup
+const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any): string => {
+  const rawText = tFunction(textKey);
+  if (typeof rawText === 'string') {
+    return rawText
+      .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
+      .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
+  }
+  console.warn(`[DadosReaisClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
+  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : ''; 
+};
+
 export default function DadosReaisClientContent() {
   const { t, language } = useLanguage();
 
@@ -74,10 +87,7 @@ export default function DadosReaisClientContent() {
   }));
 
   const alertTitle = t('dadosReais.alert.title');
-  const alertDescription = t('dadosReais.alert.description');
   const analysisTitle = t('dadosReais.criticalAnalysis.title');
-  const analysisP1 = t('dadosReais.criticalAnalysis.paragraph1');
-  const analysisP2 = t('dadosReais.criticalAnalysis.paragraph2');
 
   return (
     <SectionContainer>
@@ -91,7 +101,7 @@ export default function DadosReaisClientContent() {
           <Info className="h-5 w-5 text-primary" />
           <AlertTitle className="font-semibold text-primary">{alertTitle}</AlertTitle>
           <AlertDescription className="text-foreground/80">
-            <span dangerouslySetInnerHTML={{ __html: alertDescription.replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
+            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.alert.description', t) }} />
           </AlertDescription>
         </Alert>
       </AnimatedScrollWrapper>
@@ -107,10 +117,10 @@ export default function DadosReaisClientContent() {
         <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center">
           <CheckCircle className="w-7 h-7 mr-3 text-primary" /> {analysisTitle}
         </h2>
-        <p className="text-muted-foreground mb-3 leading-relaxed" dangerouslySetInnerHTML={{ __html: analysisP1.replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
-        <p className="text-muted-foreground leading-relaxed" dangerouslySetInnerHTML={{ __html: analysisP2.replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
+        <p className="text-muted-foreground mb-3 leading-relaxed" dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.criticalAnalysis.paragraph1', t) }} />
+        <p className="text-muted-foreground leading-relaxed" dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.criticalAnalysis.paragraph2', t) }} />
         <blockquote className="mt-4 pl-4 border-l-4 border-primary italic text-muted-foreground">
-           <span dangerouslySetInnerHTML={{ __html: t('dadosReais.criticalAnalysis.quote').replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
+           <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.criticalAnalysis.quote', t) }} />
         </blockquote>
       </AnimatedScrollWrapper>
     </SectionContainer>

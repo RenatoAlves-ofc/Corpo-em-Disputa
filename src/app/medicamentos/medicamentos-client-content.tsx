@@ -7,16 +7,16 @@ import { SectionContainer } from "@/components/shared/section-container";
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { AlertCircle, ShieldCheck, Info, CheckCircle, FlaskConical, Thermometer, ListChecks } from "lucide-react";
+import { Info, CheckCircle, FlaskConical, Thermometer, ShieldCheck, ListChecks } from "lucide-react";
 import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
 import { useLanguage } from "@/contexts/language-context";
-import { cn } from "@/lib/utils"; // Added import
+import { cn } from "@/lib/utils";
 
 interface MedicationDisplayData {
   id: string;
   name: string;
   description: string;
-  topics: { titleKey: string; itemsKey: string; icon: JSX.Element }[]; // For structured topics
+  topics: { titleKey: string; itemsKey: string; icon: JSX.Element }[];
   originalImageSrc: string;
   aiHint: string;
   bgColorClass?: string;
@@ -42,12 +42,43 @@ const medicationsBaseDetails = [
     bgColorClass: "bg-block-pink dark:bg-block-pink"
   },
   { 
-    id: "anfepramona", // Added anfepramona as per prompt example
+    id: "anfepramona",
     aiHint: "assorted medical capsules", 
     placeholderImage: "https://placehold.co/600x400.png",
     bgColorClass: "bg-block-blue dark:bg-block-blue"
   },
 ];
+
+// Helper function to safely get and format translated string with markup
+const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any): string => {
+  const rawText = tFunction(textKey);
+  if (typeof rawText === 'string') {
+    return rawText
+      .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
+      .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
+  }
+  console.warn(`[MedicamentosClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
+  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : ''; 
+};
+
+const getFormattedListHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any): string[] => {
+  const rawItems = tFunction(textKey);
+  if (Array.isArray(rawItems)) {
+    return rawItems.map(item => {
+      if (typeof item === 'string') {
+        return item
+          .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
+          .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
+          .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
+      }
+      return ''; // Fallback for non-string items in array
+    });
+  }
+  console.warn(`[MedicamentosClientContent] Translation for list key '${textKey}' was not an array. Received:`, rawItems);
+  return [];
+};
+
 
 export default function MedicamentosClientContent() {
   const { t, language } = useLanguage();
@@ -60,22 +91,22 @@ export default function MedicamentosClientContent() {
   useEffect(() => {
     const initialData = medicationsBaseDetails.map(medBase => {
       const name = t(`medicamentosPage.medications.${medBase.id}.name`);
-      const description = t(`medicamentosPage.medications.${medBase.id}.description`);
+      const description = t(`medicamentosPage.medications.${medBase.id}.description`); // This is a key for a string
       
       const topics = [
         { 
           titleKey: 'medicamentosPage.medicationCard.substancesTitle', 
-          itemsKey: `medicamentosPage.medications.${medBase.id}.substances`,
+          itemsKey: `medicamentosPage.medications.${medBase.id}.substances`, // This is a key for an array of strings
           icon: <FlaskConical className="w-5 h-5 mr-2 text-primary" />
         },
         { 
           titleKey: 'medicamentosPage.medicationCard.effectsTitle', 
-          itemsKey: `medicamentosPage.medications.${medBase.id}.effects`,
+          itemsKey: `medicamentosPage.medications.${medBase.id}.effects`, // Key for array
           icon: <Thermometer className="w-5 h-5 mr-2 text-destructive" />
         },
         { 
           titleKey: 'medicamentosPage.medicationCard.regulationsTitle', 
-          itemsKey: `medicamentosPage.medications.${medBase.id}.regulations`,
+          itemsKey: `medicamentosPage.medications.${medBase.id}.regulations`, // Key for array
           icon: <ShieldCheck className="w-5 h-5 mr-2 text-green-600 dark:text-green-400" />
         },
       ];
@@ -83,7 +114,7 @@ export default function MedicamentosClientContent() {
       return {
         id: medBase.id,
         name,
-        description,
+        description, // This will be used by getFormattedHtml
         topics,
         originalImageSrc: medBase.placeholderImage,
         aiHint: medBase.aiHint,
@@ -112,7 +143,7 @@ export default function MedicamentosClientContent() {
                   <Image
                     src={med.originalImageSrc}
                     alt={t('medicamentosPage.medicationCard.imageAlt', { medicationName: med.name })}
-                    fill // Changed from layout="fill" to fill
+                    fill
                     objectFit="cover"
                     className="group-hover-scale-102 transition-transform"
                     data-ai-hint={med.aiHint}
@@ -120,16 +151,17 @@ export default function MedicamentosClientContent() {
                 </div>
                 <CardTitle className="text-2xl font-bold">{med.name}</CardTitle>
                 <CardDescription className="mt-1 leading-relaxed">
-                    <span dangerouslySetInnerHTML={{ __html: med.description.replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
+                    <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(med.description, t) }} />
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex-grow p-6 pt-0">
                 {med.topics.map(topic => {
-                  const topicItems = t(topic.itemsKey);
-                  // Ensure topicItems is an array before mapping
-                  const itemsArray = Array.isArray(topicItems) ? topicItems : (typeof topicItems === 'string' ? [topicItems] : []);
-                  
-                  if (itemsArray.length === 0 && topic.titleKey !== 'medicamentosPage.medicationCard.regulationsTitle') return null; // Hide if no items unless it's regulations
+                  // For itemsKey, we expect an array of strings from t()
+                  const itemsArray = t(topic.itemsKey); 
+                  const regulationsArray = Array.isArray(itemsArray) ? itemsArray.map(item => typeof item === 'string' ? item : '') : [];
+
+
+                  if (regulationsArray.length === 0 && topic.titleKey !== 'medicamentosPage.medicationCard.regulationsTitle') return null;
 
                   return (
                     <div key={topic.titleKey} className="mt-4">
@@ -142,7 +174,7 @@ export default function MedicamentosClientContent() {
                       </h3>
                       {topic.titleKey === 'medicamentosPage.medicationCard.regulationsTitle' ? (
                         <div className="flex flex-wrap gap-2">
-                          {itemsArray.map((reg: string, regIdx: number) => (
+                          {regulationsArray.map((reg: string, regIdx: number) => (
                             <Badge key={regIdx} variant={
                               reg.toLowerCase().includes(t('keywords.banned', {defaultValue: "banid"}).toLowerCase()) || 
                               reg.toLowerCase().includes(t('keywords.restricted', {defaultValue: "restrit"}).toLowerCase()) ? 
@@ -154,10 +186,10 @@ export default function MedicamentosClientContent() {
                         </div>
                       ) : (
                         <ul className="space-y-1 text-sm text-muted-foreground">
-                          {itemsArray.map((item: string, itemIdx: number) => (
+                          {getFormattedListHtml(topic.itemsKey, t).map((itemHtml: string, itemIdx: number) => (
                             <li key={itemIdx} className="flex items-start">
                               <CheckCircle className="w-4 h-4 mr-2 mt-1 text-primary shrink-0" />
-                              <span dangerouslySetInnerHTML={{ __html: item.replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
+                              <span dangerouslySetInnerHTML={{ __html: itemHtml }} />
                             </li>
                           ))}
                         </ul>
@@ -169,7 +201,7 @@ export default function MedicamentosClientContent() {
               <CardFooter className="p-6 pt-2">
                 <p className="text-xs text-muted-foreground italic flex items-start">
                   <Info size={16} className="mr-2 mt-0.5 shrink-0" />
-                  {t('medicamentosPage.medicationCard.footerNote')}
+                  <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('medicamentosPage.medicationCard.footerNote', t) }}/>
                 </p>
               </CardFooter>
             </Card>
@@ -182,11 +214,11 @@ export default function MedicamentosClientContent() {
           <ListChecks className="w-7 h-7 mr-3 text-primary" /> {t('medicamentosPage.importantConsiderations.title')}
         </h2>
         <blockquote className="pl-4 border-l-4 border-primary italic text-muted-foreground my-4">
-            {t('medicamentosPage.importantConsiderations.quote')}
+            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('medicamentosPage.importantConsiderations.quote', t) }}/>
         </blockquote>
-         <p className="text-muted-foreground mb-3 leading-relaxed" dangerouslySetInnerHTML={{ __html: t('medicamentosPage.importantConsiderations.paragraph1').replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
-         <p className="text-muted-foreground mb-3 leading-relaxed" dangerouslySetInnerHTML={{ __html: t('medicamentosPage.importantConsiderations.paragraph2').replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
-         <p className="text-muted-foreground leading-relaxed" dangerouslySetInnerHTML={{ __html: t('medicamentosPage.importantConsiderations.paragraph3').replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
+         <p className="text-muted-foreground mb-3 leading-relaxed" dangerouslySetInnerHTML={{ __html: getFormattedHtml('medicamentosPage.importantConsiderations.paragraph1', t) }} />
+         <p className="text-muted-foreground mb-3 leading-relaxed" dangerouslySetInnerHTML={{ __html: getFormattedHtml('medicamentosPage.importantConsiderations.paragraph2', t) }} />
+         <p className="text-muted-foreground leading-relaxed" dangerouslySetInnerHTML={{ __html: getFormattedHtml('medicamentosPage.importantConsiderations.paragraph3', t) }} />
       </AnimatedScrollWrapper>
     </SectionContainer>
   );

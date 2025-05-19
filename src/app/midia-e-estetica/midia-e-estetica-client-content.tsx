@@ -6,10 +6,11 @@ import { useEffect } from "react";
 import { SectionContainer } from "@/components/shared/section-container";
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Quote, Users, TrendingUp, AlertTriangle, Camera, MonitorPlay, MessageCircleQuestion } from "lucide-react"; // Added more icons
+import { Quote, Users, TrendingUp, Camera, MonitorPlay, MessageCircleQuestion } from "lucide-react";
 import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
 import { useLanguage } from "@/contexts/language-context";
-import { cn } from "@/lib/utils"; // Added import
+import { cn } from "@/lib/utils";
+import React from "react";
 
 interface TopicConfig {
   id: string;
@@ -21,27 +22,27 @@ interface TopicConfig {
 
 const topicConfigs: TopicConfig[] = [
   {
-    id: "celebrityInfluence", // Updated ID
+    id: "celebrityInfluence",
     icon: <Users className="w-10 h-10 text-primary" />,
     imageSrc: "https://placehold.co/600x400.png",
     aiHint: "celebrity red carpet",
     bgColorClass: "bg-block-pink dark:bg-block-pink"
   },
   {
-    id: "filtersAndAI", // Updated ID
+    id: "filtersAndAI",
     icon: <Camera className="w-10 h-10 text-primary" />,
     imageSrc: "https://placehold.co/600x400.png",
     aiHint: "social media filter",
     bgColorClass: "bg-block-blue dark:bg-block-blue"
   },
   {
-    id: "digitalPressure", // Updated ID
+    id: "digitalPressure",
     icon: <TrendingUp className="w-10 h-10 text-primary" />,
     imageSrc: "https://placehold.co/600x400.png",
     aiHint: "person stressed phone",
     bgColorClass: "bg-block-pink dark:bg-block-pink"
   },
-   { // Added a 4th topic for better grid balance if needed, can be removed
+   { 
     id: "mediaLiteracy",
     icon: <MessageCircleQuestion className="w-10 h-10 text-primary" />,
     imageSrc: "https://placehold.co/600x400.png",
@@ -49,6 +50,19 @@ const topicConfigs: TopicConfig[] = [
     bgColorClass: "bg-block-blue dark:bg-block-blue"
   }
 ];
+
+// Helper function to safely get and format translated string with markup
+const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any): string => {
+  const rawText = tFunction(textKey);
+  if (typeof rawText === 'string') {
+    return rawText
+      .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
+      .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
+  }
+  console.warn(`[MidiaEsteticaClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
+  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : ''; 
+};
 
 export default function MidiaEsteticaClientContent() {
   const { t, language } = useLanguage();
@@ -60,7 +74,7 @@ export default function MidiaEsteticaClientContent() {
   const translatedTopics = topicConfigs.map(topic => ({
     ...topic,
     title: t(`midiaEsteticaPage.topics.${topic.id}.title`),
-    content: t(`midiaEsteticaPage.topics.${topic.id}.content`), // This will be the HTML string
+    contentKey: `midiaEsteticaPage.topics.${topic.id}.content`, 
   }));
 
   return (
@@ -94,7 +108,7 @@ export default function MidiaEsteticaClientContent() {
               <CardContent className="p-6 pt-0 flex-grow">
                 <p 
                   className="text-muted-foreground leading-relaxed"
-                  dangerouslySetInnerHTML={{ __html: topic.content.replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} 
+                  dangerouslySetInnerHTML={{ __html: getFormattedHtml(topic.contentKey, t) }} 
                 />
               </CardContent>
             </Card>
@@ -112,11 +126,13 @@ export default function MidiaEsteticaClientContent() {
         </CardHeader>
         <CardContent className="p-0">
           <blockquote 
-             className="text-center max-w-3xl mx-auto text-lg"
-             dangerouslySetInnerHTML={{ __html: t('midiaEsteticaPage.reflection.paragraph').replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }}
+             className="text-center max-w-3xl mx-auto text-lg leading-relaxed" // Added leading-relaxed
+             dangerouslySetInnerHTML={{ __html: getFormattedHtml('midiaEsteticaPage.reflection.paragraph', t) }}
            />
           <div className="mt-6 text-center">
-            <span className="italic text-primary font-medium">{t('midiaEsteticaPage.reflection.quote')}</span>
+            <span className="italic text-primary font-medium"
+              dangerouslySetInnerHTML={{ __html: getFormattedHtml('midiaEsteticaPage.reflection.quote', t) }}
+            />
           </div>
         </CardContent>
       </AnimatedScrollWrapper>

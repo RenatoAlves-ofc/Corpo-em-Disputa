@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
 import { useLanguage } from "@/contexts/language-context";
-import { cn } from "@/lib/utils"; // Added import
+import { cn } from "@/lib/utils"; 
 import {
   Scale,
   Shield,
@@ -29,15 +29,14 @@ import {
   Tv, 
   Users, 
   Bot,
-  CheckCircle,
   BookOpen
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 interface CulturalPoint {
   id: string;
-  title: string;
-  description: string;
+  titleKey: string; // Key for translation
+  descriptionKey: string; // Key for translation
   lucideIconName: string;
 }
 
@@ -45,6 +44,20 @@ const iconMap: { [key: string]: LucideIcon } = {
   Scale, Shield, Scroll, Palette, Gem, Film, Flower2, Dumbbell, Smartphone, Brain, Landmark,
   Hourglass, Castle, Paintbrush, Factory, Tv, Users, Bot, BookOpen
 };
+
+// Helper function to safely get and format translated string with markup
+const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any): string => {
+  const rawText = tFunction(textKey);
+  if (typeof rawText === 'string') {
+    return rawText
+      .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
+      .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
+  }
+  console.warn(`[CorpoHistoriaCulturaClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
+  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : ''; 
+};
+
 
 export default function CorpoHistoriaCulturaClientContent() {
   const { t, language } = useLanguage();
@@ -56,12 +69,15 @@ export default function CorpoHistoriaCulturaClientContent() {
   const pointsFromT = t('corpoHistoriaCulturaPage.points');
   const culturalPoints: CulturalPoint[] = (Array.isArray(pointsFromT) ? pointsFromT : []).map((point: any) => ({
     id: point.id,
-    title: point.title,
-    description: point.description,
+    titleKey: point.titleKey,
+    descriptionKey: point.descriptionKey,
     lucideIconName: point.lucideIconName || "Landmark", 
   }));
   
-  const pageAlert = t('corpoHistoriaCulturaPage.alert');
+  const pageAlertTitleKey = 'corpoHistoriaCulturaPage.alert.title';
+  const pageAlertDescriptionKey = 'corpoHistoriaCulturaPage.alert.description';
+  const itemDisclaimerKey = 'corpoHistoriaCulturaPage.itemDisclaimer';
+
 
   return (
     <SectionContainer>
@@ -69,13 +85,13 @@ export default function CorpoHistoriaCulturaClientContent() {
         title={<><BookOpen className="inline-block h-10 w-10 mr-3 text-primary" /> {t('corpoHistoriaCulturaPage.page.title')} ✨</>}
         subtitle={t('corpoHistoriaCulturaPage.page.subtitle')}
       />
-      {pageAlert && pageAlert.title && (
+      {t(pageAlertTitleKey) && (
          <AnimatedScrollWrapper>
             <Alert className="mb-10 bg-secondary dark:bg-card border-primary/30 shadow-md">
             <Info className="h-5 w-5 text-primary" />
-            <AlertTitle className="text-primary font-semibold">{pageAlert.title}</AlertTitle>
+            <AlertTitle className="text-primary font-semibold">{t(pageAlertTitleKey)}</AlertTitle>
             <AlertDescription className="text-foreground/80">
-                 <span dangerouslySetInnerHTML={{ __html: pageAlert.description.replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
+                 <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(pageAlertDescriptionKey, t) }} />
             </AlertDescription>
             </Alert>
         </AnimatedScrollWrapper>
@@ -85,7 +101,7 @@ export default function CorpoHistoriaCulturaClientContent() {
         <>
           <AnimatedScrollWrapper>
             <h2 className="text-2xl font-bold mb-12 text-foreground flex items-center justify-center">
-              {React.createElement(iconMap.Landmark, { className: "w-8 h-8 mr-3 text-primary" })} 
+              {React.createElement(iconMap.Landmark || BookOpen, { className: "w-8 h-8 mr-3 text-primary" })} 
               {t('corpoHistoriaCulturaPage.pointSectionTitle')}
             </h2>
           </AnimatedScrollWrapper>
@@ -97,7 +113,7 @@ export default function CorpoHistoriaCulturaClientContent() {
             ></div>
 
             {culturalPoints.map((point, index) => {
-              const IconComponent = iconMap[point.lucideIconName] || iconMap.Landmark;
+              const IconComponent = iconMap[point.lucideIconName] || iconMap.Landmark || BookOpen;
               const isContentOnTheLeft = index % 2 === 0; 
 
               return (
@@ -113,15 +129,16 @@ export default function CorpoHistoriaCulturaClientContent() {
                       <Card className="h-full flex flex-col overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 group-hover:scale-102 bg-card p-1">
                         <CardHeader className="p-4 md:p-5">
                           <CardTitle className="text-xl md:text-2xl text-primary font-bold">
-                              {point.title}
+                              {t(point.titleKey)}
                           </CardTitle>
                         </CardHeader>
                         <CardContent className="flex-grow p-4 md:p-5 pt-0">
                           <CardDescription className="leading-relaxed text-base">
-                            <span dangerouslySetInnerHTML={{ __html: point.description.replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
+                            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(point.descriptionKey, t) }} />
                           </CardDescription>
                            <p className="mt-4 text-xs italic text-muted-foreground/80">
-                              <Info size={14} className="inline-block mr-1" /> {t('corpoHistoriaCulturaPage.itemDisclaimer')}
+                              <Info size={14} className="inline-block mr-1" /> 
+                              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(itemDisclaimerKey, t) }} />
                           </p>
                         </CardContent>
                       </Card>
@@ -140,7 +157,7 @@ export default function CorpoHistoriaCulturaClientContent() {
           </div>
         </>
       ) : (
-        !pageAlert?.title && (
+        !t(pageAlertTitleKey) && (
           <AnimatedScrollWrapper>
             <p className="text-muted-foreground text-center py-10">
               {t('corpoHistoriaCulturaPage.noItems')}

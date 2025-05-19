@@ -4,19 +4,33 @@
 import { SectionContainer } from "@/components/shared/section-container";
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookOpenText, Info, CheckCircle } from "lucide-react"; // Added CheckCircle
+import { BookOpenText, Info, CheckCircle } from "lucide-react"; 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
 import { useLanguage } from "@/contexts/language-context";
 import { useEffect } from "react";
-import { cn } from "@/lib/utils"; // Added import
+import { cn } from "@/lib/utils"; 
 
 interface GlossaryTerm {
   id: string;
   name: string;
-  definition: string;
+  definitionKey: string; // Key for translation
   bgColorClass?: string;
 }
+
+// Helper function to safely get and format translated string with markup
+const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any): string => {
+  const rawText = tFunction(textKey);
+  if (typeof rawText === 'string') {
+    return rawText
+      .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
+      .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
+  }
+  console.warn(`[GlossarioClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
+  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : ''; 
+};
+
 
 export default function GlossarioClientContent() {
   const { t, language } = useLanguage();
@@ -28,12 +42,14 @@ export default function GlossarioClientContent() {
   const termsFromT = t('glossarioPage.terms');
   const glossaryTerms: GlossaryTerm[] = (Array.isArray(termsFromT) ? termsFromT : []).map((term: any, index: number) => ({
     id: term.id,
-    name: term.name, 
-    definition: term.definition,
+    name: t(term.nameKey || term.id), // Use nameKey if available
+    definitionKey: term.definitionKey,
     bgColorClass: index % 2 === 0 ? "bg-block-pink dark:bg-block-pink" : "bg-block-blue dark:bg-block-blue"
   }));
 
-  const pageAlert = t('glossarioPage.alert');
+  const pageAlertTitleKey = 'glossarioPage.alert.title';
+  const pageAlertDescriptionKey = 'glossarioPage.alert.description';
+
 
   return (
     <SectionContainer>
@@ -41,13 +57,13 @@ export default function GlossarioClientContent() {
         title={<><BookOpenText className="inline-block h-10 w-10 mr-3 text-primary" />{t('glossarioPage.page.title')} 📚</>}
         subtitle={t('glossarioPage.page.subtitle')}
       />
-      {pageAlert && pageAlert.title && (
+      {t(pageAlertTitleKey) && (
          <AnimatedScrollWrapper>
             <Alert className="mb-8 bg-secondary dark:bg-card shadow-md">
             <Info className="h-5 w-5 text-primary" />
-            <AlertTitle className="font-semibold text-primary">{pageAlert.title}</AlertTitle>
+            <AlertTitle className="font-semibold text-primary">{t(pageAlertTitleKey)}</AlertTitle>
             <AlertDescription className="text-foreground/80">
-                <span dangerouslySetInnerHTML={{ __html: pageAlert.description.replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
+                <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(pageAlertDescriptionKey, t) }} />
             </AlertDescription>
             </Alert>
         </AnimatedScrollWrapper>
@@ -73,7 +89,7 @@ export default function GlossarioClientContent() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="flex-grow p-6 pt-0">
-                    <p className="text-muted-foreground leading-relaxed" dangerouslySetInnerHTML={{ __html: item.definition.replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
+                    <p className="text-muted-foreground leading-relaxed" dangerouslySetInnerHTML={{ __html: getFormattedHtml(item.definitionKey, t) }} />
                   </CardContent>
                 </Card>
               </AnimatedScrollWrapper>
@@ -81,7 +97,7 @@ export default function GlossarioClientContent() {
           </div>
         </>
       ) : (
-        !pageAlert?.title && ( 
+        !t(pageAlertTitleKey) && ( 
           <AnimatedScrollWrapper>
             <p className="text-muted-foreground text-center py-10">
               {t('glossarioPage.noTerms')}

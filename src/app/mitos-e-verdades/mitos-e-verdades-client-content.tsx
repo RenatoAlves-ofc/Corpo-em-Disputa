@@ -64,12 +64,12 @@ export default function MitosVerdadesClientContent() {
                   <AccordionTrigger className="text-lg hover:text-primary transition-colors text-left">
                     <XCircle className="w-5 h-5 mr-2 text-destructive inline-block shrink-0" /> {item.myth}
                   </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground p-4 bg-card rounded-b-md space-y-3">
-                    <p className="font-semibold text-foreground flex items-start">
+                  <AccordionContent className="text-muted-foreground p-4 bg-card rounded-b-md">
+                    <p className="font-semibold text-foreground flex items-start mb-3">
                         <CheckCircle className="w-5 h-5 mr-2 text-green-600 dark:text-green-500 shrink-0 mt-0.5" /> {item.truth}
                     </p>
-                    <p className="leading-relaxed">{item.explanation}</p>
-                    <p className="mt-3 text-xs italic text-muted-foreground/80">
+                    <p className="leading-relaxed mb-4">{item.explanation}</p>
+                    <p className="text-xs italic text-muted-foreground/80">
                         {t('mitosVerdadesPage.itemDisclaimer')}
                     </p>
                   </AccordionContent>
@@ -90,5 +90,3 @@ export default function MitosVerdadesClientContent() {
     </SectionContainer>
   );
 }
-
-    

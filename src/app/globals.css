@@ -6,6 +6,7 @@
 body {
   font-family: var(--font-lora), serif; /* Changed from --font-geist-sans and Arial, Helvetica, sans-serif */
   transition: background-color 0.4s ease, color 0.4s ease;
+  line-height: 1.7; /* Added for better readability with Lora */
 }
 
 @layer base {

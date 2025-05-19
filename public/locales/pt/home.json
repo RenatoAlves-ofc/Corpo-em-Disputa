@@ -1,0 +1,65 @@
+
+{
+  "pageTitle": "Corpo em Disputa | Body Undone",
+  "pageDescription": "Explorando criticamente o uso de medicamentos para emagrecer e seus impactos na saúde, mídias sociais e padrões estéticos.",
+  "hero": {
+    "title": "Corpo em Disputa",
+    "subtitle": "Uma plataforma para explorar criticamente o uso de medicamentos para emagrecer e seus complexos impactos na saúde, nas dinâmicas sociais e nos padrões estéticos contemporâneos.",
+    "ctaButton": "Comece a Explorar"
+  },
+  "navigation": {
+    "home": "Início",
+    "medications": "Medicamentos",
+    "mediaAndAesthetics": "Mídia e Estética",
+    "realData": "Dados Reais",
+    "glossary": "Glossário",
+    "mythsAndTruths": "Mitos e Verdades",
+    "historyAndCulture": "História e Cultura"
+  },
+  "sectionsTitle": "Navegue Pelas Seções",
+  "features": {
+    "medications": {
+      "title": "Medicamentos Sob Lupa",
+      "description": "Explore os tipos, riscos e regulações dos medicamentos usados para emagrecer."
+    },
+    "media": {
+      "title": "Mídia e Padrões Estéticos",
+      "description": "Entenda como a mídia e as redes sociais influenciam a percepção do corpo e a busca por medicamentos."
+    },
+    "data": {
+      "title": "Dados e Evidências",
+      "description": "Veja o que dizem as pesquisas científicas e os números mais recentes sobre o tema."
+    },
+    "glossary": {
+      "title": "Glossário Crítico do Corpo",
+      "description": "Entenda termos chave como 'medicalização', 'gordofobia', 'cultura da dieta' e outros conceitos importantes."
+    },
+    "myths": {
+      "title": "Mitos e Verdades",
+      "description": "Desmistificamos crenças populares e promessas milagrosas sobre emagrecimento e dietas."
+    },
+    "history": {
+      "title": "O Corpo na História e Cultura",
+      "description": "Explore como os padrões de beleza e a percepção corporal mudaram ao longo do tempo."
+    }
+  },
+  "featureButton": "Saiba Mais",
+  "commitment": {
+    "title": "Nosso Compromisso",
+    "text": "\"Corpo em Disputa\" é um espaço dedicado à informação crítica e consciente. Não promovemos nem desaconselhamos o uso de medicamentos, mas buscamos oferecer um panorama abrangente e baseado em evidências para que você possa formar sua própria opinião. Nosso conteúdo é apenas para fins informativos e não substitui o aconselhamento médico profissional."
+  },
+  "footer": {
+    "copyright": "© {{year}} Corpo em Disputa. Todos os direitos reservados.",
+    "sourcesLink": "Fontes e Referências",
+    "policy": "Política de Uso (Conteúdo Educacional)",
+    "lastUpdated": "Conteúdo atualizado em {{year}}."
+  },
+  "toast": {
+    "languageChangedTo": "Idioma alterado para {{lang}}.",
+    "fullSiteTranslationNotImplemented": "Os rótulos de navegação foram alterados. A tradução completa do conteúdo do site não está implementada."
+  },
+  "lang": {
+    "pt": "Português",
+    "en": "Inglês"
+  }
+}

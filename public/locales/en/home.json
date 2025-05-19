@@ -1,0 +1,65 @@
+
+{
+  "pageTitle": "Body Undone | Corpo em Disputa",
+  "pageDescription": "Critically exploring the use of weight-loss drugs and their impacts on health, social media, and aesthetic standards.",
+  "hero": {
+    "title": "Body Undone",
+    "subtitle": "A platform to critically explore the use of weight-loss drugs and their complex impacts on health, social dynamics, and contemporary aesthetic standards.",
+    "ctaButton": "Start Exploring"
+  },
+  "navigation": {
+    "home": "Home",
+    "medications": "Medications",
+    "mediaAndAesthetics": "Media & Aesthetics",
+    "realData": "Real Data",
+    "glossary": "Glossary",
+    "mythsAndTruths": "Myths & Facts",
+    "historyAndCulture": "History & Culture"
+  },
+  "sectionsTitle": "Browse The Sections",
+  "features": {
+    "medications": {
+      "title": "Medications Under Scrutiny",
+      "description": "Explore the types, risks, and regulations of medications used for weight loss."
+    },
+    "media": {
+      "title": "Media & Aesthetic Standards",
+      "description": "Understand how media and social networks influence body perception and the pursuit of medication."
+    },
+    "data": {
+      "title": "Data & Evidence",
+      "description": "See what scientific research and the latest numbers say about the topic."
+    },
+    "glossary": {
+      "title": "Critical Body Glossary",
+      "description": "Understand key terms like 'medicalization,' 'fatphobia,' 'diet culture,' and other important concepts."
+    },
+    "myths": {
+      "title": "Myths & Facts",
+      "description": "We debunk popular beliefs and miracle promises about weight loss and diets."
+    },
+    "history": {
+      "title": "The Body in History & Culture",
+      "description": "Explore how beauty standards and body perception have changed over time."
+    }
+  },
+  "featureButton": "Learn More",
+  "commitment": {
+    "title": "Our Commitment",
+    "text": "\"Body Undone\" is a space dedicated to critical and conscious information. We do not promote or discourage the use of medications, but we seek to offer a comprehensive and evidence-based overview so you can form your own opinion. Our content is for informational purposes only and does not substitute professional medical advice."
+  },
+  "footer": {
+    "copyright": "© {{year}} Body Undone. All rights reserved.",
+    "sourcesLink": "Sources and References",
+    "policy": "Usage Policy (Educational Content)",
+    "lastUpdated": "Content updated in {{year}}."
+  },
+  "toast": {
+    "languageChangedTo": "Language changed to {{lang}}.",
+    "fullSiteTranslationNotImplemented": "Navigation labels have been changed. Full site content translation is not implemented."
+  },
+  "lang": {
+    "pt": "Portuguese",
+    "en": "English"
+  }
+}

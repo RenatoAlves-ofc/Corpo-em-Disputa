@@ -12,23 +12,21 @@ import React, { useState, useEffect } from "react";
 import { Slider } from "@/components/ui/slider";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/contexts/language-context"; // Added
 
-type NavItem = {
+type NavItemConfig = {
   href: string;
-  label: {
-    pt: string;
-    en: string;
-  };
+  labelKey: string; // Key for translation
 };
 
-const navItems: NavItem[] = [
-  { href: "/", label: { pt: "Início", en: "Home" } },
-  { href: "/medicamentos", label: { pt: "Medicamentos", en: "Medications" } },
-  { href: "/midia-e-estetica", label: { pt: "Mídia e Estética", en: "Media & Aesthetics" } },
-  { href: "/dados-reais", label: { pt: "Dados Reais", en: "Real Data" } },
-  { href: "/glossario", label: { pt: "Glossário", en: "Glossary" } },
-  { href: "/mitos-e-verdades", label: { pt: "Mitos e Verdades", en: "Myths & Facts" } },
-  { href: "/corpo-historia-cultura", label: { pt: "História e Cultura", en: "History & Culture" } },
+const navItemConfigs: NavItemConfig[] = [
+  { href: "/", labelKey: "navigation.home" },
+  { href: "/medicamentos", labelKey: "navigation.medications" },
+  { href: "/midia-e-estetica", labelKey: "navigation.mediaAndAesthetics" },
+  { href: "/dados-reais", labelKey: "navigation.realData" },
+  { href: "/glossario", labelKey: "navigation.glossary" },
+  { href: "/mitos-e-verdades", labelKey: "navigation.mythsAndTruths" },
+  { href: "/corpo-historia-cultura", labelKey: "navigation.historyAndCulture" },
 ];
 
 function ZoomController() {
@@ -85,11 +83,11 @@ function ZoomController() {
   };
 
   const decreaseZoom = () => {
-    updateZoom(zoomLevel - 5); // Adjusted step to 5 for quicker change
+    updateZoom(zoomLevel - 1);
   };
 
   const increaseZoom = () => {
-    updateZoom(zoomLevel + 5); // Adjusted step to 5 for quicker change
+    updateZoom(zoomLevel + 1);
   };
 
   if (!isClient) {
@@ -110,7 +108,7 @@ function ZoomController() {
 
   return (
     <div className="flex flex-col items-center gap-1 w-auto" title={`Zoom da página: ${zoomLevel}%`}>
-      <div className="flex items-center gap-2">
+       <div className="flex items-center gap-2">
         <Button variant="ghost" size="icon" onClick={decreaseZoom} className="h-7 w-7" aria-label="Diminuir zoom">
           <ZoomOut className="h-4 w-4" />
         </Button>
@@ -118,7 +116,7 @@ function ZoomController() {
           value={[zoomLevel]}
           min={75}
           max={125}
-          step={1} // Step 1 for fine control, buttons do larger steps
+          step={1}
           className="w-[100px] md:w-[110px]"
           onValueChange={handleSliderChange}
           aria-labelledby="zoom-percentage-label"
@@ -127,7 +125,7 @@ function ZoomController() {
           <ZoomIn className="h-4 w-4" />
         </Button>
       </div>
-      <div className="flex items-center gap-1 mt-0.5"> {/* Reduced margin slightly */}
+      <div className="flex items-center gap-1 mt-0.5">
         <Input
           id="zoom-percentage-label"
           type="number"
@@ -150,18 +148,18 @@ export default function MainNav() {
   const pathname = usePathname();
   const [isSheetOpen, setIsSheetOpen] = React.useState(false);
   const { toast } = useToast();
-  const [currentLanguage, setCurrentLanguage] = useState<'pt' | 'en'>('pt');
+  const { language, setLanguage, t } = useLanguage(); // Use language context
 
-  const toggleLanguage = () => {
-    const newLang = currentLanguage === 'pt' ? 'en' : 'pt';
-    setCurrentLanguage(newLang);
+  const toggleLanguageHandler = () => {
+    const newLang = language === 'pt' ? 'en' : 'pt';
+    setLanguage(newLang);
     toast({
-      title: "Idioma Alterado (Simulação)",
-      description: `Os rótulos de navegação foram alterados para ${newLang === 'pt' ? 'Português' : 'Inglês'}. A tradução completa do conteúdo do site não está implementada.`,
+      title: t('toast.languageChangedTo', { lang: t(`lang.${newLang}`) }),
+      description: t('toast.fullSiteTranslationNotImplemented'),
     });
   };
 
-  const NavLink = ({ href, label }: { href: string; label: string }) => (
+  const NavLink = ({ href, labelKey }: { href: string; labelKey: string }) => (
     <Link
       href={href}
       className={cn(
@@ -170,7 +168,7 @@ export default function MainNav() {
       )}
       onClick={() => setIsSheetOpen(false)}
     >
-      {label}
+      {t(labelKey)}
     </Link>
   );
 
@@ -179,12 +177,12 @@ export default function MainNav() {
       <div className="container flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
           <Leaf className="h-6 w-6 text-primary" />
-          <span className="font-bold text-lg">Corpo em Disputa</span>
+          <span className="font-bold text-lg">{language === 'pt' ? 'Corpo em Disputa' : 'Body Undone'}</span>
         </Link>
 
         <nav className="hidden md:flex items-center space-x-4 lg:space-x-6">
-          {navItems.map((item) => (
-            <NavLink key={item.href} href={item.href} label={item.label[currentLanguage]} />
+          {navItemConfigs.map((item) => (
+            <NavLink key={item.href} href={item.href} labelKey={item.labelKey} />
           ))}
         </nav>
         
@@ -195,10 +193,10 @@ export default function MainNav() {
           <Button 
             variant="ghost" 
             size="icon" 
-            onClick={toggleLanguage} 
-            aria-label={`Alterar idioma para ${currentLanguage === 'pt' ? 'English' : 'Português'}`}
+            onClick={toggleLanguageHandler} 
+            aria-label={t(language === 'pt' ? 'lang.en' : 'lang.pt')}
             className="hidden md:inline-flex h-9 w-9" 
-            title={`Mudar para ${currentLanguage === 'pt' ? 'Inglês' : 'Português'}`}
+            title={t(language === 'pt' ? 'lang.en' : 'lang.pt')}
           >
             <Languages className="h-5 w-5" />
           </Button>
@@ -214,18 +212,18 @@ export default function MainNav() {
               <div className="flex flex-col space-y-6 p-6">
                 <Link href="/" className="flex items-center gap-2 mb-4" onClick={() => setIsSheetOpen(false)}>
                   <Leaf className="h-6 w-6 text-primary" />
-                  <span className="font-bold text-lg">Corpo em Disputa</span>
+                  <span className="font-bold text-lg">{language === 'pt' ? 'Corpo em Disputa' : 'Body Undone'}</span>
                 </Link>
-                {navItems.map((item) => (
-                  <NavLink key={item.href} href={item.href} label={item.label[currentLanguage]} />
+                {navItemConfigs.map((item) => (
+                  <NavLink key={item.href} href={item.href} labelKey={item.labelKey} />
                 ))}
                  <div className="pt-4 border-t border-border">
                    <ZoomController />
                  </div>
                  <div className="pt-4 mt-4 border-t border-border">
-                    <Button variant="outline" onClick={toggleLanguage} className="w-full">
+                    <Button variant="outline" onClick={toggleLanguageHandler} className="w-full">
                       <Languages className="mr-2 h-5 w-5" />
-                      Mudar para {currentLanguage === 'pt' ? 'English' : 'Português'}
+                      {t(language === 'pt' ? 'lang.en' : 'lang.pt')}
                     </Button>
                   </div>
               </div>

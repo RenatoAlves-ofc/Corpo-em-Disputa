@@ -15,8 +15,10 @@ import {
 } from "@/components/ui/dialog";
 import { Share2, BookText, QrCode, Link as LinkIcon } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/contexts/language-context"; // Added
 
 export default function Footer() {
+  const { t, language } = useLanguage(); // Added
   const currentYear = new Date().getFullYear();
   const { toast } = useToast();
   const [currentUrl, setCurrentUrl] = useState('');
@@ -38,14 +40,14 @@ export default function Footer() {
     try {
       await navigator.clipboard.writeText(currentUrl);
       toast({
-        title: "Link Copiado!",
-        description: "O link da página foi copiado para a sua área de transferência.",
+        title: "Link Copiado!", // TODO: Translate
+        description: "O link da página foi copiado para a sua área de transferência.", // TODO: Translate
       });
     } catch (error) {
       console.error("Erro ao copiar link:", error);
       toast({
-        title: "Erro ao Copiar",
-        description: "Não foi possível copiar o link.",
+        title: "Erro ao Copiar", // TODO: Translate
+        description: "Não foi possível copiar o link.", // TODO: Translate
         variant: "destructive",
       });
     }
@@ -55,8 +57,8 @@ export default function Footer() {
     if (!currentUrl) return;
 
     const shareData = {
-      title: isClient ? document.title : "Corpo em Disputa",
-      text: "Confira este conteúdo interessante sobre o impacto dos medicamentos para emagrecer.",
+      title: isClient ? document.title : t('pageTitle'),
+      text: t('pageDescription'), // Using generic page description for now
       url: currentUrl,
     };
 
@@ -68,30 +70,29 @@ export default function Footer() {
         if (err.name === 'AbortError') {
           console.log("Ação de compartilhar cancelada pelo usuário.");
           toast({
-            title: "Compartilhamento Cancelado",
-            description: "A ação de compartilhar foi cancelada.",
+            title: "Compartilhamento Cancelado", // TODO: Translate
+            description: "A ação de compartilhar foi cancelada.", // TODO: Translate
             variant: "default"
           });
         } else if (err.name === 'NotAllowedError') {
           console.warn("Permissão para Web Share API negada. Recorrendo à cópia do link.", err);
           toast({
-            title: "Compartilhamento Indisponível",
-            description: "Não foi possível usar o compartilhamento nativo. O link da página foi copiado.",
+            title: "Compartilhamento Indisponível", // TODO: Translate
+            description: "Não foi possível usar o compartilhamento nativo. O link da página foi copiado.", // TODO: Translate
             variant: "default", 
           });
           await handleCopyLink(); 
         } else {
           console.error("Erro inesperado ao usar Web Share API. Recorrendo à cópia do link.", err);
           toast({
-            title: "Erro ao Compartilhar",
-            description: "Ocorreu um erro ao tentar compartilhar. O link da página foi copiado como alternativa.",
+            title: "Erro ao Compartilhar", // TODO: Translate
+            description: "Ocorreu um erro ao tentar compartilhar. O link da página foi copiado como alternativa.", // TODO: Translate
             variant: "destructive",
           });
           await handleCopyLink(); 
         }
       }
     } else {
-      // Fallback para copiar o link se navigator.share não estiver disponível
       await handleCopyLink();
     }
   };
@@ -103,14 +104,14 @@ export default function Footer() {
         <div className="text-center md:text-left space-y-1">
           <Link href="/referencias" className="inline-flex items-center text-primary hover:underline hover-scale-103 transition-transform">
             <BookText size={14} className="mr-1.5" />
-            Fontes e Referências
+            {t('footer.sourcesLink')}
           </Link>
         </div>
 
         <div className="text-center space-y-1">
-          <p>&copy; {currentYear} Corpo em Disputa. Todos os direitos reservados.</p>
-          <p className="text-xs">Conteúdo atualizado em {currentYear}.</p>
-          <p className="text-xs">Política de Uso (Conteúdo Educacional)</p>
+          <p>{t('footer.copyright', { year: currentYear.toString() })}</p>
+          <p className="text-xs">{t('footer.lastUpdated', { year: currentYear.toString() })}</p>
+          <p className="text-xs">{t('footer.policy')}</p>
         </div>
 
         <div className="flex flex-col items-center md:items-end">
@@ -119,7 +120,7 @@ export default function Footer() {
               <PopoverTrigger asChild>
                 <Button variant="outline" size="sm" className="hover-scale-103 w-full md:w-auto">
                   <Share2 className="mr-2 h-4 w-4" />
-                  Compartilhar
+                  Compartilhar {/* TODO: Translate */}
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-auto p-2" align="end" sideOffset={5}>
@@ -134,28 +135,28 @@ export default function Footer() {
                     className="justify-start px-2 py-1.5"
                   >
                     <LinkIcon className="mr-2 h-4 w-4" />
-                    Compartilhar Link
+                    Compartilhar Link {/* TODO: Translate */}
                   </Button>
 
                   <Popover open={isQrCodePopoverOpen} onOpenChange={setIsQrCodePopoverOpen}>
                     <PopoverTrigger asChild>
                        <Button variant="ghost" size="sm" className="justify-start px-2 py-1.5 w-full">
                         <QrCode className="mr-2 h-4 w-4" />
-                        Gerar QR Code
+                        Gerar QR Code {/* TODO: Translate */}
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-3" align="end" side="left" sideOffset={5}>
                        <div className="flex flex-col items-center gap-2">
-                        <p className="text-xs text-muted-foreground">Escaneie ou clique para ampliar.</p>
+                        <p className="text-xs text-muted-foreground">Escaneie ou clique para ampliar.</p> {/* TODO: Translate */}
                         {currentUrl ? (
                           <button 
                             onClick={() => { setIsQrDialogOpen(true); setIsQrCodePopoverOpen(false); setIsSharePopoverOpen(false); }} 
                             className="cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring rounded-md overflow-hidden"
-                            aria-label="Ampliar QR Code da página"
+                            aria-label="Ampliar QR Code da página" // TODO: Translate
                           >
                             <Image
                               src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(currentUrl)}&format=png`}
-                              alt={`QR Code para ${currentUrl} (clique para ampliar)`}
+                              alt={`QR Code para ${currentUrl} (clique para ampliar)`} // TODO: Translate (dynamic part)
                               width={150}
                               height={150}
                               data-ai-hint="qr code"
@@ -163,7 +164,7 @@ export default function Footer() {
                             />
                           </button>
                         ) : (
-                          <p className="text-sm p-4">Gerando QR Code...</p>
+                          <p className="text-sm p-4">Gerando QR Code...</p> // TODO: Translate
                         )}
                       </div>
                     </PopoverContent>
@@ -179,15 +180,15 @@ export default function Footer() {
         <Dialog open={isQrDialogOpen} onOpenChange={setIsQrDialogOpen}>
           <DialogContent className="sm:max-w-xs p-4" hideCloseButton={true}>
             <DialogHeader className="mb-2">
-              <DialogTitle className="text-center">QR Code da Página</DialogTitle>
+              <DialogTitle className="text-center">QR Code da Página</DialogTitle> {/* TODO: Translate */}
               <DialogDescription className="text-center">
-                Escaneie para abrir em outro dispositivo.
+                Escaneie para abrir em outro dispositivo. {/* TODO: Translate */}
               </DialogDescription>
             </DialogHeader>
             <div className="flex justify-center py-2">
                 <Image
                   src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(currentUrl)}&format=png`}
-                  alt={`QR Code ampliado para ${currentUrl}`}
+                  alt={`QR Code ampliado para ${currentUrl}`} // TODO: Translate (dynamic part)
                   width={250}
                   height={250}
                   data-ai-hint="qr code"

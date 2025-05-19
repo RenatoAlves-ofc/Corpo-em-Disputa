@@ -21,11 +21,12 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 async function loadTranslations(language: Language): Promise<Translations> {
   try {
-    console.log(`LanguageContext: Attempting to load /locales/${language}/home.json`);
-    // Add cache-busting query parameter
-    const response = await fetch(`/locales/${language}/home.json?v=${new Date().getTime()}`);
+    // Corrected path: Removed /public, it's implicit for static assets
+    const fetchPath = `/locales/${language}/home.json?v=${new Date().getTime()}`;
+    console.log(`LanguageContext: Attempting to load ${fetchPath}`);
+    const response = await fetch(fetchPath);
     if (!response.ok) {
-      console.error(`LanguageContext: Failed to load translations for ${language}: ${response.statusText}`);
+      console.error(`LanguageContext: Failed to load translations for ${language} from ${fetchPath}: ${response.statusText}`);
       return {};
     }
     const loadedData = await response.json();
@@ -44,6 +45,7 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   useEffect(() => {
     console.log(`LanguageProvider: Language state changed to "${language}". Fetching translations...`);
     loadTranslations(language).then(loadedTranslations => {
+      console.log(`LanguageProvider: Setting translations for ${language}`, loadedTranslations);
       setTranslations(loadedTranslations);
     });
   }, [language]);
@@ -53,7 +55,6 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   }, [translations]);
 
   const t = useCallback((key: string, replacements?: Record<string, string>): any => {
-    // console.log(`LanguageProvider t(): key="${key}", lang="${language}"`);
     const keys = key.split('.');
     let result: any = translations;
     let found = true;
@@ -86,13 +87,13 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
         return result;
     }
 
-    if (typeof result !== 'undefined') {
+    if (Array.isArray(result) || (typeof result === 'object' && result !== null)) {
         return result;
     }
 
-    // console.warn(`Translation key resolved to undefined or unexpected type: "${key}" for language "${language}". Returning key as fallback.`);
+    // console.warn(`Translation key resolved to unexpected type or undefined: "${key}" for language "${language}". Returning key as fallback.`);
     return key;
-  }, [translations]); // 't' function will get a new reference if 'translations' change.
+  }, [translations, language]); // Added language to dependencies of t
 
   const contextValue = React.useMemo(() => ({
     language,

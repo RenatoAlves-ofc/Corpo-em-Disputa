@@ -65,15 +65,18 @@ export default function Footer() {
       } catch (error) {
         console.error("Erro ao compartilhar nativamente:", error);
         if ((error as Error).name !== 'AbortError') {
+          // Fallback to copy link if native share fails for reasons other than user cancellation
           await handleCopyLink();
         } else {
+          // User cancelled the share action
           toast({
             title: "Compartilhamento Cancelado",
-            variant: "default",
+            variant: "default", // Or "info" or a custom variant
           });
         }
       }
     } else {
+      // Fallback for browsers that don't support navigator.share
       await handleCopyLink();
     }
   };
@@ -162,7 +165,7 @@ export default function Footer() {
 
       {isClient && currentUrl && (
         <Dialog open={isQrDialogOpen} onOpenChange={setIsQrDialogOpen}>
-          <DialogContent className="sm:max-w-xs p-4">
+          <DialogContent className="sm:max-w-xs p-4"> {/* DialogContent here does not include the default X button */}
             <DialogHeader className="mb-2">
               <DialogTitle className="text-center">QR Code da Página</DialogTitle>
               <DialogDescription className="text-center">

@@ -4,79 +4,93 @@
 @tailwind utilities;
 
 body {
-  font-family: var(--font-lora), serif; /* Changed from --font-geist-sans and Arial, Helvetica, sans-serif */
+  font-family: var(--font-inter), sans-serif; /* Changed to Inter */
   transition: background-color 0.4s ease, color 0.4s ease;
-  line-height: 1.7; /* Added for better readability with Lora */
+  line-height: 1.7;
 }
 
 @layer base {
   :root {
-    --background: 0 0% 96%; /* #F5F5F5 - Light gray (Original) */
-    --foreground: 240 10% 15%; /* Dark cool gray for text (Original - Good contrast) */
-    --card: 0 0% 100%; /* White (Original) */
-    --card-foreground: 240 10% 15%; /* (Original - Good contrast) */
-    --popover: 0 0% 100%; /* (Original) */
-    --popover-foreground: 240 10% 15%; /* (Original - Good contrast) */
+    /* Soft Pink/Lavender Palette for Light Mode */
+    --background: 240 20% 99%; /* Almost white with a hint of cool tone #FCFCFD */
+    --foreground: 240 10% 10%; /* Dark gray for text #1A1A1A */
     
-    --primary: 240 60% 55%; /* Was 65% - Darkened for better contrast with white text (e.g., #5252D4) */
-    --primary-foreground: 0 0% 100%; /* White text on primary (Original) */
+    --card: 0 0% 100%; /* White */
+    --card-foreground: 240 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
     
-    --secondary: 240 67% 97%; /* #E6E6FA - Soft Lavender (Original) */
-    --secondary-foreground: 240 30% 35%; /* Was 40% - Darkened for better contrast (e.g., #3B3B63) */
+    --primary: 255 70% 65%; /* Softer Lavender/Pinkish #B39DDB */
+    --primary-foreground: 0 0% 100%; /* White text on primary */
     
-    --muted: 240 20% 93%; /* Lighter blueish gray (Original) */
-    --muted-foreground: 240 5% 40%; /* Was 55% - Significantly darkened for better legibility (e.g., #63636B) */
+    --secondary: 330 80% 97%; /* Very light pink for secondary elements #FEF6FA */
+    --secondary-foreground: 330 50% 30%; /* Darker pink for text on secondary #8C3A5F */
     
-    --accent: 340 65% 50%; /* Was 340 59% 64% - Darkened for better contrast with white text (e.g., #C72E5F) */
-    --accent-foreground: 0 0% 100%; /* White text on accent (Original) */
+    --muted: 240 20% 95%; /* Light cool gray for muted backgrounds #F0F0F7 */
+    --muted-foreground: 240 10% 45%; /* #6B6B78 Darkened muted text */
     
-    --destructive: 0 84.2% 60.2%; /* (Original) */
-    --destructive-foreground: 0 0% 98%; /* (Original) */
+    --accent: 340 80% 70%; /* Brighter, clear Pink for accents #F580A8 */
+    --accent-foreground: 0 0% 100%; /* White text on accent */
     
-    --border: 240 10% 80%; /* Was 240 15% 89% - Slightly darker for more definition (e.g., #C4C4D1) */
-    --input: 240 20% 96%; /* Was 95% - Very light gray input bg (e.g., #ECECF7) */
-    --ring: 240 60% 55%; /* Matches new --primary (Was 65%) */
+    --destructive: 0 75% 55%; /* Softer Red #D94A4A */
+    --destructive-foreground: 0 0% 100%;
     
-    --chart-1: 250 65% 60%; 
-    --chart-2: 330 60% 70%; 
-    --chart-3: 220 55% 65%; 
-    --chart-4: 270 50% 75%; 
-    --chart-5: 300 45% 55%; 
+    --border: 240 10% 88%; /* Light gray border #DCDCE3 */
+    --input: 240 10% 96%; /* Very light gray input bg #F5F5FA */
+    --ring: 255 70% 65%; /* Matches primary */
+    
+    --chart-1: 255 70% 70%; 
+    --chart-2: 330 70% 75%; 
+    --chart-3: 220 60% 70%; 
+    --chart-4: 270 60% 75%; 
+    --chart-5: 300 55% 65%;
+
     --radius: 0.5rem;
+
+    /* Custom block backgrounds */
+    --background-block-pink: 336 100% 98%; /* #FFF2F8 */
+    --background-block-blue: 210 60% 97%; /* #F0F4F8 */
   }
 
   .dark {
-    --background: 240 10% 10%; /* Dark Blue/Gray (Original) */
-    --foreground: 240 20% 95%; /* Light Gray/Off-white text (Original - Good contrast) */
-    --card: 240 8% 15%; /* Slightly lighter dark for cards (Original) */
-    --card-foreground: 240 20% 95%; /* (Original - Good contrast) */
-    --popover: 240 8% 15%; /* (Original) */
-    --popover-foreground: 240 20% 95%; /* (Original - Good contrast) */
+    --background: 240 10% 8%; /* Dark Blue/Gray #121214 */
+    --foreground: 240 10% 90%; /* Light Gray/Off-white text #E0E0E6 */
     
-    --primary: 240 50% 75%; /* Lighter, saturated Lavender (Original - Good contrast with its foreground) */
-    --primary-foreground: 240 50% 15%; /* Dark lavender text on dark primary buttons (Original) */
+    --card: 240 8% 12%; /* Slightly lighter dark for cards #1C1C1F */
+    --card-foreground: 240 10% 90%;
     
-    --secondary: 240 15% 20%; /* Dark, desaturated Lavender (Original) */
-    --secondary-foreground: 240 40% 80%; /* Lighter lavender text (Original - Good contrast) */
+    --popover: 240 8% 12%;
+    --popover-foreground: 240 10% 90%;
     
-    --muted: 240 5% 18%; /* Darker muted bg (Original) */
-    --muted-foreground: 240 5% 60%; /* Lighter muted text (Original - Good contrast) */
+    --primary: 255 60% 75%; /* Lighter Lavender/Pinkish for dark mode #D1C4E9 */
+    --primary-foreground: 240 10% 10%; /* Dark text on primary for contrast */
     
-    --accent: 340 65% 75%; /* Lighter Pale Violet-Red (Original - Good contrast with its foreground) */
-    --accent-foreground: 340 60% 15%; /* Dark text on dark accent (Original) */
+    --secondary: 330 30% 20%; /* Dark, desaturated Pink #4D2F3C */
+    --secondary-foreground: 330 60% 80%; /* Lighter pink text #E6A0BF */
     
-    --destructive: 0 70% 45%; /* (Original) */
-    --destructive-foreground: 0 0% 98%; /* (Original) */
+    --muted: 240 5% 15%; /* Darker muted bg #242426 */
+    --muted-foreground: 240 10% 65%; /* #9E9EB8 Lighter muted text */
     
-    --border: 240 5% 30%; /* Was 25% - Slightly lighter for more definition on dark bg (e.g., #4A4A4F) */
-    --input: 240 5% 20%; /* Dark gray input (Original) */
-    --ring: 240 50% 75%; /* Matches new --primary for dark mode (Original) */
+    --accent: 340 70% 75%; /* Lighter Pink for accents in dark mode #F8B0C9 */
+    --accent-foreground: 340 50% 15%; /* Dark text on accent */
     
-    --chart-1: 250 55% 70%;
-    --chart-2: 330 50% 75%;
-    --chart-3: 220 45% 70%;
-    --chart-4: 270 40% 80%;
-    --chart-5: 300 35% 65%;
+    --destructive: 0 65% 60%; /* Slightly less intense Red for dark #E06B6B */
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 240 5% 25%; /* Dark gray border #3D3D40 */
+    --input: 240 5% 18%; /* Dark gray input #2E2E30 */
+    --ring: 255 60% 75%; /* Matches primary for dark mode */
+    
+    --chart-1: 255 60% 70%;
+    --chart-2: 330 60% 75%;
+    --chart-3: 220 50% 70%;
+    --chart-4: 270 50% 75%;
+    --chart-5: 300 45% 65%;
+
+    /* Custom block backgrounds for dark mode */
+    --background-block-pink: 336 30% 15%; /* Darker pinkish tone */
+    --background-block-blue: 210 25% 18%; /* Darker blueish tone */
   }
 }
 
@@ -86,6 +100,22 @@ body {
   }
   body {
     @apply bg-background text-foreground;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+  h1 { @apply text-4xl sm:text-5xl lg:text-6xl; }
+  h2 { @apply text-3xl sm:text-4xl; }
+  h3 { @apply text-2xl sm:text-3xl; }
+  h4 { @apply text-xl sm:text-2xl; }
+
+  /* For critical alerts underline */
+  .critical-alert-underline {
+    @apply underline decoration-destructive decoration-2 underline-offset-4 font-semibold;
+  }
+  /* For important concepts italic */
+  .concept-italic {
+    @apply italic text-primary dark:text-primary-foreground/80;
   }
 }
 
@@ -126,10 +156,10 @@ body {
 }
 .hover-scale-103:hover {
   transform: scale(1.03);
-  box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Lighter shadow for light theme */
+  box-shadow: 0 4px 15px hsl(var(--foreground) / 0.05);
 }
 .dark .hover-scale-103:hover {
-  box-shadow: 0 4px 15px rgba(255,255,255,0.03); /* Softer shadow for dark theme */
+  box-shadow: 0 4px 15px hsl(var(--background) / 0.03);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -141,7 +171,23 @@ body {
   .group-hover-scale-102:hover img, .group-hover-scale-102:hover svg, .hover-scale-103:hover {
     transform: none;
   }
-  body, button, a, div { /* Add more selectors as needed */
+  body, button, a, div { 
     transition: none !important;
   }
+}
+
+/* Specific background block colors */
+.bg-block-pink {
+  background-color: hsl(var(--background-block-pink));
+}
+.bg-block-blue {
+  background-color: hsl(var(--background-block-blue));
+}
+
+mark {
+  @apply bg-accent/20 text-accent-foreground px-1 rounded;
+}
+
+blockquote {
+  @apply border-l-4 border-primary pl-4 italic text-muted-foreground my-4;
 }

@@ -2,7 +2,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-// import Link from "next/link"; // Replaced by DelayedLink
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -13,10 +12,10 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { Share2, BookText, QrCode, Link as LinkIcon } from "lucide-react";
+import { Share2, BookText, QrCode, Link as LinkIcon, Shield, Mail, FileText as FileTextIcon } from "lucide-react"; // Added icons
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/language-context";
-import { DelayedLink } from "@/components/shared/delayed-link"; // Import DelayedLink
+import { DelayedLink } from "@/components/shared/delayed-link";
 
 export default function Footer() {
   const { t } = useLanguage();
@@ -58,8 +57,8 @@ export default function Footer() {
     if (!currentUrl) return;
 
     const shareData = {
-      title: isClient ? document.title : t('pageTitle'), 
-      text: t('pageDescription'), 
+      title: isClient ? document.title : t('siteTitle'), 
+      text: t('footer.shareTextPlaceholder', { title: isClient ? document.title : t('siteTitle') }), 
       url: currentUrl,
     };
 
@@ -98,24 +97,35 @@ export default function Footer() {
     }
   };
 
-
   return (
     <footer className="border-t py-8 bg-background">
-      <div className="container mx-auto text-sm text-muted-foreground grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-4 items-center">
-        <div className="text-center md:text-left space-y-1">
-          <DelayedLink href="/referencias" className="inline-flex items-center text-primary hover:underline hover-scale-103 transition-transform"> {/* Use DelayedLink */}
+      <div className="container mx-auto text-sm text-muted-foreground grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-4 items-start md:items-center">
+        
+        <div className="text-center md:text-left space-y-2">
+          <DelayedLink href="/referencias" className="inline-flex items-center text-primary hover:underline hover-scale-103 transition-transform">
             <BookText size={14} className="mr-1.5" />
             {t('footer.sourcesLink')}
           </DelayedLink>
+          <div className="flex items-center justify-center md:justify-start">
+            <Shield size={14} className="mr-1.5 text-muted-foreground" />
+            <DelayedLink href="/politica-de-uso" className="text-muted-foreground hover:text-primary hover:underline"> {/* Placeholder link */}
+                {t('footer.policyLink')}
+            </DelayedLink>
+          </div>
         </div>
 
         <div className="text-center space-y-1">
-          <p>{t('footer.copyright', { year: currentYear.toString() })}</p>
-          <p className="text-xs">{t('footer.lastUpdated', { year: currentYear.toString() })}</p>
-          <p className="text-xs">{t('footer.policy')}</p>
+          <p>&copy; {currentYear} <span className="font-semibold text-foreground">{t('siteTitle')}</span>. {t('footer.allRightsReserved')}</p>
+          <p className="text-xs">{t('footer.lastUpdated', { year: "2025" })}</p> {/* As per prompt */}
         </div>
 
-        <div className="flex flex-col items-center md:items-end">
+        <div className="flex flex-col items-center md:items-end gap-2">
+           <div className="flex items-center">
+            <Mail size={14} className="mr-1.5 text-muted-foreground" />
+             <a href="mailto:contato@corpoemdisputa.com" className="text-muted-foreground hover:text-primary hover:underline"> {/* Placeholder email */}
+                {t('footer.contactLink')}
+             </a>
+           </div>
           {isClient && (
             <Popover open={isSharePopoverOpen} onOpenChange={setIsSharePopoverOpen}>
               <PopoverTrigger asChild>

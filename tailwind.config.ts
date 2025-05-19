@@ -20,7 +20,8 @@ const config = {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-lora)"], // Changed from --font-geist-sans
+        sans: ["var(--font-inter)"], // Changed to Inter
+        serif: ["var(--font-lora)"], // Added Lora as serif
         mono: ["var(--font-geist-mono)"],
       },
       colors: {
@@ -64,6 +65,8 @@ const config = {
           "4": "hsl(var(--chart-4))",
           "5": "hsl(var(--chart-5))",
         },
+        'block-pink': 'hsl(var(--background-block-pink))',
+        'block-blue': 'hsl(var(--background-block-blue))',
       },
       borderRadius: {
         lg: "var(--radius)",

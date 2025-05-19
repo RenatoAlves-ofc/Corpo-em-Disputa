@@ -2,8 +2,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Leaf, ZoomIn, ZoomOut, Menu, Languages } from "lucide-react";
-import { ThemeToggleButton } from "@/components/theme/theme-toggle-button";
+import { Leaf, ZoomIn, ZoomOut, Menu, Languages, Sun, Moon } from "lucide-react"; // Added Sun, Moon
+import { useTheme } from "next-themes"; // Added useTheme for direct toggle logic
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -12,7 +12,7 @@ import { Slider } from "@/components/ui/slider";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/language-context"; 
-import { DelayedLink } from "@/components/shared/delayed-link"; // Import DelayedLink
+import { DelayedLink } from "@/components/shared/delayed-link";
 
 type NavItemConfig = {
   href: string;
@@ -96,7 +96,6 @@ function ZoomController() {
   const translatedInputAriaLabel = t('zoomController.inputAriaLabel') || "Porcentagem do zoom";
   const translatedTitle = t('zoomController.title', { zoomLevel: zoomLevel.toString() }) || `Controlador de Zoom: ${zoomLevel}%`;
 
-
   if (!isClient) {
     return (
       <div className="flex flex-col items-center gap-1 w-auto" title={translatedTitle}>
@@ -115,7 +114,7 @@ function ZoomController() {
 
   return (
     <div className="flex flex-col items-center gap-0.5 w-auto" title={translatedTitle}>
-       <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1">
         <Button variant="ghost" size="icon" onClick={decreaseZoom} className="h-7 w-7" aria-label={translatedDecreaseAriaLabel}>
           <ZoomOut className="h-4 w-4" />
         </Button>
@@ -151,6 +150,33 @@ function ZoomController() {
   );
 }
 
+function ThemeToggleButtonRedesigned() {
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  const { t } = useLanguage();
+
+  useEffect(() => setMounted(true), []);
+
+  if (!mounted) {
+    return (
+      <Button variant="ghost" size="icon" disabled className="h-9 w-9">
+        <Sun className="h-5 w-5" />
+      </Button>
+    );
+  }
+
+  const isDarkMode = theme === "dark";
+  const toggleTheme = () => setTheme(isDarkMode ? "light" : "dark");
+  const ariaLabel = isDarkMode ? t('themeToggleButton.switchToLight') : t('themeToggleButton.switchToDark');
+  
+  return (
+    <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={ariaLabel} title={ariaLabel} className="h-9 w-9">
+      {isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+    </Button>
+  );
+}
+
+
 export default function MainNav() {
   const pathname = usePathname();
   const [isSheetOpen, setIsSheetOpen] = React.useState(false);
@@ -167,11 +193,12 @@ export default function MainNav() {
   };
 
   const NavLink = ({ href, labelKey }: { href: string; labelKey: string }) => (
-    <DelayedLink // Use DelayedLink
+    <DelayedLink
       href={href}
       className={cn(
-        "text-sm font-medium transition-colors hover:text-primary",
-        pathname === href ? "text-primary font-semibold" : "text-muted-foreground"
+        "relative text-sm font-medium transition-colors hover:text-primary",
+        "after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:bg-primary after:scale-x-0 after:transition-transform after:duration-300 after:ease-out",
+        pathname === href ? "text-primary after:scale-x-100" : "text-muted-foreground hover:after:scale-x-100"
       )}
       onClick={() => setIsSheetOpen(false)}
       aria-current={pathname === href ? "page" : undefined}
@@ -183,9 +210,9 @@ export default function MainNav() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
-        <DelayedLink href="/" className="flex items-center gap-2" onClick={() => setIsSheetOpen(false)}> {/* Use DelayedLink */}
-          <Leaf className="h-6 w-6 text-primary" />
-          <span className="font-bold text-lg">{t('siteTitle')}</span>
+        <DelayedLink href="/" className="flex items-center gap-2 group" onClick={() => setIsSheetOpen(false)}>
+          <Leaf className="h-7 w-7 text-primary transition-transform group-hover:rotate-12" />
+          <span className="font-bold text-xl text-foreground">{t('siteTitle')}</span>
         </DelayedLink>
 
         <nav className="hidden md:flex items-center space-x-4 lg:space-x-6">
@@ -208,7 +235,7 @@ export default function MainNav() {
           >
             <Languages className="h-5 w-5" />
           </Button>
-          <ThemeToggleButton />
+          <ThemeToggleButtonRedesigned /> {/* Use redesigned theme toggle */}
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild className="md:hidden">
               <Button variant="ghost" size="icon">
@@ -216,9 +243,9 @@ export default function MainNav() {
                 <span className="sr-only">{t('navigation.openMenu')}</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[280px] sm:w-[320px]">
+            <SheetContent side="right" className="w-[280px] sm:w-[320px] p-0">
               <div className="flex flex-col space-y-4 p-4">
-                <DelayedLink href="/" className="flex items-center gap-2 mb-3" onClick={() => setIsSheetOpen(false)}> {/* Use DelayedLink */}
+                <DelayedLink href="/" className="flex items-center gap-2 mb-3" onClick={() => setIsSheetOpen(false)}>
                   <Leaf className="h-7 w-7 text-primary" />
                   <span className="font-bold text-xl">{t('siteTitle')}</span>
                 </DelayedLink>

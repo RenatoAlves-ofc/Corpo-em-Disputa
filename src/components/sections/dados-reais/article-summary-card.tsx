@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Loader2, ExternalLink, Sparkles, FileText, AlertTriangle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from '@/contexts/language-context';
+import { cn } from '@/lib/utils'; // Added import
 
 interface Article {
   id: string;
@@ -33,57 +34,53 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
 
-  // Effect to re-summarize when language changes if a summary already existed,
-  // or clear error if there was an error.
   useEffect(() => {
-    if (summary) { // If a summary was previously generated
+    // If language changes and a summary already exists, re-summarize
+    if (summary && language) { 
       setIsLoading(true);
       setError(null);
       startTransition(async () => {
         try {
           const input: SummarizeArticleInput = {
             articleContent: article.content,
-            language: language, // Use the new language
+            language: language, 
           };
-          console.log(`ArticleSummaryCard: Re-summarizing for new language: ${language} for article "${article.title}"`);
+          console.log(`Re-summarizing for language: ${language}`);
           const result = await summarizeArticle(input);
           setSummary(result.summary);
-          // Optional: Toast to inform user summary was updated.
-          // toast({
-          //   title: t('dadosReais.articleCard.toastSummaryUpdatedTitle'),
-          //   description: t('dadosReais.articleCard.toastSummaryUpdatedDescription', { lang: t(`lang.${language}`) }),
-          // });
+           toast({
+            title: t('dadosReais.articleCard.toastSummaryGeneratedTitle'),
+            description: t('dadosReais.articleCard.toastSummaryUpdatedDescription'),
+          });
         } catch (e) {
           console.error("Error re-summarizing article:", e);
           setError(t('dadosReais.articleCard.summaryError'));
-          setSummary(null); // Clear summary if re-summarization fails
+          setSummary(null); // Clear summary on error
+           toast({
+            title: t('dadosReais.articleCard.toastSummaryErrorTitle'),
+            description: t('dadosReais.articleCard.toastSummaryErrorDescription'),
+            variant: "destructive",
+          });
         } finally {
           setIsLoading(false);
         }
       });
-    } else if (error) {
-      // If there was no summary but an error, clear the error on language change
-      // to allow a fresh attempt in the new language if the user clicks summarize.
+    } else if (language && error) { // If language changed and there was a previous error, clear it
       setError(null);
     }
-    // This effect should primarily react to language changes.
-    // article.content is part of the input for summarization.
-    // t is for translations of error messages.
-    // summary (the state variable) should NOT be a direct dependency if we are setting it inside,
-    // as it would cause a loop. The logic `if (summary)` checks its current value.
-  }, [language, article.content, t, startTransition]); // summary was intentionally removed from deps here
+  }, [language]); // Removed article.content, summary, t from dependencies to avoid loops, only react to language change
 
   const handleSummarize = () => {
     setIsLoading(true);
     setError(null);
-    setSummary(null); // Clear previous summary before fetching a new one
+    setSummary(null); // Clear previous summary before new request
     startTransition(async () => {
       try {
         const input: SummarizeArticleInput = {
           articleContent: article.content,
           language: language
         };
-        console.log(`AI Summary for article "${article.title}" (lang: ${language}):`, article.content.substring(0,50) + "...");
+        console.log(`Summarizing for language: ${language}`);
         const result = await summarizeArticle(input);
         setSummary(result.summary);
         toast({
@@ -105,61 +102,62 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
   };
 
   return (
-    <Card className="h-full flex flex-col overflow-hidden hover:shadow-lg transition-shadow duration-300 group-hover-scale-102">
-      <CardHeader>
-        <div className="relative w-full h-40 mb-4 rounded-md overflow-hidden">
+    <Card className="h-full flex flex-col overflow-hidden hover:shadow-xl transition-shadow duration-300 group-hover-scale-102 shadow-md bg-card">
+      <CardHeader className="p-6">
+        <div className="relative w-full h-40 mb-4 rounded-md overflow-hidden bg-muted">
           <Image
-            src={`https://placehold.co/600x400.png?text=${article.title.substring(0,20)}`}
+            src={`https://placehold.co/600x400.png?text=${article.title.substring(0,20)}...`}
             alt={t('dadosReais.articleCard.imageAlt', { title: article.title })}
-            layout="fill"
+            fill
             objectFit="cover"
+            className="group-hover-scale-102 transition-transform"
             data-ai-hint={article.aiHint || "data document"}
           />
         </div>
-        <Link href={article.link} target="_blank" rel="noopener noreferrer" className="hover:underline">
-          <CardTitle className="text-xl flex items-center">
-             <FileText size={20} className="mr-2 text-primary shrink-0" /> {article.title.replace(/_/g, ' ')} <ExternalLink size={16} className="ml-2 text-muted-foreground" />
+        <Link href={article.link} target="_blank" rel="noopener noreferrer" className="hover:underline group">
+          <CardTitle className="text-xl font-bold flex items-center group-hover:text-primary transition-colors">
+             <FileText size={20} className="mr-2 text-primary shrink-0" /> {article.title.replace(/_/g, ' ')} <ExternalLink size={16} className="ml-2 text-muted-foreground group-hover:text-primary transition-colors" />
           </CardTitle>
         </Link>
-        <CardDescription>
-          {t('dadosReais.articleCard.sourcePrefix')} {article.source} ({article.year})
+        <CardDescription className="mt-1">
+          {t('dadosReais.articleCard.sourcePrefix')} <strong className="font-medium text-foreground/90">{article.source}</strong> ({article.year})
         </CardDescription>
       </CardHeader>
-      <CardContent className="flex-grow">
-        {(isLoading || isPending) && !summary && ( // Show loader if loading and no summary yet from current op
+      <CardContent className="flex-grow p-6 pt-0">
+        {(isLoading || isPending) && !summary && ( 
           <div className="flex items-center justify-center p-4">
             <Loader2 className="h-8 w-8 animate-spin text-primary" />
             <p className="ml-2 text-muted-foreground">{t('dadosReais.articleCard.loadingSummary')}</p>
           </div>
         )}
-        {summary && !(isLoading || isPending) && ( // Show summary if not loading
-          <div className="mt-4 p-3 bg-secondary dark:bg-muted/50 rounded-md">
-            <h4 className="font-semibold text-sm mb-1 text-primary flex items-center">
-              <Sparkles size={16} className="mr-2" /> {t('dadosReais.articleCard.summaryAITitle')}
+        {summary && !(isLoading || isPending) && ( 
+          <div className="mt-4 p-4 bg-secondary dark:bg-muted/50 rounded-md shadow">
+            <h4 className="font-semibold text-md mb-1 text-primary flex items-center">
+              <Sparkles size={18} className="mr-2" /> {t('dadosReais.articleCard.summaryAITitle')}
             </h4>
-            <p className="text-sm text-foreground">{summary}</p>
+            <p className="text-sm text-foreground leading-relaxed">{summary}</p>
           </div>
         )}
-         {(isLoading || isPending) && summary && ( // If loading a new summary but an old one exists, show it slightly muted
-          <div className="mt-4 p-3 bg-secondary dark:bg-muted/50 rounded-md opacity-70">
-            <h4 className="font-semibold text-sm mb-1 text-primary flex items-center">
-              <Sparkles size={16} className="mr-2" /> {t('dadosReais.articleCard.summaryAITitle')} ({t('dadosReais.articleCard.updatingSummary')})
+         {(isLoading || isPending) && summary && ( 
+          <div className="mt-4 p-4 bg-secondary dark:bg-muted/50 rounded-md opacity-70 shadow">
+            <h4 className="font-semibold text-md mb-1 text-primary flex items-center">
+              <Sparkles size={18} className="mr-2" /> {t('dadosReais.articleCard.summaryAITitle')} ({t('dadosReais.articleCard.updatingSummary')})
             </h4>
-            <p className="text-sm text-foreground">{summary}</p>
+            <p className="text-sm text-foreground leading-relaxed">{summary}</p>
           </div>
         )}
         {error && (
-          <div className="mt-4 p-3 bg-destructive/10 text-destructive rounded-md">
-            <p className="text-sm flex items-center"><AlertTriangle size={16} className="mr-2" /> {error}</p>
+          <div className="mt-4 p-3 bg-destructive/10 text-destructive rounded-md flex items-center gap-2">
+            <AlertTriangle size={18} className="shrink-0" /> <p className="text-sm">{error}</p>
           </div>
         )}
         {!summary && !error && !(isLoading || isPending) && (
-           <p className="text-sm text-muted-foreground mt-2">
+           <p className="text-sm text-muted-foreground mt-2 italic">
             {t('dadosReais.articleCard.summaryPlaceholder')}
           </p>
         )}
       </CardContent>
-      <CardFooter className="flex-col items-start gap-2">
+      <CardFooter className="flex-col items-start gap-3 p-6">
         <Button
           onClick={handleSummarize}
           disabled={isLoading || isPending}
@@ -172,11 +170,11 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
           )}
           {summary && !isLoading ? t('dadosReais.articleCard.buttonGenerateNewSummary') : t('dadosReais.articleCard.buttonSummarizeAI')}
         </Button>
-        <Link href={article.link} target="_blank" rel="noopener noreferrer" className="w-full">
-         <Button variant="outline" className="w-full hover-scale-103">
+        <Button asChild variant="outline" className="w-full hover-scale-103">
+          <Link href={article.link} target="_blank" rel="noopener noreferrer" >
             {t('dadosReais.articleCard.buttonReadFull')} <ExternalLink className="ml-2 h-4 w-4" />
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </CardFooter>
     </Card>
   );

@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
 import { useLanguage } from "@/contexts/language-context";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"; // Added import
 import {
   Scale,
   Shield,
@@ -22,13 +22,15 @@ import {
   Brain,
   Landmark, 
   Info,
-  Hourglass, // Example for Antiguidade
-  Castle, // Example for Idade Média
-  Paintbrush, // Example for Renascimento
-  Factory, // Example for Revolução Industrial
-  Tv, // Example for Era da Mídia de Massa
-  Users, // Example for Redes Sociais
-  Bot // Example for Era Digital e IA
+  Hourglass, 
+  Castle, 
+  Paintbrush, 
+  Factory, 
+  Tv, 
+  Users, 
+  Bot,
+  CheckCircle,
+  BookOpen
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -40,24 +42,8 @@ interface CulturalPoint {
 }
 
 const iconMap: { [key: string]: LucideIcon } = {
-  Scale,
-  Shield,
-  Scroll,
-  Palette,
-  Gem,
-  Film,
-  Flower2,
-  Dumbbell,
-  Smartphone,
-  Brain,
-  Landmark,
-  Hourglass,
-  Castle,
-  Paintbrush,
-  Factory,
-  Tv,
-  Users,
-  Bot
+  Scale, Shield, Scroll, Palette, Gem, Film, Flower2, Dumbbell, Smartphone, Brain, Landmark,
+  Hourglass, Castle, Paintbrush, Factory, Tv, Users, Bot, BookOpen
 };
 
 export default function CorpoHistoriaCulturaClientContent() {
@@ -80,16 +66,16 @@ export default function CorpoHistoriaCulturaClientContent() {
   return (
     <SectionContainer>
       <PageHeader
-        title={t('corpoHistoriaCulturaPage.page.title')}
+        title={<><BookOpen className="inline-block h-10 w-10 mr-3 text-primary" /> {t('corpoHistoriaCulturaPage.page.title')} ✨</>}
         subtitle={t('corpoHistoriaCulturaPage.page.subtitle')}
       />
       {pageAlert && pageAlert.title && (
          <AnimatedScrollWrapper>
-            <Alert className="mb-10 bg-secondary dark:bg-card border-primary/30">
+            <Alert className="mb-10 bg-secondary dark:bg-card border-primary/30 shadow-md">
             <Info className="h-5 w-5 text-primary" />
-            <AlertTitle className="text-primary">{pageAlert.title}</AlertTitle>
-            <AlertDescription>
-                {pageAlert.description}
+            <AlertTitle className="text-primary font-semibold">{pageAlert.title}</AlertTitle>
+            <AlertDescription className="text-foreground/80">
+                 <span dangerouslySetInnerHTML={{ __html: pageAlert.description.replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
             </AlertDescription>
             </Alert>
         </AnimatedScrollWrapper>
@@ -98,14 +84,13 @@ export default function CorpoHistoriaCulturaClientContent() {
       {culturalPoints && culturalPoints.length > 0 ? (
         <>
           <AnimatedScrollWrapper>
-            <h2 className="text-2xl font-semibold mb-12 text-foreground flex items-center justify-center">
-              {React.createElement(iconMap.Landmark, { className: "w-7 h-7 mr-3 text-primary" })} 
+            <h2 className="text-2xl font-bold mb-12 text-foreground flex items-center justify-center">
+              {React.createElement(iconMap.Landmark, { className: "w-8 h-8 mr-3 text-primary" })} 
               {t('corpoHistoriaCulturaPage.pointSectionTitle')}
             </h2>
           </AnimatedScrollWrapper>
           
           <div className="relative py-8">
-            {/* Central Vertical Timeline Line */}
             <div 
               className="absolute top-0 bottom-0 left-1/2 w-1 bg-primary/30 rounded-full -translate-x-1/2" 
               aria-hidden="true"
@@ -113,7 +98,6 @@ export default function CorpoHistoriaCulturaClientContent() {
 
             {culturalPoints.map((point, index) => {
               const IconComponent = iconMap[point.lucideIconName] || iconMap.Landmark;
-              // MODIFIED: Start with content on the left for the first item (index 0)
               const isContentOnTheLeft = index % 2 === 0; 
 
               return (
@@ -122,29 +106,27 @@ export default function CorpoHistoriaCulturaClientContent() {
                     "relative flex items-start group",
                     isContentOnTheLeft ? "flex-row-reverse" : "flex-row" 
                   )}>
-                    {/* Content Card Container */}
                     <div className={cn(
                       "w-[calc(50%-2.5rem)] sm:w-[calc(50%-3rem)] md:w-[calc(50%-4rem)]",
                       isContentOnTheLeft ? "mr-auto pr-4 sm:pr-6 md:pr-8" : "ml-auto pl-4 sm:pl-6 md:pl-8"
                     )}>
-                      <Card className="h-full flex flex-col overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 group-hover:scale-102">
-                        <CardHeader>
-                          <CardTitle className="text-xl md:text-2xl text-primary">
+                      <Card className="h-full flex flex-col overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 group-hover:scale-102 bg-card p-1">
+                        <CardHeader className="p-4 md:p-5">
+                          <CardTitle className="text-xl md:text-2xl text-primary font-bold">
                               {point.title}
                           </CardTitle>
                         </CardHeader>
-                        <CardContent className="flex-grow">
+                        <CardContent className="flex-grow p-4 md:p-5 pt-0">
                           <CardDescription className="leading-relaxed text-base">
-                              {point.description}
+                            <span dangerouslySetInnerHTML={{ __html: point.description.replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
                           </CardDescription>
                            <p className="mt-4 text-xs italic text-muted-foreground/80">
-                              {t('corpoHistoriaCulturaPage.itemDisclaimer')}
+                              <Info size={14} className="inline-block mr-1" /> {t('corpoHistoriaCulturaPage.itemDisclaimer')}
                           </p>
                         </CardContent>
                       </Card>
                     </div>
 
-                    {/* Icon on the central line */}
                     <div className={cn(
                         "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10",
                         "flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-background rounded-full border-2 border-primary shadow-md"

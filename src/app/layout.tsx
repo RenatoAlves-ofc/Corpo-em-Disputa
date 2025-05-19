@@ -1,6 +1,6 @@
 
 import type { Metadata } from 'next';
-import { Lora, Geist_Mono } from 'next/font/google'; // Changed Geist to Lora
+import { Inter, Lora, Geist_Mono } from 'next/font/google'; // Added Inter
 import './globals.css';
 import { ThemeProvider } from '@/components/theme/theme-provider';
 import MainNav from '@/components/layout/main-nav';
@@ -9,11 +9,16 @@ import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 import { LanguageProvider } from '@/contexts/language-context';
 
-// Instantiate Lora font
+const inter = Inter({ // Instantiate Inter
+  variable: '--font-inter',
+  subsets: ['latin'],
+  display: 'swap',
+});
+
 const lora = Lora({
   variable: '--font-lora',
   subsets: ['latin'],
-  display: 'swap', // Added for better font loading
+  display: 'swap', 
 });
 
 const geistMono = Geist_Mono({
@@ -21,11 +26,12 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
-// Default metadata, specific pages will override with generateMetadata
-export const metadata: Metadata = {
- title: 'Corpo em Disputa',
- description: 'Explorando criticamente o uso de medicamentos para emagrecer e seus impactos na saúde, mídias sociais e padrões estéticos.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: 'Corpo em Disputa',
+    description: 'Explorando criticamente o uso de medicamentos para emagrecer e seus impactos na saúde, mídias sociais e padrões estéticos.',
+  };
+}
 
 export default function RootLayout({
   children,
@@ -38,7 +44,8 @@ export default function RootLayout({
         suppressHydrationWarning={true}
         className={cn(
           "min-h-screen bg-background font-sans antialiased",
-          lora.variable, // Use Lora variable
+          inter.variable, // Use Inter variable
+          lora.variable, 
           geistMono.variable
         )}
       >

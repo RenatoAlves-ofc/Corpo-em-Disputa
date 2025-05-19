@@ -7,9 +7,10 @@ import { SectionContainer } from "@/components/shared/section-container";
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink, Pill, Tv, Brain, Scale, BarChart3, MessageSquareText, BookOpenCheck, Building, FileText, Users, ShieldAlert } from "lucide-react";
+import { ExternalLink, Pill, Tv, Brain, Scale, BarChart3, MessageSquareText, BookOpenCheck, Building, FileText, Users, ShieldAlert, CheckCircle, Library } from "lucide-react"; // Added icons
 import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
 import { useLanguage } from "@/contexts/language-context";
+import { cn } from "@/lib/utils"; // Added import
 
 interface ReferenceItem {
   id: string;
@@ -27,20 +28,22 @@ interface ReferenceCategory {
   title: string;
   description?: string;
   items: ReferenceItem[];
+  bgColorClass?: string;
 }
 
 const iconMap: { [key: string]: JSX.Element } = {
-  Pill: <Pill size={28} className="mr-3 text-primary"/>,
-  Tv: <Tv size={28} className="mr-3 text-primary"/>,
-  Brain: <Brain size={28} className="mr-3 text-primary"/>,
-  Scale: <Scale size={28} className="mr-3 text-primary"/>,
-  BarChart3: <BarChart3 size={28} className="mr-3 text-primary"/>,
-  MessageSquareText: <MessageSquareText size={28} className="mr-3 text-primary"/>,
-  Building: <Building size={28} className="mr-3 text-primary"/>,
-  BookOpenCheck: <BookOpenCheck size={24} className="mr-3 text-primary"/>,
-  FileText: <FileText size={28} className="mr-3 text-primary"/>,
-  Users: <Users size={28} className="mr-3 text-primary"/>,
-  ShieldAlert: <ShieldAlert size={28} className="mr-3 text-primary"/>,
+  Pill: <Pill size={32} className="mr-3 text-primary"/>,
+  Tv: <Tv size={32} className="mr-3 text-primary"/>,
+  Brain: <Brain size={32} className="mr-3 text-primary"/>,
+  Scale: <Scale size={32} className="mr-3 text-primary"/>,
+  BarChart3: <BarChart3 size={32} className="mr-3 text-primary"/>,
+  MessageSquareText: <MessageSquareText size={32} className="mr-3 text-primary"/>,
+  Building: <Building size={32} className="mr-3 text-primary"/>,
+  BookOpenCheck: <BookOpenCheck size={32} className="mr-3 text-primary"/>,
+  FileText: <FileText size={32} className="mr-3 text-primary"/>,
+  Users: <Users size={32} className="mr-3 text-primary"/>,
+  ShieldAlert: <ShieldAlert size={32} className="mr-3 text-primary"/>,
+  Library: <Library size={32} className="mr-3 text-primary"/>,
 };
 
 export default function ReferenciasClientContent() {
@@ -51,14 +54,17 @@ export default function ReferenciasClientContent() {
   }, [language]);
 
   const categoriesFromT = t('referenciasPage.categories');
-  const detailedReferenceCategories: ReferenceCategory[] = Array.isArray(categoriesFromT) ? categoriesFromT : [];
+  const detailedReferenceCategories: ReferenceCategory[] = Array.isArray(categoriesFromT) ? categoriesFromT.map((cat, index) => ({
+      ...cat,
+      bgColorClass: index % 2 === 0 ? "bg-block-pink dark:bg-block-pink" : "bg-block-blue dark:bg-block-blue"
+  })) : [];
   
   const nota = t('referenciasPage.nota') || { title: "", paragraph: "" };
 
   return (
     <SectionContainer>
       <PageHeader
-        title={t('referenciasPage.page.title')}
+        title={<><Library className="inline-block h-10 w-10 mr-3 text-primary" /> {t('referenciasPage.page.title')} 📚</>}
         subtitle={t('referenciasPage.page.subtitle')}
       />
 
@@ -66,17 +72,22 @@ export default function ReferenciasClientContent() {
         <div className="space-y-12">
           {detailedReferenceCategories.map((category, categoryIndex) => (
             <AnimatedScrollWrapper key={category.id} delay={categoryIndex * 0.1}>
-              <Card className="hover:shadow-lg transition-shadow duration-300">
-                <CardHeader>
+              <Card className={cn(
+                "hover:shadow-xl transition-shadow duration-300 shadow-md",
+                category.bgColorClass || 'bg-card'
+                )}>
+                <CardHeader className="p-6">
                   <div className="flex items-center mb-2">
-                    {iconMap[category.iconName] || <BookOpenCheck size={28} className="mr-3 text-primary"/>} {/* Fallback icon */}
-                    <CardTitle className="text-2xl">{category.title}</CardTitle>
+                    {iconMap[category.iconName] || <BookOpenCheck size={32} className="mr-3 text-primary"/>}
+                    <CardTitle className="text-2xl font-bold">{category.title}</CardTitle>
                   </div>
                   {category.description && (
-                    <CardDescription>{category.description}</CardDescription>
+                    <CardDescription className="text-md leading-relaxed">
+                      <span dangerouslySetInnerHTML={{ __html: category.description.replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
+                    </CardDescription>
                   )}
                 </CardHeader>
-                <CardContent>
+                <CardContent className="p-6 pt-0">
                   {category.items && category.items.length > 0 ? (
                     <ul className="space-y-6">
                       {category.items.map((item, itemIndex) => (
@@ -91,6 +102,7 @@ export default function ReferenciasClientContent() {
                                 aria-label={t('referenciasPage.accessLinkTitle', { title: item.title })}
                               >
                                 <h4 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
+                                  <CheckCircle size={18} className="mr-2 inline-block text-green-600" />
                                   {item.title}
                                   <ExternalLink size={16} className="ml-1.5 inline-block opacity-70 group-hover:opacity-100 transition-opacity" />
                                 </h4>
@@ -98,12 +110,12 @@ export default function ReferenciasClientContent() {
                               <Badge variant="outline" className="ml-2 shrink-0">{item.type}</Badge>
                             </div>
                             <p className="text-sm text-muted-foreground mb-1">
-                              <span className="font-medium text-foreground/80">{t('referenciasPage.authorInstitutionLabel')}</span> {item.author}
+                              <strong className="font-medium text-foreground/80">{t('referenciasPage.authorInstitutionLabel')}</strong> {item.author}
                               {item.year && (
                                 <span className="ml-2 text-xs">({t('referenciasPage.publishedInLabel')} {item.year})</span>
                               )}
                             </p>
-                            <p className="text-sm text-muted-foreground leading-relaxed">{item.summary}</p>
+                            <p className="text-sm text-muted-foreground leading-relaxed" dangerouslySetInnerHTML={{ __html: item.summary.replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }}/>
                           </li>
                         </AnimatedScrollWrapper>
                       ))}
@@ -126,18 +138,17 @@ export default function ReferenciasClientContent() {
 
 
       {nota && nota.title && (
-        <AnimatedScrollWrapper className="mt-16 p-6 bg-secondary dark:bg-card rounded-lg text-center" delay={(detailedReferenceCategories.length || 0) * 0.1}>
+        <AnimatedScrollWrapper className="mt-16 p-6 bg-secondary dark:bg-card rounded-lg text-center shadow-md" delay={(detailedReferenceCategories.length || 0) * 0.1}>
             <div className="max-w-3xl mx-auto">
-              <h3 className="text-xl font-semibold mb-3 text-foreground flex items-center justify-center">
+              <h3 className="text-xl font-bold mb-3 text-foreground flex items-center justify-center">
                   {iconMap["BookOpenCheck"] || <BookOpenCheck size={24} className="mr-3 text-primary"/>} {nota.title}
               </h3>
-              <p className="text-muted-foreground">
-                {nota.paragraph}
-              </p>
+              <blockquote className="text-muted-foreground">
+                <span dangerouslySetInnerHTML={{ __html: nota.paragraph.replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }}/>
+              </blockquote>
             </div>
         </AnimatedScrollWrapper>
       )}
     </SectionContainer>
   );
 }
-    

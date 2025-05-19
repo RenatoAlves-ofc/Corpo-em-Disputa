@@ -7,8 +7,9 @@ import { PageHeader } from "@/components/shared/page-header";
 import { ArticleSummaryCard } from "@/components/sections/dados-reais/article-summary-card";
 import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Info } from "lucide-react";
+import { Info, BarChartHorizontalBig, CheckCircle } from "lucide-react"; // Changed icon
 import { useLanguage } from "@/contexts/language-context";
+import { cn } from "@/lib/utils"; // Added import
 
 interface SampleArticle {
   id: string;
@@ -72,19 +73,25 @@ export default function DadosReaisClientContent() {
     source: t(article.sourceKey),
   }));
 
+  const alertTitle = t('dadosReais.alert.title');
+  const alertDescription = t('dadosReais.alert.description');
+  const analysisTitle = t('dadosReais.criticalAnalysis.title');
+  const analysisP1 = t('dadosReais.criticalAnalysis.paragraph1');
+  const analysisP2 = t('dadosReais.criticalAnalysis.paragraph2');
+
   return (
     <SectionContainer>
       <PageHeader
-        title={t('dadosReais.page.title')}
+        title={<><BarChartHorizontalBig className="inline-block h-10 w-10 mr-3 text-primary" /> {t('dadosReais.page.title')} 📊</>}
         subtitle={t('dadosReais.page.subtitle')}
       />
 
       <AnimatedScrollWrapper>
-        <Alert className="mb-10 bg-secondary dark:bg-card">
-          <Info className="h-5 w-5" />
-          <AlertTitle>{t('dadosReais.alert.title')}</AlertTitle>
-          <AlertDescription>
-            {t('dadosReais.alert.description')}
+        <Alert className="mb-10 bg-block-blue dark:bg-block-blue shadow-md">
+          <Info className="h-5 w-5 text-primary" />
+          <AlertTitle className="font-semibold text-primary">{alertTitle}</AlertTitle>
+          <AlertDescription className="text-foreground/80">
+            <span dangerouslySetInnerHTML={{ __html: alertDescription.replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
           </AlertDescription>
         </Alert>
       </AnimatedScrollWrapper>
@@ -96,19 +103,16 @@ export default function DadosReaisClientContent() {
           </AnimatedScrollWrapper>
         ))}
       </div>
-       <AnimatedScrollWrapper className="mt-12 p-6 bg-background border rounded-lg" delay={sampleArticlesData.length * 0.1}>
-        <h2 className="text-2xl font-semibold mb-4 text-foreground flex items-center">
-          <Info className="w-6 h-6 mr-3 text-primary" /> {t('dadosReais.criticalAnalysis.title')}
+       <AnimatedScrollWrapper className="mt-12 p-6 bg-block-pink dark:bg-block-pink rounded-lg shadow-md" delay={sampleArticlesData.length * 0.1}>
+        <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center">
+          <CheckCircle className="w-7 h-7 mr-3 text-primary" /> {analysisTitle}
         </h2>
-        <p className="text-muted-foreground mb-2">
-          {t('dadosReais.criticalAnalysis.paragraph1')}
-        </p>
-        <p className="text-muted-foreground">
-          {t('dadosReais.criticalAnalysis.paragraph2')}
-        </p>
+        <p className="text-muted-foreground mb-3 leading-relaxed" dangerouslySetInnerHTML={{ __html: analysisP1.replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
+        <p className="text-muted-foreground leading-relaxed" dangerouslySetInnerHTML={{ __html: analysisP2.replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
+        <blockquote className="mt-4 pl-4 border-l-4 border-primary italic text-muted-foreground">
+           <span dangerouslySetInnerHTML={{ __html: t('dadosReais.criticalAnalysis.quote').replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>').replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>').replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>') }} />
+        </blockquote>
       </AnimatedScrollWrapper>
     </SectionContainer>
   );
 }
-
-    

@@ -1,14 +1,6 @@
 
 {
-  "lang": {
-    "pt": "Português",
-    "en": "Mudar para Inglês"
-  },
-  "toast": {
-    "languageChangedTo": "Idioma alterado para {{lang}}",
-    "fullSiteTranslationNotImplemented": "Os rótulos de navegação foram alterados. A tradução completa do conteúdo do site não está implementada nesta demonstração.",
-    "labelsOnly": "Apenas os rótulos foram alterados."
-  },
+  "siteTitle": "Corpo em Disputa",
   "navigation": {
     "home": "Início",
     "medications": "Medicamentos",
@@ -17,48 +9,76 @@
     "glossary": "Glossário",
     "mythsAndTruths": "Mitos e Verdades",
     "historyAndCulture": "História e Cultura",
-    "zoomInLabel": "Aumentar zoom",
-    "zoomOutLabel": "Diminuir zoom",
-    "zoomInputLabel": "Nível de zoom em porcentagem"
+    "openMenu": "Abrir menu",
+    "changeToEnglish": "Mudar para Inglês",
+    "changeToPortuguese": "Mudar para Português"
+  },
+  "zoomController": {
+    "title": "Zoom da página: {{zoomLevel}}%",
+    "decreaseAriaLabel": "Diminuir zoom",
+    "increaseAriaLabel": "Aumentar zoom",
+    "inputAriaLabel": "Nível de zoom em porcentagem"
+  },
+  "toast": {
+    "languageChangedTitle": "Idioma Alterado",
+    "languageChangedDescription": "Os rótulos de navegação agora estão em {{lang}}. A tradução completa do conteúdo ainda não foi implementada.",
+    "linkCopiedTitle": "Link Copiado!",
+    "linkCopiedDescription": "O link da página foi copiado para a área de transferência.",
+    "copyErrorTitle": "Erro ao Copiar",
+    "copyErrorDescription": "Não foi possível copiar o link. Tente novamente.",
+    "shareCancelledTitle": "Compartilhamento Cancelado",
+    "shareCancelledDescription": "Você cancelou a ação de compartilhar.",
+    "shareUnavailableTitle": "Compartilhamento Indisponível",
+    "shareUnavailableDescription": "O compartilhamento nativo não está disponível. O link será copiado.",
+    "shareErrorTitle": "Erro ao Compartilhar",
+    "shareErrorDescription": "Ocorreu um erro ao tentar compartilhar. O link será copiado como alternativa."
+  },
+  "lang": {
+    "pt": "Português",
+    "en": "Inglês"
   },
   "homePage": {
+    "page": {
+        "title": "Corpo em Disputa | Início",
+        "description": "Explore criticamente o uso de medicamentos para emagrecer, seus impactos na saúde, influência da mídia e padrões estéticos contemporâneos. Um portal informativo e reflexivo."
+    },
     "hero": {
       "title": "Corpo em Disputa",
-      "subtitle": "Um olhar crítico sobre medicamentos para emagrecer, a influência da mídia e os padrões estéticos contemporâneos.",
+      "subtitle": "Explorando criticamente o uso de medicamentos para emagrecer, seus impactos na saúde, mídia e padrões estéticos.",
       "ctaButton": "Comece a Explorar"
     },
-    "sectionsTitle": "Navegue Pelas Seções",
+    "sectionsTitle": "Navegue pelas Seções",
     "featureButton": "Saiba Mais",
     "features": {
       "medications": {
         "title": "Medicamentos Sob Lupa",
-        "description": "Explore os tipos, riscos e regulações dos medicamentos usados para emagrecer."
+        "description": "Tipos, riscos, eficácia e regulações dos principais medicamentos para emagrecimento."
       },
       "media": {
         "title": "Mídia e Padrões Estéticos",
-        "description": "Entenda como a mídia e as redes sociais influenciam a percepção do corpo."
+        "description": "A influência da mídia e redes sociais na percepção corporal e na busca por soluções rápidas."
       },
       "data": {
         "title": "Dados e Evidências",
-        "description": "Veja o que dizem as pesquisas científicas e os números mais recentes sobre o tema."
+        "description": "Análise de estudos científicos, estatísticas e o que os números revelam sobre o tema."
       },
       "glossary": {
         "title": "Glossário Crítico do Corpo",
-        "description": "Desvende termos chave sobre corpo, saúde, medicalização e padrões estéticos."
+        "description": "Desvende termos e conceitos fundamentais sobre corpo, saúde, medicalização e padrões."
       },
       "myths": {
         "title": "Mitos e Verdades",
-        "description": "Desmistificando crenças populares sobre perda de peso e medicamentos."
+        "description": "Desmistificando crenças populares sobre perda de peso, dietas e medicamentos."
       },
       "history": {
         "title": "O Corpo na História e Cultura",
-        "description": "Como os padrões de beleza e a percepção do corpo mudaram ao longo do tempo?"
+        "description": "Como os padrões de beleza e a percepção do corpo mudaram ao longo do tempo."
       }
     },
     "commitment": {
       "title": "Nosso Compromisso",
-      "text": "Este espaço é dedicado à informação crítica e reflexiva sobre o uso de medicamentos para emagrecer e seus complexos contextos. Acreditamos no conhecimento como ferramenta para decisões conscientes e na promoção de uma relação mais saudável com o corpo e a saúde. Não promovemos o uso indiscriminado de medicamentos e incentivamos a busca por orientação profissional qualificada.",
-      "imageAlt": "Conceito visual representando saúde, diversidade e informação"
+      "text": "Este espaço é dedicado à informação crítica e reflexiva, promovendo um diálogo consciente sobre saúde, corpo e sociedade. Buscamos apresentar dados e perspectivas diversas, incentivando a autonomia e o cuidado informado.",
+      "imageAlt": "Representação conceitual de saúde, diversidade e bem-estar"
     }
   },
   "footer": {
@@ -70,421 +90,437 @@
     "shareLinkButton": "Compartilhar Link",
     "generateQRButton": "Gerar QR Code",
     "qrScanOrClick": "Escaneie ou clique para ampliar.",
-    "qrAltForPage": "QR Code para a página: {{url}}",
     "qrAltExpand": "Ampliar QR Code",
-    "qrGenerating": "Gerando QR Code...",
-    "qrDialogTitle": "QR Code da Página",
-    "qrDialogDescription": "Escaneie com seu dispositivo.",
+    "qrAltForPage": "QR Code para a página: {{url}}",
     "qrAltExpandedForPage": "QR Code ampliado para a página: {{url}}",
+    "qrDialogTitle": "Compartilhar via QR Code",
+    "qrDialogDescription": "Escaneie o código com seu celular para acessar esta página.",
+    "qrGenerating": "Gerando QR Code...",
     "toast": {
       "linkCopiedTitle": "Link Copiado!",
-      "linkCopiedDescription": "O link da página foi copiado para a área de transferência.",
+      "linkCopiedDescription": "O URL da página foi copiado para a área de transferência.",
       "copyErrorTitle": "Erro ao Copiar",
-      "copyErrorDescription": "Não foi possível copiar o link. Tente novamente.",
+      "copyErrorDescription": "Não foi possível copiar o link automaticamente.",
       "shareCancelledTitle": "Compartilhamento Cancelado",
-      "shareCancelledDescription": "Você cancelou a ação de compartilhar.",
+      "shareCancelledDescription": "A ação de compartilhar foi cancelada.",
       "shareUnavailableTitle": "Compartilhamento Indisponível",
-      "shareUnavailableDescription": "O compartilhamento nativo não está disponível. O link será copiado.",
+      "shareUnavailableDescription": "O compartilhamento nativo não está disponível neste navegador. O link será copiado.",
       "shareErrorTitle": "Erro ao Compartilhar",
-      "shareErrorDescription": "Ocorreu um erro. O link será copiado como alternativa."
+      "shareErrorDescription": "Não foi possível usar o compartilhamento nativo. O link será copiado."
     }
   },
   "dadosReais": {
     "page": {
-      "title": "Dados e Evidências",
-      "subtitle": "Análise de dados, estudos científicos e estatísticas sobre o uso de medicamentos para emagrecer e seus impactos."
+        "title": "Dados e Evidências | Corpo em Disputa",
+        "description": "Análise de dados, estudos científicos e estatísticas sobre o uso de medicamentos para emagrecer e seus impactos."
     },
     "alert": {
-      "title": "Análise Crítica dos Dados",
-      "description": "Os dados e estudos apresentados aqui são para fins informativos e de reflexão. A interpretação de pesquisas científicas requer cautela e, idealmente, o acompanhamento de profissionais especializados. Não use estas informações para autodiagnóstico ou automedicação."
-    },
-    "sampleArticles": {
-      "article1": {
-        "title": "Obesidade e Sobrepeso Global: Fatos e Números",
-        "source": "Organização Mundial da Saúde (OMS)"
-      },
-      "article2": {
-        "title": "Eficácia da Semaglutida na Obesidade: Estudo STEP 1",
-        "source": "The Lancet"
-      },
-      "article3": {
-        "title": "Regulamentação e Monitoramento de Medicamentos para Perda de Peso no Brasil",
-        "source": "ANVISA - Agência Nacional de Vigilância Sanitária"
-      },
-      "article4": {
-        "title": "Impacto das Mídias Sociais na Imagem Corporal e Uso de Medicamentos",
-        "source": "PubMed Central (Meta-análise)"
-      }
-    },
-    "criticalAnalysis": {
-      "title": "Considerações Sobre os Dados",
-      "paragraph1": "É fundamental analisar criticamente os dados sobre medicamentos para emagrecer, considerando o contexto, a metodologia dos estudos e os possíveis conflitos de interesse. Estatísticas de mercado podem indicar tendências de consumo, mas não necessariamente refletem o uso seguro ou apropriado.",
-      "paragraph2": "A saúde é multifatorial. Reduzir a discussão sobre peso apenas ao uso de medicamentos simplifica uma questão complexa que envolve aspectos sociais, econômicos, psicológicos e culturais. Busque sempre fontes diversas e converse com profissionais de saúde."
+        "title": "Análise Crítica é Essencial",
+        "description": "Os dados e estudos apresentados aqui são um recorte. Encorajamos a leitura completa das fontes e a busca por informações adicionais para uma compreensão aprofundada."
     },
     "articleCard": {
-      "imageAlt": "Imagem ilustrativa para o artigo: {{title}}",
-      "sourcePrefix": "Fonte:",
-      "summaryAITitle": "Resumo (Gerado por IA)",
-      "summaryError": "Erro ao gerar resumo. Tente novamente mais tarde.",
-      "summaryPlaceholder": "Clique no botão abaixo para gerar um resumo deste artigo utilizando Inteligência Artificial.",
-      "buttonSummarizeAI": "Resumir com IA",
-      "buttonGenerateNewSummary": "Gerar Novo Resumo",
-      "buttonReadFull": "Ler Artigo Completo",
-      "toastSummaryGeneratedTitle": "Resumo Gerado!",
-      "toastSummaryGeneratedDescription": "O resumo do artigo foi gerado com sucesso.",
-      "toastSummaryErrorTitle": "Erro no Resumo",
-      "toastSummaryErrorDescription": "Não foi possível gerar o resumo no momento."
+        "imageAlt": "Imagem ilustrativa para o artigo: {{title}}",
+        "sourcePrefix": "Fonte:",
+        "summaryAITitle": "Resumo (via IA):",
+        "summaryError": "Erro ao gerar resumo. Tente novamente mais tarde.",
+        "summaryPlaceholder": "Clique abaixo para gerar um resumo com IA do conteúdo original deste artigo.",
+        "buttonSummarizeAI": "Resumir com IA",
+        "buttonGenerateNewSummary": "Gerar Novo Resumo",
+        "buttonReadFull": "Ler Artigo Completo",
+        "toastSummaryGeneratedTitle": "Resumo Gerado!",
+        "toastSummaryGeneratedDescription": "O resumo do artigo foi gerado pela IA.",
+        "toastSummaryErrorTitle": "Erro no Resumo",
+        "toastSummaryErrorDescription": "Não foi possível gerar o resumo do artigo."
+    },
+    "criticalAnalysis": {
+        "title": "Ponto de Atenção: Análise Crítica dos Dados",
+        "paragraph1": "A interpretação de dados científicos e estatísticas requer cuidado. Muitas vezes, os resultados podem ser influenciados por conflitos de interesse, metodologias específicas ou amostras populacionais limitadas.",
+        "paragraph2": "É fundamental considerar quem financiou o estudo, onde foi publicado e se os resultados foram replicados em outras pesquisas. Desconfie de conclusões simplistas ou promessas milagrosas baseadas em um único estudo."
+    },
+    "sampleArticles": {
+        "article1": {
+            "title": "Obesidade e Sobrepeso - Dados Mundiais",
+            "source": "Organização Mundial da Saúde (OMS)"
+        },
+        "article2": {
+            "title": "Eficácia da Semaglutida em Adultos com Obesidade",
+            "source": "The Lancet (Estudo STEP 1)"
+        },
+        "article3": {
+            "title": "Regulamentação e Monitoramento de Medicamentos para Perda de Peso no Brasil",
+            "source": "ANVISA (Agência Nacional de Vigilância Sanitária)"
+        },
+        "article4": {
+            "title": "Impacto das Mídias Sociais na Imagem Corporal e Uso de Medicamentos",
+            "source": "PubMed Central (Meta-análise)"
+        }
     }
   },
   "medicamentosPage": {
     "page": {
-      "title": "Medicamentos Sob Lupa",
-      "subtitle": "Explore os tipos, riscos, eficácia e regulações dos principais medicamentos utilizados para emagrecimento."
-    },
-    "medications": {
-      "semaglutida": {
-        "name": "Semaglutida (Ozempic®, Wegovy®, Rybelsus®)",
-        "description": "Agonista do receptor GLP-1, inicialmente para diabetes tipo 2, depois aprovado para obesidade. Reduz o apetite e retarda o esvaziamento gástrico.",
-        "risks": [
-          "Náuseas, vômitos, diarreia, constipação",
-          "Pancreatite",
-          "Doença da vesícula biliar",
-          "Risco de tumores de células C da tireoide (observado em roedores)",
-          "Obstrução intestinal (íleo paralítico) - alerta recente"
-        ],
-        "regulations": [
-          "Aprovado pela ANVISA, FDA, EMA",
-          "Venda sob prescrição médica",
-          "Monitoramento de efeitos colaterais"
-        ]
-      },
-      "liraglutida": {
-        "name": "Liraglutida (Saxenda®, Victoza®)",
-        "description": "Outro agonista do receptor GLP-1, similar à semaglutida, mas com administração diária. Usado para diabetes e obesidade.",
-        "risks": [
-          "Efeitos gastrointestinais comuns",
-          "Risco de pancreatite",
-          "Possível associação com tumores da tireoide",
-          "Reações no local da injeção"
-        ],
-        "regulations": [
-          "Aprovado pela ANVISA, FDA, EMA",
-          "Controle rigoroso na prescrição",
-          "Necessidade de acompanhamento médico"
-        ]
-      },
-      "sibutramina": {
-        "name": "Sibutramina (Reductil®, Plenty® - nomes variam)",
-        "description": "Inibidor da recaptação de serotonina-norepinefrina, suprime o apetite. Seu uso é controverso e restrito em muitos países devido a riscos cardiovasculares.",
-        "risks": [
-          "Aumento da pressão arterial e frequência cardíaca",
-          "Risco de infarto e AVC em pacientes com histórico cardíaco",
-          "Insônia, boca seca, ansiedade",
-          "Dependência e efeitos rebote"
-        ],
-        "regulations": [
-          "Banido em diversos países (UE, EUA parcialmente)",
-          "Uso restrito e controlado no Brasil (receita B2)",
-          "Monitoramento cardiovascular obrigatório"
-        ]
-      },
-      "anfetaminas": {
-        "name": "Anfetaminas e Derivados (Femproporex, Anfepramona, Mazindol)",
-        "description": "Estimulantes do sistema nervoso central com forte efeito anorexígeno. Alto potencial de abuso e dependência, com riscos significativos.",
-        "risks": [
-          "Hipertensão, taquicardia, arritmias",
-          "Psicose, paranoia, alucinações",
-          "Insônia severa, irritabilidade",
-          "Alto risco de dependência e síndrome de abstinência"
-        ],
-        "regulations": [
-          "Proibidos ou altamente restritos na maioria dos países",
-          "No Brasil, uso já foi mais comum, hoje sujeito a controle extremamente rígido (lista A3)",
-          "Fortemente desaconselhado pela maioria das sociedades médicas"
-        ]
-      }
+      "title": "Medicamentos Sob Lupa | Corpo em Disputa",
+      "description": "Explore os tipos, riscos, eficácia e regulações dos principais medicamentos utilizados para emagrecimento."
     },
     "medicationCard": {
-      "generatingImage": "Gerando imagem...",
-      "imageAlt": "Imagem para {{medicationName}}",
+      "imageAlt": "Imagem ilustrativa para {{medicationName}}",
       "risksTitle": "Principais Riscos e Efeitos Colaterais",
-      "regulationsTitle": "Regulamentação e Considerações",
-      "footerNote": "Esta é uma visão geral. Sempre consulte um médico e a bula para informações completas."
+      "regulationsTitle": "Status Regulatório e Avisos",
+      "footerNote": "Informações simplificadas. Consulte sempre um profissional de saúde e as bulas oficiais.",
+      "generatingImage": "Gerando imagem..."
     },
     "importantConsiderations": {
       "title": "Considerações Importantes",
-      "paragraph1": "O uso de medicamentos para emagrecer deve ser sempre orientado e acompanhado por um profissional de saúde qualificado. A automedicação é perigosa e pode trazer sérios riscos.",
-      "paragraph2": "Nenhum medicamento é isento de efeitos colaterais. É crucial discutir com seu médico os potenciais benefícios versus os riscos, considerando seu histórico de saúde individual.",
-      "paragraph3": "Medicamentos para perda de peso geralmente são indicados em contextos específicos (ex: obesidade com comorbidades) e como parte de um plano de tratamento abrangente, que inclui mudanças no estilo de vida."
+      "paragraph1": "O uso de medicamentos para emagrecer deve ser sempre orientado e acompanhado por profissionais de saúde qualificados. A automedicação é perigosa e pode trazer sérios riscos.",
+      "paragraph2": "Nenhum medicamento é isento de efeitos colaterais. É crucial discutir os potenciais riscos e benefícios com seu médico, considerando seu histórico de saúde individual.",
+      "paragraph3": "A perda de peso saudável e sustentável geralmente envolve uma abordagem multidisciplinar, incluindo reeducação alimentar, prática de atividade física e, quando necessário, acompanhamento psicológico."
+    },
+    "medications": {
+      "semaglutida": {
+        "name": "Semaglutida (Ozempic®, Wegovy®)",
+        "description": "Agonista do receptor GLP-1, inicialmente para diabetes tipo 2, aprovado também para obesidade. Reduz o apetite e retarda o esvaziamento gástrico.",
+        "risks": [
+          "Náuseas, vômitos, diarreia (comuns)",
+          "Pancreatite (raro, mas grave)",
+          "Tumores de células C da tireoide (observado em roedores)",
+          "Gastroparesia (retardo no esvaziamento do estômago)"
+        ],
+        "regulations": ["Aprovado pela ANVISA", "Venda sob prescrição médica"]
+      },
+      "liraglutida": {
+        "name": "Liraglutida (Saxenda®, Victoza®)",
+        "description": "Outro agonista do GLP-1, similar à semaglutida, usado para diabetes e obesidade. Administração diária.",
+        "risks": [
+          "Efeitos gastrointestinais semelhantes à semaglutida",
+          "Risco de pancreatite",
+          "Possível associação com tumores de tireoide"
+        ],
+        "regulations": ["Aprovado pela ANVISA", "Controle rigoroso"]
+      },
+      "sibutramina": {
+        "name": "Sibutramina",
+        "description": "Inibidor da recaptação de serotonina, noradrenalina e dopamina. Aumenta a saciedade. Uso controverso.",
+        "risks": [
+          "Aumento da pressão arterial e frequência cardíaca",
+          "Insônia, boca seca, constipação",
+          "Risco cardiovascular aumentado em alguns pacientes"
+        ],
+        "regulations": ["Venda controlada (tarja preta)", "Restrições em diversos países"]
+      },
+      "anfetaminas": {
+        "name": "Anfepramona e Femproporex (Anfetamínicos)",
+        "description": "Estimulantes do sistema nervoso central, suprimem o apetite. Alto potencial de dependência e efeitos colaterais graves.",
+        "risks": [
+          "Dependência química e psíquica",
+          "Ansiedade, insônia, psicose",
+          "Problemas cardíacos graves, hipertensão pulmonar"
+        ],
+        "regulations": ["Proibidos em muitos países", "Uso altamente restrito no Brasil (Resoluções ANVISA)"]
+      }
     },
     "toast": {
-      "imageGeneratedTitle": "Imagem Gerada!",
-      "imageGeneratedDescription": "Imagem para {{medicationName}} foi gerada.",
-      "imageErrorTitle": "Erro na Imagem",
-      "imageErrorDescription": "Falha ao gerar imagem para {{medicationName}}."
+        "imageGeneratedTitle": "Imagem Gerada",
+        "imageGeneratedDescription": "A imagem para {{medicationName}} foi gerada com sucesso!",
+        "imageErrorTitle": "Erro na Imagem",
+        "imageErrorDescription": "Falha ao gerar imagem para {{medicationName}}."
     },
-    "regenerateImagesTestButton": "Recarregar imagens (teste)",
-    "regenerateImagesTestButtonLabel": "Recarregar todas as imagens geradas por IA"
-  },
-  "midiaEsteticaPage": {
-    "page": {
-      "title": "Mídia e Padrões Estéticos",
-      "subtitle": "Entenda a influência da mídia e redes sociais na percepção corporal e na busca por medicamentos para emagrecer."
-    },
-    "topics": {
-      "instagram": {
-        "title": "O 'Feed Perfeito' e a Realidade Distorcida",
-        "content": "Redes sociais como Instagram e TikTok frequentemente exibem corpos 'ideais', muitas vezes editados ou resultado de filtros, criando uma pressão estética irreal. A comparação constante pode levar à insatisfação corporal e à busca por soluções rápidas, incluindo medicamentos."
-      },
-      "disinformation": {
-        "title": "Desinformação e Publicidade Enganosa",
-        "content": "Influenciadores digitais e anúncios online nem sempre são transparentes sobre os riscos de medicamentos para emagrecer ou promovem produtos sem comprovação científica. É crucial desenvolver um olhar crítico para identificar informações falsas ou tendenciosas."
-      },
-      "mentalHealth": {
-        "title": "Impacto na Saúde Mental e Autoestima",
-        "content": "A exposição a padrões de beleza inatingíveis e a cultura da dieta podem contribuir para o desenvolvimento de transtornos alimentares, ansiedade, depressão e baixa autoestima, especialmente em jovens. A busca incessante pelo 'corpo ideal' pode ser prejudicial à saúde mental."
-      },
-      "fatphobia": {
-        "title": "Gordofobia e a Medicalização do Corpo Diverso",
-        "content": "A gordofobia estrutural na sociedade e na mídia estigmatiza corpos gordos, associando-os à falta de saúde ou desleixo. Isso pode levar à medicalização excessiva e à pressão para que pessoas se encaixem em padrões, ignorando a diversidade corporal e a saúde em todos os tamanhos."
-      }
-    },
-    "reflection": {
-      "title": "Reflexão Crítica",
-      "paragraph": "A mídia desempenha um papel poderoso na construção de nossos ideais de beleza e saúde. Questionar as narrativas dominantes, valorizar a diversidade de corpos e buscar informações em fontes confiáveis são passos fundamentais para uma relação mais saudável e consciente com a nossa imagem e bem-estar.",
-      "quote": "\"A beleza está nos olhos de quem vê, mas a indústria da beleza quer controlar o que vemos.\""
-    }
-  },
-  "glossarioPage": {
-    "page": {
-      "title": "Glossário Crítico do Corpo",
-      "subtitle": "Desvende termos e conceitos fundamentais sobre corpo, saúde, medicalização e padrões estéticos."
-    },
-    "alert": {
-      "title": "Conteúdo em Desenvolvimento",
-      "description": "Este glossário está em construção. Os termos aqui apresentados são uma seleção inicial para facilitar a compreensão dos temas do site. Novas entradas serão adicionadas continuamente."
-    },
-    "termSectionTitle": "Termos e Conceitos",
-    "terms": [
-      {
-        "id": "medicalizacao",
-        "name": "Medicalização",
-        "definition": "Processo pelo qual problemas ou questões que não são inerentemente médicas (sociais, comportamentais, estéticas) passam a ser definidas e tratadas como problemas médicos, muitas vezes envolvendo o uso de medicamentos ou intervenções terapêuticas. Ex: a timidez ser tratada como 'fobia social medicável' ou o envelhecimento como uma 'doença' a ser combatida com fármacos."
-      },
-      {
-        "id": "gordofobia",
-        "name": "Gordofobia",
-        "definition": "Preconceito, discriminação ou aversão a pessoas gordas. Manifesta-se em diversas esferas (social, médica, profissional) e contribui para a estigmatização de corpos que não se encaixam nos padrões de magreza, muitas vezes desconsiderando a saúde e bem-estar individual em prol de um ideal estético."
-      },
-      {
-        "id": "culturaDieta",
-        "name": "Cultura da Dieta",
-        "definition": "Conjunto de crenças e práticas sociais que valorizam a magreza e a busca incessante pela perda de peso como sinônimos de saúde, beleza e sucesso. Promove dietas restritivas, demoniza certos alimentos e pode levar a uma relação conturbada com a comida e o corpo."
-      },
-      {
-        "id": "glp1",
-        "name": "Agonistas do GLP-1",
-        "definition": "Classe de medicamentos (ex: Semaglutida, Liraglutida) que mimetizam a ação do hormônio GLP-1, produzido naturalmente no intestino. Aumentam a secreção de insulina, retardam o esvaziamento gástrico e promovem a saciedade, sendo usados no tratamento de diabetes tipo 2 e, mais recentemente, da obesidade."
-      }
-    ],
-    "termDisclaimer": "Esta definição é uma introdução ao tema. Para um aprofundamento, consulte as fontes na seção de Referências.",
-    "noTerms": "Nenhum termo adicionado ao glossário ainda. Volte em breve!"
-  },
-  "mitosVerdadesPage": {
-    "page": {
-      "title": "Mitos e Verdades sobre Emagrecimento",
-      "subtitle": "Desmistificando crenças populares sobre perda de peso, dietas e medicamentos com base em evidências."
-    },
-    "alert": {
-      "title": "Análise Crítica e Informada",
-      "description": "Os mitos e verdades aqui listados são baseados em consensos científicos atuais e informações de órgãos de saúde. No entanto, cada indivíduo é único. Sempre consulte profissionais de saúde para orientação personalizada."
-    },
-    "itemSectionTitle": "Desvendando Mitos",
-    "items": [
-      {
-        "id": "mito1",
-        "myth": "Medicamentos para emagrecer são a solução mágica e definitiva.",
-        "truth": "Não existe solução mágica. Medicamentos podem ser ferramentas úteis em contextos específicos e sob orientação médica, mas geralmente fazem parte de um tratamento multifatorial que inclui dieta, exercícios e acompanhamento profissional. Não são uma cura definitiva para a obesidade ou sobrepeso.",
-        "explanation": "A perda de peso sustentável envolve mudanças de hábitos a longo prazo. Medicamentos podem auxiliar no processo inicial ou no controle de comorbidades, mas a dependência exclusiva deles, sem abordar as causas subjacentes e o estilo de vida, raramente leva a resultados duradouros e pode acarretar riscos."
-      },
-      {
-        "id": "mito2",
-        "myth": "Se um produto é 'natural', não tem riscos para emagrecer.",
-        "truth": "Produtos 'naturais' também podem ter efeitos colaterais, interagir com outros medicamentos e ser prejudiciais à saúde se usados incorretamente. A ausência de regulamentação rigorosa para alguns suplementos 'naturais' pode, inclusive, aumentar os riscos.",
-        "explanation": "Muitos compostos ativos de medicamentos são derivados de fontes naturais, mas sua concentração, pureza e dosagem são controladas. Produtos vendidos como 'naturais' sem supervisão podem conter substâncias não declaradas ou em doses perigosas. Sempre informe seu médico sobre qualquer suplemento que esteja usando."
-      },
-      {
-        "id": "mito3",
-        "myth": "Basta tomar o remédio, não preciso mudar mais nada na minha vida.",
-        "truth": "A eficácia de medicamentos para perda de peso é significativamente potencializada quando combinada com mudanças no estilo de vida, como alimentação equilibrada e atividade física regular. Isoladamente, os resultados podem ser limitados ou temporários.",
-        "explanation": "O tratamento da obesidade ou do sobrepeso é complexo. Os medicamentos atuam em mecanismos específicos (ex: apetite, absorção de gordura), mas não substituem os benefícios de uma rotina saudável para o metabolismo, saúde cardiovascular, mental e bem-estar geral."
-      },
-      {
-        "id": "mito4",
-        "myth": "É só uma questão de força de vontade para não usar medicamentos.",
-        "truth": "A obesidade é uma condição de saúde complexa influenciada por fatores genéticos, metabólicos, ambientais e psicológicos, não apenas 'falta de força de vontade'. Em alguns casos, o uso de medicamentos, sob supervisão médica, é uma parte necessária e legítima do tratamento.",
-        "explanation": "Estigmatizar o uso de medicamentos para emagrecer quando há indicação médica ignora a complexidade da obesidade. Para muitos, a 'força de vontade' não é suficiente para superar barreiras fisiológicas ou metabólicas. O importante é a decisão informada e acompanhada por profissionais."
-      }
-    ],
-    "itemDisclaimer": "Esta análise é informativa. Não substitui a consulta a um profissional de saúde.",
-    "noItems": "Nenhum mito ou verdade adicionado ainda. Volte em breve!"
-  },
-  "corpoHistoriaCulturaPage": {
-    "page": {
-      "title": "O Corpo na História e Cultura",
-      "subtitle": "Explore como os padrões de beleza e a percepção do corpo mudaram ao longo do tempo e em diferentes culturas."
-    },
-    "alert": {
-      "title": "Perspectivas Históricas",
-      "description": "Esta seção oferece um vislumbre de como os ideais de corpo são construções culturais e temporais. O conteúdo é uma introdução e será enriquecido com mais exemplos e análises."
-    },
-    "pointSectionTitle": "Marcos Históricos e Culturais",
-    "points": [
-      {
-        "id": "renascimento",
-        "title": "Renascimento: A Celebração das Curvas (Séculos XIV-XVI)",
-        "description": "Durante o Renascimento europeu, a arte frequentemente retratava corpos femininos com curvas generosas, simbolizando fertilidade, saúde e status social. A magreza extrema não era o ideal predominante, e a robustez era associada à prosperidade.",
-        "aiHint": "renaissance painting woman"
-      },
-      {
-        "id": "vitoriano",
-        "title": "Era Vitoriana e o Espartilho (Século XIX)",
-        "description": "Na Era Vitoriana, o espartilho era uma peça fundamental do vestuário feminino, moldando o corpo para alcançar uma cintura extremamente fina e um busto proeminente. Esse ideal de beleza impunha restrições físicas severas e refletia normas sociais rígidas sobre o papel da mulher.",
-        "aiHint": "victorian woman corset"
-      },
-      {
-        "id": "anos90",
-        "title": "Anos 90 e o 'Heroin Chic'",
-        "description": "A década de 1990 viu a ascensão do padrão estético conhecido como 'heroin chic', caracterizado por uma magreza andrógina, palidez e olheiras, popularizado por modelos e na cultura pop. Esse ideal contrastava fortemente com os corpos mais curvilíneos e atléticos de décadas anteriores.",
-        "aiHint": "90s fashion model thin"
-      }
-    ],
-    "itemDisclaimer": "Esta é uma interpretação simplificada de um período complexo. Aprofunde-se nas fontes para mais detalhes.",
-    "noItems": "Nenhum ponto histórico ou cultural adicionado ainda. Volte em breve!"
+    "regenerateImagesTestButtonLabel": "Recarregar todas as imagens (teste)",
+    "regenerateImagesTestButton": "[Dev] Recarregar Imagens"
   },
   "keywords": {
     "banned": "Banido",
     "restricted": "Restrito"
   },
-  "referenciasPage": {
+  "midiaEsteticaPage": {
     "page": {
-      "title": "Fontes e Referências",
-      "subtitle": "Consulte as fontes científicas, institucionais e jornalísticas que embasam o conteúdo deste site."
+      "title": "Mídia e Padrões Estéticos | Corpo em Disputa",
+      "description": "Entenda a influência da mídia e redes sociais na percepção corporal e na busca por medicamentos para emagrecer."
     },
-    "categories": [
+    "topics": {
+      "instagram": {
+        "title": "O Impacto do Instagram e TikTok na Autoimagem",
+        "content": "As redes sociais frequentemente exibem uma realidade filtrada e idealizada. A constante exposição a corpos 'perfeitos', muitas vezes modificados digitalmente, pode levar a comparações sociais prejudiciais, insatisfação corporal e busca por soluções rápidas, incluindo o uso indiscriminado de medicamentos."
+      },
+      "disinformation": {
+        "title": "Desinformação e Publicidade Enganosa",
+        "content": "Influenciadores digitais e anúncios online nem sempre são transparentes sobre os riscos e a eficácia de produtos para emagrecimento. A promessa de resultados milagrosos sem esforço e a falta de embasamento científico são comuns, dificultando decisões informadas."
+      },
+      "mentalHealth": {
+        "title": "Saúde Mental e Pressão Estética Digital",
+        "content": "A pressão por um corpo idealizado, intensificada pelas mídias sociais, está associada a um aumento nos índices de ansiedade, depressão e transtornos alimentares, especialmente entre jovens. A medicalização da aparência torna-se uma resposta frequente a esse sofrimento."
+      },
+      "fatphobia": {
+        "title": "Gordofobia Estrutural e Seus Efeitos",
+        "content": "A gordofobia, o preconceito contra pessoas gordas, está presente na mídia, na saúde e na sociedade. Ela contribui para a estigmatização, dificulta o acesso a tratamentos adequados e reforça a ideia de que o corpo gordo é inerentemente doente ou indesejável, impulsionando a busca por emagrecimento a qualquer custo."
+      }
+    },
+    "reflection": {
+      "title": "Reflexão Crítica Necessária",
+      "paragraph": "É crucial desenvolver um olhar crítico sobre o conteúdo consumido nas mídias. Questionar as narrativas, buscar fontes diversas e priorizar o bem-estar integral são passos fundamentais para uma relação mais saudável com o corpo e com as informações sobre saúde.",
+      "quote": "Seu valor não está na sua aparência."
+    }
+  },
+  "glossarioPage": {
+    "page": {
+      "title": "Glossário Crítico do Corpo | Corpo em Disputa",
+      "description": "Desvende termos e conceitos fundamentais sobre corpo, saúde, medicalização e padrões estéticos."
+    },
+    "alert": {
+      "title": "Conteúdo em Desenvolvimento",
+      "description": "Este glossário está em construção e será atualizado continuamente. As definições apresentadas são um ponto de partida para a reflexão."
+    },
+    "termSectionTitle": "Termos Fundamentais",
+    "terms": [
       {
-        "id": "medicamentos",
-        "iconName": "Pill",
-        "title": "Medicamentos para Emagrecer: Ciência e Regulação",
-        "description": "Informações sobre substâncias, estudos clínicos, diretrizes de órgãos regulatórios e riscos associados.",
-        "items": [
-          {
-            "id": "refMed1",
-            "title": "Semaglutide Treatment Effect in People with Overweight or Obesity (STEP 1)",
-            "author": "John P.H. Wilding et al. (The New England Journal of Medicine)",
-            "summary": "Estudo clínico randomizado, duplo-cego, que avaliou a eficácia e segurança da semaglutida subcutânea semanal (2.4 mg) versus placebo para controle de peso em adultos com sobrepeso ou obesidade, sem diabetes. Demonstrou uma redução de peso significativamente maior com semaglutida.",
-            "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2032183",
-            "type": "Ciência",
-            "year": 2021
-          },
-          {
-            "id": "refMed2",
-            "title": "Ozempic (semaglutide) injection",
-            "author": "U.S. Food and Drug Administration (FDA)",
-            "summary": "Informações oficiais da FDA sobre o Ozempic (semaglutida), incluindo aprovações, indicações de uso, dosagem, advertências, precauções e efeitos colaterais. Detalha o uso para diabetes tipo 2 e os dados que suportam sua segurança e eficácia.",
-            "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/209637lbl.pdf",
-            "type": "Órgão Oficial",
-            "year": 2017
-          },
-          {
-            "id": "refMed3",
-            "title": "Nota Técnica sobre o uso de semaglutida para emagrecimento",
-            "author": "ANVISA (Agência Nacional de Vigilância Sanitária)",
-            "summary": "Documento (hipotético para este exemplo, buscar nota real se existir) da ANVISA esclarecendo a aprovação da semaglutida no Brasil, as indicações autorizadas (diabetes e/ou obesidade, dependendo da formulação), e alertando sobre os riscos do uso off-label e sem acompanhamento médico.",
-            "url": "https://www.gov.br/anvisa/pt-br",
-            "type": "Órgão Oficial",
-            "year": 2023
-          }
-        ]
+        "id": "medicalizacao",
+        "name": "Medicalização",
+        "definition": "Processo pelo qual problemas sociais, comportamentais ou características humanas naturais passam a ser definidos e tratados como problemas médicos. No contexto do corpo, a medicalização pode transformar a aparência ou o peso em questões a serem 'corrigidas' por intervenções médicas, incluindo medicamentos."
       },
       {
-        "id": "midiaImpacto",
-        "iconName": "Tv",
-        "title": "Mídia, Influência e Cultura Estética",
-        "description": "Análises sobre o papel das mídias sociais, publicidade e padrões culturais na percepção corporal e na busca por intervenções estéticas.",
-        "items": [
-          {
-            "id": "refMidia1",
-            "title": "Social media use and its connection to body image: A systematic review",
-            "author": "Jasmine Fardouly, Lenny R. Vartanian (Clinical Psychology Review)",
-            "summary": "Revisão sistemática de estudos que investigam a associação entre o uso de mídias sociais e a imagem corporal. Conclui que o uso de mídias sociais, especialmente aquelas focadas em imagens, está associado a maior insatisfação corporal e internalização de ideais de magreza.",
-            "url": "https://www.sciencedirect.com/science/article/abs/pii/S027273581630002X",
-            "type": "Ciência",
-            "year": 2016
-          },
-          {
-            "id": "refMidia2",
-            "title": "O Ozempic tomou conta do TikTok. Entenda o fenômeno e os riscos.",
-            "author": "Nexo Jornal",
-            "summary": "Reportagem investigativa sobre a popularização da semaglutida (Ozempic) em plataformas como o TikTok, a influência de celebridades, os relatos de uso para emagrecimento e os alertas de médicos sobre os perigos do uso indiscriminado e sem orientação.",
-            "url": "https://www.nexojornal.com.br",
-            "type": "Jornalismo",
-            "year": 2023
-          }
-        ]
+        "id": "gordofobia",
+        "name": "Gordofobia",
+        "definition": "Preconceito, discriminação e aversão a pessoas gordas, baseado na crença de que o corpo gordo é inerentemente inferior, doente ou resultado de falha moral. Manifesta-se em diversas esferas sociais, incluindo a mídia e os serviços de saúde."
       },
       {
-        "id": "impactoPsicologico",
-        "iconName": "Brain",
-        "title": "Impactos Psicológicos e Saúde Mental",
-        "description": "Fontes sobre a relação entre imagem corporal, pressão estética, transtornos alimentares e saúde mental.",
-        "items": [
-          {
-            "id": "refPsico1",
-            "title": "Transtornos Alimentares: Diagnóstico e Manejo",
-            "author": "Associação Brasileira de Psiquiatria (ABP) / CFM",
-            "summary": "Diretrizes (hipotéticas) da ABP e CFM sobre o diagnóstico e manejo de transtornos alimentares, como anorexia, bulimia e transtorno da compulsão alimentar, abordando fatores de risco, incluindo a pressão estética e a insatisfação corporal.",
-            "url": "https://www.abp.org.br/",
-            "type": "Órgão Oficial",
-            "year": 2022
-          }
-        ]
+        "id": "culturaDieta",
+        "name": "Cultura da Dieta",
+        "definition": "Conjunto de crenças e práticas sociais que valorizam o corpo magro como ideal de saúde e beleza, promovendo dietas restritivas, controle excessivo do peso e a ideia de que certos alimentos são 'bons' ou 'ruins'. Frequentemente ignora a diversidade corporal e pode levar a comportamentos alimentares disfuncionais."
       },
       {
-        "id": "dadosEstatisticas",
-        "iconName": "BarChart3",
-        "title": "Dados e Estatísticas (Brasil e Mundo)",
-        "description": "Relatórios e dados sobre prevalência de obesidade, uso de medicamentos e tendências de mercado.",
-        "items": [
-          {
-            "id": "refDados1",
-            "title": "Global status report on physical activity 2022",
-            "author": "Organização Mundial da Saúde (OMS)",
-            "summary": "Relatório global da OMS sobre os níveis de atividade física, abordando também dados sobre sobrepeso e obesidade em diferentes regiões do mundo e suas implicações para a saúde pública. Oferece um panorama das tendências e desafios.",
-            "url": "https://www.who.int/publications/i/item/9789240059153",
-            "type": "Órgão Oficial",
-            "year": 2022
-          },
-          {
-            "id": "refDados2",
-            "title": "Pesquisa Nacional de Saúde (PNS)",
-            "author": "IBGE (Instituto Brasileiro de Geografia e Estatística)",
-            "summary": "A PNS coleta informações sobre a situação de saúde e os estilos de vida da população brasileira, incluindo dados sobre prevalência de obesidade, doenças crônicas e acesso a serviços de saúde. Edições periódicas permitem acompanhar a evolução desses indicadores.",
-            "url": "https://www.ibge.gov.br/estatisticas/sociais/saude/9160-pesquisa-nacional-de-saude.html?=&t=o-que-e",
-            "type": "Órgão Oficial",
-            "year": 2019
-          }
-        ]
+        "id": "agonistasGLP1",
+        "name": "Agonistas do GLP-1",
+        "definition": "Classe de medicamentos (ex: semaglutida, liraglutida) que mimetizam a ação do hormônio GLP-1, promovendo a secreção de insulina, retardando o esvaziamento gástrico e aumentando a saciedade. Inicialmente desenvolvidos para diabetes tipo 2, ganharam popularidade para o tratamento da obesidade."
       }
     ],
-    "nota": {
-      "title": "Nota Sobre as Fontes",
-      "paragraph": "Priorizamos fontes oficiais, acadêmicas e de mídia com reconhecida credibilidade. A lista acima não é exaustiva, mas representa os principais tipos de referências utilizadas para a construção do conteúdo do site. Encorajamos a busca por conhecimento mais aprofundado diretamente nas fontes citadas."
+    "termDisclaimer": "Definição simplificada para fins educativos. Consulte fontes especializadas para aprofundamento.",
+    "noTerms": "Nenhum termo disponível no momento. Esta seção será atualizada em breve."
+  },
+  "mitosVerdadesPage": {
+    "page": {
+      "title": "Mitos e Verdades sobre Emagrecimento | Corpo em Disputa",
+      "description": "Desmistificando crenças populares sobre perda de peso, dietas e medicamentos com base em evidências."
     },
+    "alert": {
+      "title": "Informação Crítica",
+      "description": "Esta seção visa esclarecer dúvidas comuns. As informações não substituem a orientação de um profissional de saúde qualificado."
+    },
+    "itemSectionTitle": "Desvendando Mitos",
+    "items": [
+      {
+        "id": "solucaoMagica",
+        "myth": "Medicamentos para emagrecer são a solução mágica e definitiva.",
+        "truth": "Não existe solução mágica. Medicamentos podem ser ferramentas auxiliares em contextos específicos, mas a perda de peso sustentável envolve mudanças de estilo de vida e acompanhamento profissional.",
+        "explanation": "Muitos medicamentos têm efeitos colaterais e podem levar à recuperação do peso após a interrupção do uso se não houver mudanças comportamentais. Eles não 'curam' a obesidade, que é uma condição complexa e multifatorial."
+      },
+      {
+        "id": "produtoNatural",
+        "myth": "Se um produto é 'natural', não tem riscos para emagrecer.",
+        "truth": "'Natural' não significa inócuo. Muitos produtos ditos naturais podem ter substâncias não declaradas, interagir com outros medicamentos ou causar efeitos adversos graves.",
+        "explanation": "A regulamentação de produtos 'naturais' para emagrecimento é muitas vezes falha. É crucial desconfiar de promessas milagrosas e verificar a procedência e composição de qualquer suplemento ou chá antes de usar."
+      },
+      {
+        "id": "soRemedio",
+        "myth": "Basta tomar o remédio, não preciso mudar mais nada na minha vida.",
+        "truth": "Medicamentos para perda de peso são mais eficazes quando combinados com dieta equilibrada e atividade física.",
+        "explanation": "O tratamento da obesidade ou do sobrepeso geralmente requer uma abordagem multidisciplinar. O medicamento pode ajudar no controle do apetite ou metabolismo, mas as mudanças de hábitos são fundamentais para resultados a longo prazo e para a saúde geral."
+      },
+      {
+        "id": "forcaVontade",
+        "myth": "É só uma questão de força de vontade para não usar medicamentos ou para emagrecer.",
+        "truth": "A obesidade é uma condição de saúde complexa influenciada por fatores genéticos, metabólicos, ambientais e socioeconômicos, não apenas pela 'força de vontade'.",
+        "explanation": "Reduzir a questão do peso à força de vontade individual é simplista e culpabiliza o indivíduo. Em muitos casos, o suporte médico, nutricional e psicológico é necessário, e os medicamentos podem ser uma opção válida dentro de um plano de tratamento abrangente."
+      }
+    ],
+    "itemDisclaimer": "Esta análise é informativa. Discuta suas opções de tratamento com um médico.",
+    "noItems": "Nenhum mito ou verdade listado no momento. Esta seção será atualizada em breve."
+  },
+  "corpoHistoriaCulturaPage": {
+    "page": {
+      "title": "O Corpo na História e Cultura | Corpo em Disputa",
+      "description": "Explore como os padrões de beleza e a percepção do corpo mudaram ao longo do tempo e em diferentes culturas."
+    },
+    "alert": {
+      "title": "Perspectivas Culturais",
+      "description": "Esta seção oferece um vislumbre de como o 'corpo ideal' é uma construção social e variável. O conteúdo é uma introdução e será expandido."
+    },
+    "pointSectionTitle": "Marcos Históricos e Culturais",
+    "points": [
+      {
+        "id": "corposVitorianos",
+        "title": "Corpos Vitorianos e o Espartilho (Século XIX)",
+        "description": "Na era vitoriana, o ideal feminino incluía uma cintura extremamente fina, moldada por espartilhos apertados. Essa prática, além de desconfortável, restringia movimentos e podia causar problemas de saúde, refletindo normas de gênero e status social.",
+        "aiHint": "vintage espartilho"
+      },
+      {
+        "id": "renascimentoCurvas",
+        "title": "Renascimento: A Celebração das Curvas (Séculos XIV-XVI)",
+        "description": "Artistas renascentistas como Ticiano e Rubens frequentemente retratavam mulheres com corpos mais cheios e curvilíneos, considerados símbolos de fertilidade, saúde e riqueza. A magreza extrema não era o padrão de beleza dominante.",
+        "aiHint": "renascimento pintura"
+      },
+      {
+        "id": "anos90HeroinChic",
+        "title": "Anos 90 e o 'Heroin Chic'",
+        "description": "A década de 1990 viu a ascensão do padrão estético conhecido como 'heroin chic', caracterizado por uma magreza extrema, palidez e olheiras, associado a um visual andrógino e muitas vezes problemático, levantando debates sobre a glorificação de aparências pouco saudáveis.",
+        "aiHint": "moda anos 90"
+      }
+    ],
+    "itemDisclaimer": "Interpretação baseada em estudos histórico-culturais. A diversidade de corpos sempre existiu.",
+    "noItems": "Nenhum ponto histórico ou cultural listado no momento. Esta seção será atualizada em breve."
+  },
+  "referenciasPage": {
+    "page": {
+        "title": "Fontes e Referências | Corpo em Disputa",
+        "description": "Consulte as fontes científicas, institucionais e jornalísticas que embasam o conteúdo deste site."
+    },
+    "accessLinkTitle": "Acessar: {{title}}",
     "authorInstitutionLabel": "Autor/Instituição:",
     "publishedInLabel": "Publicado em",
-    "accessLinkTitle": "Acessar fonte: {{title}}",
-    "noReferencesInCategory": "Nenhuma referência nesta categoria ainda.",
-    "noCategories": "Nenhuma categoria de referência adicionada ainda."
+    "noReferencesInCategory": "Nenhuma referência disponível nesta categoria no momento.",
+    "noCategories": "Nenhuma categoria de referência disponível no momento.",
+    "nota": {
+        "title": "Nota Sobre as Fontes",
+        "paragraph": "Priorizamos fontes oficiais, acadêmicas e de mídia com reconhecida credibilidade. A lista acima não é exaustiva, mas representa os principais tipos de referências utilizadas para a construção do conteúdo do site. Encorajamos a busca por conhecimento mais aprofundado diretamente nas fontes citadas."
+    },
+    "categories": [
+        {
+            "id": "medicamentos",
+            "iconName": "Pill",
+            "title": "Medicamentos para Emagrecer: Ciência e Regulação",
+            "description": "Informações científicas sobre substâncias, estudos clínicos, diretrizes e regulações de órgãos como ANVISA, OMS, FDA.",
+            "items": [
+                {
+                    "id": "ref-med-001",
+                    "title": "Semaglutide Treatment Effect in People with obesity (STEP 1 trial)",
+                    "author": "John Wilding et al. (The New England Journal of Medicine)",
+                    "summary": "Estudo clínico randomizado, duplo-cego, que investigou a eficácia e segurança da semaglutida 2.4 mg uma vez por semana mais intervenção no estilo de vida para perda de peso em adultos com sobrepeso ou obesidade.",
+                    "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2032183",
+                    "type": "Ciência",
+                    "year": 2021 
+                },
+                {
+                    "id": "ref-med-002",
+                    "title": "Bulário Eletrônico da ANVISA",
+                    "author": "ANVISA (Agência Nacional de Vigilância Sanitária)",
+                    "summary": "Ferramenta oficial da ANVISA para consulta de bulas de medicamentos registrados no Brasil, incluindo informações sobre indicações, contraindicações, efeitos adversos e posologia.",
+                    "url": "https://consultas.anvisa.gov.br/#/bulario/",
+                    "type": "Órgão Oficial"
+                },
+                {
+                    "id": "ref-med-003",
+                    "title": "Obesity and overweight - Fact Sheet",
+                    "author": "Organização Mundial da Saúde (OMS)",
+                    "summary": "Ficha informativa da OMS com dados globais sobre obesidade e sobrepeso, causas, consequências para a saúde e recomendações de políticas públicas.",
+                    "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+                    "type": "Órgão Oficial",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "id": "midia",
+            "iconName": "Tv",
+            "title": "Mídia, Influência e Padrões Estéticos",
+            "description": "Análises sobre o impacto das redes sociais, publicidade e cultura na percepção corporal e na busca por soluções de emagrecimento.",
+            "items": [
+                {
+                    "id": "ref-midia-001",
+                    "title": "The impact of social media use on body image and disordered eating behaviors: A systematic review",
+                    "author": "Rachel F. Rodgers & Marika Tiggemann (International Journal of Eating Disorders)",
+                    "summary": "Revisão sistemática de estudos que examinam a associação entre o uso de mídias sociais e preocupações com a imagem corporal, bem como comportamentos alimentares desordenados.",
+                    "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/eat.23522",
+                    "type": "Ciência",
+                    "year": 2022
+                },
+                {
+                    "id": "ref-midia-002",
+                    "title": "Como influenciadores digitais moldam o consumo de produtos para emagrecer",
+                    "author": "Nexo Jornal (Exemplo de Matéria)",
+                    "summary": "Artigo investigativo (hipotético para este exemplo) sobre as estratégias de marketing de influenciadores para promover medicamentos e suplementos para perda de peso, muitas vezes sem a devida transparência sobre riscos ou patrocínios.",
+                    "url": "https://www.nexojornal.com.br/",
+                    "type": "Jornalismo"
+                }
+            ]
+        },
+        {
+            "id": "psicologico",
+            "iconName": "Brain",
+            "title": "Impactos Psicológicos e Transtornos Alimentares",
+            "description": "Fontes sobre a relação entre imagem corporal, uso de medicamentos e saúde mental, incluindo transtornos alimentares e dismorfia corporal.",
+            "items": [
+                {
+                    "id": "ref-psico-001",
+                    "title": "National Association of Anorexia Nervosa and Associated Disorders (ANAD)",
+                    "author": "ANAD",
+                    "summary": "Organização dedicada a fornecer suporte, conscientização e defesa para todos os afetados por transtornos alimentares, com informações e recursos.",
+                    "url": "https://anad.org/",
+                    "type": "Órgão Oficial"
+                },
+                {
+                    "id": "ref-psico-002",
+                    "title": "Associação Brasileira para o Estudo da Obesidade e da Síndrome Metabólica (ABESO)",
+                    "author": "ABESO",
+                    "summary": "Entidade científica que congrega profissionais e pesquisadores dedicados ao estudo da obesidade, com publicações e diretrizes relevantes.",
+                    "url": "https://abeso.org.br/",
+                    "type": "Órgão Oficial"
+                }
+            ]
+        },
+        {
+            "id": "etica",
+            "iconName": "Scale",
+            "title": "Ética, Legislação e Publicidade",
+            "description": "Documentos legais, resoluções e discussões éticas sobre a venda, promoção e publicidade de medicamentos para emagrecer.",
+            "items": [
+                {
+                    "id": "ref-etica-001",
+                    "title": "Resolução CFM Nº 1.974/2011 - Manual de Publicidade Médica",
+                    "author": "Conselho Federal de Medicina (CFM)",
+                    "summary": "Estabelece critérios norteadores da propaganda em Medicina, conceituando os anúncios, a divulgação de assuntos médicos, o sensacionalismo, a autopromoção e as proibições referentes à matéria.",
+                    "url": "https://sistemas.cfm.org.br/normas/visualizar/resolucoes/BR/2011/1974",
+                    "type": "Documento Legal"
+                },
+                {
+                    "id": "ref-etica-002",
+                    "title": "RDC Nº 96/2008 - Propaganda, publicidade, promoção e informação de medicamentos.",
+                    "author": "ANVISA",
+                    "summary": "Dispõe sobre a propaganda, publicidade, promoção e informação de medicamentos. Revogada parcialmente, mas muitos de seus princípios são referência.",
+                    "url": "https://bvsms.saude.gov.br/bvs/saudelegis/anvisa/2008/rdc0096_08_12_2008.html",
+                    "type": "Documento Legal"
+                }
+            ]
+        },
+        {
+            "id": "dados",
+            "iconName": "BarChart3",
+            "title": "Dados e Estatísticas (Brasil e Mundo)",
+            "description": "Relatórios, pesquisas e bases de dados com números sobre obesidade, uso de medicamentos e mercado farmacêutico.",
+            "items": [
+                {
+                    "id": "ref-dados-001",
+                    "title": "VIGITEL Brasil - Vigilância de Fatores de Risco e Proteção para Doenças Crônicas por Inquérito Telefônico",
+                    "author": "Ministério da Saúde do Brasil",
+                    "summary": "Sistema de monitoramento anual que inclui dados sobre frequência e distribuição sociodemográfica de sobrepeso e obesidade na população adulta das capitais brasileiras.",
+                    "url": "https://www.gov.br/saude/pt-br/vacinacao/vigilancia-de-doencas-e-agravos/doencas-nao-transmissiveis/vigitel",
+                    "type": "Órgão Oficial"
+                }
+            ]
+        },
+        {
+            "id": "depoimentos",
+            "iconName": "MessageSquareText",
+            "title": "Narrativas e Experiências (Exemplos)",
+            "description": "Reportagens e estudos qualitativos que trazem perspectivas de usuários e profissionais (links para exemplos ilustrativos).",
+            "items": [
+                {
+                    "id": "ref-depo-001",
+                    "title": "'Ozempic face': droga para emagrecer é associada a envelhecimento do rosto",
+                    "author": "BBC News Brasil",
+                    "summary": "Reportagem que discute um dos efeitos colaterais percebidos do uso de semaglutida, a aparência de envelhecimento facial, e coleta opiniões de especialistas.",
+                    "url": "https://www.bbc.com/portuguese/articles/c0w090gnrxzo",
+                    "type": "Jornalismo",
+                    "year": 2023
+                }
+            ]
+        }
+    ]
   }
 }

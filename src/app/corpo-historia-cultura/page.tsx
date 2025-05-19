@@ -1,23 +1,39 @@
 
+"use client";
+
 import { SectionContainer } from "@/components/shared/section-container";
 import { PageHeader } from "@/components/shared/page-header";
 import { GalleryVerticalEnd } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
+import { useLanguage } from "@/contexts/language-context";
+import { useEffect } from "react";
+import type { Metadata } from "next";
 
 export default function CorpoHistoriaCulturaPage() {
+  const { t, language } = useLanguage();
+
+  useEffect(() => {
+    document.title = t('corpoHistoriaCulturaPage.page.title') + " | " + t('siteName');
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', t('corpoHistoriaCulturaPage.page.subtitle'));
+    }
+    document.documentElement.lang = language;
+  }, [t, language]);
+
   return (
     <SectionContainer>
       <PageHeader
-        title="O Corpo na História e Cultura"
-        subtitle="Uma exploração de como os padrões de beleza e a percepção do corpo mudaram ao longo do tempo e em diferentes culturas."
+        title={t('corpoHistoriaCulturaPage.page.title')}
+        subtitle={t('corpoHistoriaCulturaPage.page.subtitle')}
       />
       <AnimatedScrollWrapper>
         <Alert className="bg-secondary dark:bg-card">
           <GalleryVerticalEnd className="h-5 w-5" />
-          <AlertTitle>Em Construção</AlertTitle>
+          <AlertTitle>{t('corpoHistoriaCulturaPage.alert.title')}</AlertTitle>
           <AlertDescription>
-            Esta seção está sendo cuidadosamente preparada e estará disponível em breve, oferecendo uma perspectiva histórica e cultural sobre nossos corpos.
+            {t('corpoHistoriaCulturaPage.alert.description')}
           </AlertDescription>
         </Alert>
       </AnimatedScrollWrapper>
@@ -25,3 +41,5 @@ export default function CorpoHistoriaCulturaPage() {
     </SectionContainer>
   );
 }
+
+    

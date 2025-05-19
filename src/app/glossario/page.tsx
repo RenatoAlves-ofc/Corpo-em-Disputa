@@ -1,23 +1,39 @@
 
+"use client";
+
 import { SectionContainer } from "@/components/shared/section-container";
 import { PageHeader } from "@/components/shared/page-header";
 import { BookOpenText } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
+import { useLanguage } from "@/contexts/language-context";
+import { useEffect } from "react";
+import type { Metadata } from "next";
 
 export default function GlossarioPage() {
+  const { t, language } = useLanguage();
+
+  useEffect(() => {
+    document.title = t('glossarioPage.page.title') + " | " + t('siteName');
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', t('glossarioPage.page.subtitle'));
+    }
+    document.documentElement.lang = language;
+  }, [t, language]);
+
   return (
     <SectionContainer>
       <PageHeader
-        title="Glossário Crítico do Corpo"
-        subtitle="Entenda termos chave como 'medicalização', 'gordofobia', 'cultura da dieta' e outros conceitos importantes para a discussão."
+        title={t('glossarioPage.page.title')}
+        subtitle={t('glossarioPage.page.subtitle')}
       />
       <AnimatedScrollWrapper>
         <Alert className="bg-secondary dark:bg-card">
           <BookOpenText className="h-5 w-5" />
-          <AlertTitle>Em Construção</AlertTitle>
+          <AlertTitle>{t('glossarioPage.alert.title')}</AlertTitle>
           <AlertDescription>
-            Esta seção está sendo cuidadosamente preparada e estará disponível em breve com definições claras e acessíveis para enriquecer seu entendimento.
+            {t('glossarioPage.alert.description')}
           </AlertDescription>
         </Alert>
       </AnimatedScrollWrapper>
@@ -25,3 +41,5 @@ export default function GlossarioPage() {
     </SectionContainer>
   );
 }
+
+    

@@ -30,8 +30,6 @@ function ZoomController() {
 
   useEffect(() => {
     setIsClient(true);
-    // Initialize inputValue with zoomLevel when client is ready
-    // and ensure it's done only once or when zoomLevel truly changes from external source
   }, []);
 
   useEffect(() => {
@@ -67,14 +65,14 @@ function ZoomController() {
     if (!isNaN(parsedValue)) {
       updateZoom(parsedValue);
     } else {
-      setInputValue(zoomLevel.toString()); // Reset to current valid zoom level if input is invalid
+      setInputValue(zoomLevel.toString()); 
     }
   };
   
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       handleInputBlur();
-      (e.target as HTMLInputElement).blur(); // Remove focus from input
+      (e.target as HTMLInputElement).blur(); 
     }
   };
 
@@ -94,7 +92,7 @@ function ZoomController() {
           <div className="w-[100px] md:w-[120px] h-2 bg-muted rounded-full animate-pulse" />
           <div className="h-full w-7 bg-muted rounded-md animate-pulse" />
         </div>
-        <div className="flex items-center gap-1 h-7 mt-1">
+        <div className="flex items-center gap-1 h-7 mt-0"> {/* Ajustado mt-1 para mt-0 */}
           <div className="w-12 h-full bg-muted rounded-md animate-pulse" />
           <span className="text-xs text-muted-foreground">%</span>
         </div>
@@ -121,7 +119,7 @@ function ZoomController() {
           <ZoomIn className="h-4 w-4" />
         </Button>
       </div>
-      <div className="flex items-center gap-1 mt-1"> {/* Container for Input and % */}
+      <div className="flex items-center gap-1"> {/* Removido mt-1 */}
         <Input
           id="zoom-percentage-label"
           type="number"
@@ -182,7 +180,7 @@ export default function MainNav() {
           ))}
         </nav>
         
-        <div className="flex items-center gap-1 md:gap-2"> {/* Reduced gap for fitting new button */}
+        <div className="flex items-center gap-1 md:gap-2">
           <div className="hidden md:flex">
             <ZoomController />
           </div>
@@ -191,7 +189,7 @@ export default function MainNav() {
             size="icon" 
             onClick={toggleLanguage} 
             aria-label={`Alterar idioma para ${currentLanguage === 'pt' ? 'Inglês' : 'Português'}`}
-            className="hidden md:inline-flex h-9 w-9" // Standard icon button size
+            className="hidden md:inline-flex h-9 w-9" 
           >
             <Languages className="h-5 w-5" />
           </Button>
@@ -229,3 +227,4 @@ export default function MainNav() {
     </header>
   );
 }
+

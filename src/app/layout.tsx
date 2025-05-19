@@ -1,17 +1,19 @@
 
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Lora, Geist_Mono } from 'next/font/google'; // Changed Geist to Lora
 import './globals.css';
 import { ThemeProvider } from '@/components/theme/theme-provider';
 import MainNav from '@/components/layout/main-nav';
 import Footer from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
-import { LanguageProvider } from '@/contexts/language-context'; // Added
+import { LanguageProvider } from '@/contexts/language-context';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+// Instantiate Lora font
+const lora = Lora({
+  variable: '--font-lora',
   subsets: ['latin'],
+  display: 'swap', // Added for better font loading
 });
 
 const geistMono = Geist_Mono({
@@ -32,15 +34,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
-      <body 
+      <body
         suppressHydrationWarning={true}
         className={cn(
           "min-h-screen bg-background font-sans antialiased",
-          geistSans.variable, 
+          lora.variable, // Use Lora variable
           geistMono.variable
         )}
       >
-        <LanguageProvider> {/* Added */}
+        <LanguageProvider>
           <ThemeProvider
             attribute="class"
             defaultTheme="system"
@@ -54,7 +56,7 @@ export default function RootLayout({
             </div>
             <Toaster />
           </ThemeProvider>
-        </LanguageProvider> {/* Added */}
+        </LanguageProvider>
       </body>
     </html>
   );

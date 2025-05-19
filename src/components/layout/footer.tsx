@@ -55,10 +55,20 @@ export default function Footer() {
 
   return (
     <footer className="border-t py-8 bg-background">
-      <div className="container mx-auto text-sm text-muted-foreground">
-        <p className="text-center">&copy; {currentYear} Corpo em Disputa. Todos os direitos reservados.</p>
-        <p className="mt-1 text-right">Um olhar crítico sobre a medicalização do corpo.</p>
-        <div className="mt-4 text-right">
+      <div className="container mx-auto text-sm text-muted-foreground grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+        {/* Coluna da Esquerda (vazia no desktop, oculta no mobile se não tiver conteúdo) */}
+        <div className="hidden md:block">
+          {/* Espaço reservado para a primeira coluna no layout de desktop */}
+        </div>
+
+        {/* Coluna Central */}
+        <div className="text-center md:col-start-2">
+          <p>&copy; {currentYear} Corpo em Disputa. Todos os direitos reservados.</p>
+        </div>
+
+        {/* Coluna Direita */}
+        <div className="flex flex-col items-center md:items-end space-y-2 md:col-start-3">
+          <p className="mt-1 text-center md:text-right">Um olhar crítico sobre a medicalização do corpo.</p>
           <Button variant="outline" size="sm" onClick={handleShare} className="hover-scale-103">
             <Share2 className="mr-2 h-4 w-4" />
             Compartilhar Página

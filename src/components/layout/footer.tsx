@@ -4,7 +4,7 @@
 import React from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Share2, BookText } from "lucide-react"; // Adicionado BookText
+import { Share2, BookText } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function Footer() {
@@ -59,7 +59,6 @@ export default function Footer() {
         {/* Coluna da Esquerda */}
         <div className="text-center md:text-left space-y-1">
           <p className="font-semibold text-foreground">Projeto Acadêmico</p>
-          <p>Este site é parte de um Trabalho de Conclusão de Curso.</p>
           <Link href="/referencias" className="inline-flex items-center text-primary hover:underline hover-scale-103 transition-transform">
             <BookText size={14} className="mr-1.5" />
             Fontes e Referências
@@ -74,7 +73,6 @@ export default function Footer() {
 
         {/* Coluna Direita */}
         <div className="flex flex-col items-center md:items-end space-y-2">
-          {/* Slogan removido daqui */}
           <Button variant="outline" size="sm" onClick={handleShare} className="hover-scale-103">
             <Share2 className="mr-2 h-4 w-4" />
             Compartilhar Página

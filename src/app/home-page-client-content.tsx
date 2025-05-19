@@ -91,7 +91,7 @@ export default function HomePageClientContent() {
     if (showTour && currentHighlightIndex < tourSections.length) {
       timer = setTimeout(() => {
         setCurrentHighlightIndex(prevIndex => prevIndex + 1);
-      }, 2500); // Display each title for 2.5 seconds
+      }, 5000); // Display each title for 5 seconds
     } else if (showTour && currentHighlightIndex >= tourSections.length) {
       // Tour finished, wait a bit then hide tour
       timer = setTimeout(() => {

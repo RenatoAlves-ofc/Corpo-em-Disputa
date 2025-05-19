@@ -1,9 +1,20 @@
+
+import type { Metadata } from 'next';
 import { SectionContainer } from "@/components/shared/section-container";
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { MessageCircleWarning, Edit3, UserCircle } from "lucide-react";
 import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
+
+export async function generateMetadata(): Promise<Metadata> {
+  // Como esta página não usa o LanguageContext para seu conteúdo principal,
+  // os metadados serão estáticos em português por enquanto.
+  return {
+    title: "Depoimentos Reais | Corpo em Disputa",
+    description: "Relatos anônimos e curados de pessoas que usaram medicamentos para emagrecer e suas reflexões.",
+  };
+}
 
 const testimonials = [
   {
@@ -33,6 +44,11 @@ const testimonials = [
 ];
 
 export default function DepoimentosPage() {
+  // Esta página atualmente não usa o LanguageContext para seu conteúdo principal.
+  // Se a internacionalização for necessária aqui, o conteúdo 'testimonials'
+  // e os textos fixos precisariam ser movidos para os arquivos de tradução.
+  // O useEffect para document.documentElement.lang pode ser adicionado se o LanguageContext for usado.
+
   return (
     <SectionContainer>
       <PageHeader

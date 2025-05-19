@@ -21,11 +21,11 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
-// Metadata will be updated dynamically based on language in page.tsx files
-// export const metadata: Metadata = {
-// title: 'Corpo em Disputa | Body Undone',
-// description: 'Explorando criticamente o uso de medicamentos para emagrecer e seus impactos na saúde, mídias sociais e padrões estéticos.',
-// };
+// Default metadata, specific pages will override with generateMetadata
+export const metadata: Metadata = {
+ title: 'Corpo em Disputa',
+ description: 'Explorando criticamente o uso de medicamentos para emagrecer e seus impactos na saúde, mídias sociais e padrões estéticos.',
+};
 
 export default function RootLayout({
   children,

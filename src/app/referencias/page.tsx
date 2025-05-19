@@ -1,138 +1,16 @@
 
-"use client";
-
-import { useEffect } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { SectionContainer } from "@/components/shared/section-container";
-import { PageHeader } from "@/components/shared/page-header";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { ExternalLink, Pill, Tv, Brain, Scale, BarChart3, MessageSquareText, BookOpenCheck, Building } from "lucide-react";
-import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
-import { useLanguage } from "@/contexts/language-context";
+import ReferenciasClientContent from "./referencias-client-content";
 
-// Interface for individual reference items (matches structure in JSON)
-interface ReferenceItem {
-  id: string;
-  title: string;
-  author: string;
-  summary: string;
-  url: string;
-  type: string; // e.g., "Ciência", "Jornalismo" - will come directly from JSON
-  year?: number;
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: "Fontes e Referências | Corpo em Disputa",
+    description: "Consulte as fontes científicas, institucionais e jornalísticas que embasam o conteúdo deste site.",
+  };
 }
-
-// Interface for reference categories (matches structure in JSON)
-interface ReferenceCategory {
-  id: string;
-  iconName: string; // e.g., "Pill", "Tv" - to be mapped to Lucide icons
-  title: string;
-  description?: string;
-  items: ReferenceItem[];
-}
-
-// Helper to map icon names from JSON to Lucide components
-const iconMap: { [key: string]: JSX.Element } = {
-  Pill: <Pill size={28} className="mr-3 text-primary"/>,
-  Tv: <Tv size={28} className="mr-3 text-primary"/>,
-  Brain: <Brain size={28} className="mr-3 text-primary"/>,
-  Scale: <Scale size={28} className="mr-3 text-primary"/>,
-  BarChart3: <BarChart3 size={28} className="mr-3 text-primary"/>,
-  MessageSquareText: <MessageSquareText size={28} className="mr-3 text-primary"/>,
-  Building: <Building size={28} className="mr-3 text-primary"/>,
-  BookOpenCheck: <BookOpenCheck size={24} className="mr-3 text-primary"/>,
-};
 
 export default function ReferenciasPage() {
-  const { t, language } = useLanguage();
-
-  useEffect(() => {
-    document.title = t('referenciasPage.page.title') + " | " + t('siteName');
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute('content', t('referenciasPage.page.subtitle'));
-    }
-    document.documentElement.lang = language;
-  }, [t, language]);
-
-  // Fetch categories and nota from translations
-  const detailedReferenceCategories: ReferenceCategory[] = t('referenciasPage.categories') || [];
-  const nota = t('referenciasPage.nota') || { title: "", paragraph: "" };
-
-  return (
-    <SectionContainer>
-      <PageHeader
-        title={t('referenciasPage.page.title')}
-        subtitle={t('referenciasPage.page.subtitle')}
-      />
-
-      <div className="space-y-12">
-        {detailedReferenceCategories.map((category, categoryIndex) => (
-          <AnimatedScrollWrapper key={category.id} delay={categoryIndex * 0.1}>
-            <Card className="hover:shadow-lg transition-shadow duration-300">
-              <CardHeader>
-                <div className="flex items-center mb-2">
-                  {iconMap[category.iconName] || <BookOpenCheck size={28} className="mr-3 text-primary"/>} {/* Fallback icon */}
-                  <CardTitle className="text-2xl">{category.title}</CardTitle>
-                </div>
-                {category.description && (
-                  <CardDescription>{category.description}</CardDescription>
-                )}
-              </CardHeader>
-              <CardContent>
-                {category.items && category.items.length > 0 ? (
-                  <ul className="space-y-6">
-                    {category.items.map((item, itemIndex) => (
-                      <AnimatedScrollWrapper key={item.id} animation="fade-in" delay={(itemIndex * 0.05) + (categoryIndex * 0.1)}>
-                        <li className="pb-6 border-b last:border-b-0 border-border/50">
-                          <div className="flex justify-between items-start mb-1">
-                            <Link
-                              href={item.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="group hover-scale-103"
-                              aria-label={t('referenciasPage.accessLinkTitle', { title: item.title })}
-                            >
-                              <h4 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
-                                {item.title}
-                                <ExternalLink size={16} className="ml-1.5 inline-block opacity-70 group-hover:opacity-100 transition-opacity" />
-                              </h4>
-                            </Link>
-                            <Badge variant="outline" className="ml-2 shrink-0">{item.type}</Badge>
-                          </div>
-                          <p className="text-sm text-muted-foreground mb-1">
-                            <span className="font-medium text-foreground/80">{t('referenciasPage.authorInstitutionLabel')}</span> {item.author}
-                            {item.year && (
-                              <span className="ml-2 text-xs">({t('referenciasPage.publishedInLabel')} {item.year})</span>
-                            )}
-                          </p>
-                          <p className="text-sm text-muted-foreground leading-relaxed">{item.summary}</p>
-                        </li>
-                      </AnimatedScrollWrapper>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="text-muted-foreground">{t('referenciasPage.noReferencesInCategory')}</p>
-                )}
-              </CardContent>
-            </Card>
-          </AnimatedScrollWrapper>
-        ))}
-      </div>
-
-      <AnimatedScrollWrapper className="mt-16 p-6 bg-secondary dark:bg-card rounded-lg text-center" delay={(detailedReferenceCategories.length || 0) * 0.1}>
-          <div className="max-w-3xl mx-auto">
-            <h3 className="text-xl font-semibold mb-3 text-foreground flex items-center justify-center">
-                {iconMap["BookOpenCheck"] || <BookOpenCheck size={24} className="mr-3 text-primary"/>} {nota.title}
-            </h3>
-            <p className="text-muted-foreground">
-              {nota.paragraph}
-            </p>
-          </div>
-      </AnimatedScrollWrapper>
-    </SectionContainer>
-  );
+  return <ReferenciasClientContent />;
 }
 
     

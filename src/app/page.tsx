@@ -111,12 +111,12 @@ export default function HomePage() {
             "Corpo em Disputa" é um espaço dedicado à informação crítica e consciente. Não promovemos nem desaconselhamos o uso de medicamentos, mas buscamos oferecer um panorama abrangente e baseado em evidências para que você possa formar sua própria opinião. Nosso conteúdo é apenas para fins informativos e não substitui o aconselhamento médico profissional.
           </p>
            <Image 
-            src="https://placehold.co/600x400.png" 
-            alt="Imagem abstrata representando saúde e bem-estar" 
+            src="https://i.ibb.co/1f6Zn4By/corpo-em-disputa.png" 
+            alt="Imagem representando o conceito de 'Corpo em Disputa'" 
             width={600} 
             height={400}
             className="mt-8 rounded-lg shadow-lg mx-auto group-hover-scale-102"
-            data-ai-hint="health wellness"
+            data-ai-hint="conceptual health"
           />
         </div>
          </AnimatedScrollWrapper>

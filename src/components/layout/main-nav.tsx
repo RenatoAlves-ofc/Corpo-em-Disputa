@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Leaf, ZoomIn, ZoomOut, Menu, Languages } from "lucide-react"; // Adicionado Languages
+import { Leaf, ZoomIn, ZoomOut, Menu, Languages } from "lucide-react";
 import { ThemeToggleButton } from "@/components/theme/theme-toggle-button";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -11,16 +11,24 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import React, { useState, useEffect } from "react";
 import { Slider } from "@/components/ui/slider";
 import { Input } from "@/components/ui/input";
-import { useToast } from "@/hooks/use-toast"; // Adicionado useToast
+import { useToast } from "@/hooks/use-toast";
 
-const navItems = [
-  { href: "/", label: "Início" },
-  { href: "/medicamentos", label: "Medicamentos" },
-  { href: "/midia-e-estetica", label: "Mídia e Estética" },
-  { href: "/dados-reais", label: "Dados Reais" },
-  { href: "/glossario", label: "Glossário" },
-  { href: "/mitos-e-verdades", label: "Mitos e Verdades" },
-  { href: "/corpo-historia-cultura", label: "História e Cultura" },
+type NavItem = {
+  href: string;
+  label: {
+    pt: string;
+    en: string;
+  };
+};
+
+const navItems: NavItem[] = [
+  { href: "/", label: { pt: "Início", en: "Home" } },
+  { href: "/medicamentos", label: { pt: "Medicamentos", en: "Medications" } },
+  { href: "/midia-e-estetica", label: { pt: "Mídia e Estética", en: "Media & Aesthetics" } },
+  { href: "/dados-reais", label: { pt: "Dados Reais", en: "Real Data" } },
+  { href: "/glossario", label: { pt: "Glossário", en: "Glossary" } },
+  { href: "/mitos-e-verdades", label: { pt: "Mitos e Verdades", en: "Myths & Facts" } },
+  { href: "/corpo-historia-cultura", label: { pt: "História e Cultura", en: "History & Culture" } },
 ];
 
 function ZoomController() {
@@ -77,11 +85,11 @@ function ZoomController() {
   };
 
   const decreaseZoom = () => {
-    updateZoom(zoomLevel - 1);
+    updateZoom(zoomLevel - 5); // Adjusted step to 5 for quicker change
   };
 
   const increaseZoom = () => {
-    updateZoom(zoomLevel + 1);
+    updateZoom(zoomLevel + 5); // Adjusted step to 5 for quicker change
   };
 
   if (!isClient) {
@@ -92,7 +100,7 @@ function ZoomController() {
           <div className="w-[100px] md:w-[120px] h-2 bg-muted rounded-full animate-pulse" />
           <div className="h-full w-7 bg-muted rounded-md animate-pulse" />
         </div>
-        <div className="flex items-center gap-1 h-7 mt-0"> {/* Ajustado mt-1 para mt-0 */}
+        <div className="flex items-center gap-1 h-7 mt-0">
           <div className="w-12 h-full bg-muted rounded-md animate-pulse" />
           <span className="text-xs text-muted-foreground">%</span>
         </div>
@@ -110,7 +118,7 @@ function ZoomController() {
           value={[zoomLevel]}
           min={75}
           max={125}
-          step={1}
+          step={1} // Step 1 for fine control, buttons do larger steps
           className="w-[100px] md:w-[110px]"
           onValueChange={handleSliderChange}
           aria-labelledby="zoom-percentage-label"
@@ -119,7 +127,7 @@ function ZoomController() {
           <ZoomIn className="h-4 w-4" />
         </Button>
       </div>
-      <div className="flex items-center gap-1"> {/* Removido mt-1 */}
+      <div className="flex items-center gap-1 mt-0.5"> {/* Reduced margin slightly */}
         <Input
           id="zoom-percentage-label"
           type="number"
@@ -149,7 +157,7 @@ export default function MainNav() {
     setCurrentLanguage(newLang);
     toast({
       title: "Idioma Alterado (Simulação)",
-      description: `Idioma alterado para ${newLang === 'pt' ? 'Português' : 'Inglês'}. A funcionalidade de tradução completa do conteúdo não está implementada.`,
+      description: `Os rótulos de navegação foram alterados para ${newLang === 'pt' ? 'Português' : 'Inglês'}. A tradução completa do conteúdo do site não está implementada.`,
     });
   };
 
@@ -176,7 +184,7 @@ export default function MainNav() {
 
         <nav className="hidden md:flex items-center space-x-4 lg:space-x-6">
           {navItems.map((item) => (
-            <NavLink key={item.href} href={item.href} label={item.label} />
+            <NavLink key={item.href} href={item.href} label={item.label[currentLanguage]} />
           ))}
         </nav>
         
@@ -188,8 +196,9 @@ export default function MainNav() {
             variant="ghost" 
             size="icon" 
             onClick={toggleLanguage} 
-            aria-label={`Alterar idioma para ${currentLanguage === 'pt' ? 'Inglês' : 'Português'}`}
+            aria-label={`Alterar idioma para ${currentLanguage === 'pt' ? 'English' : 'Português'}`}
             className="hidden md:inline-flex h-9 w-9" 
+            title={`Mudar para ${currentLanguage === 'pt' ? 'Inglês' : 'Português'}`}
           >
             <Languages className="h-5 w-5" />
           </Button>
@@ -208,7 +217,7 @@ export default function MainNav() {
                   <span className="font-bold text-lg">Corpo em Disputa</span>
                 </Link>
                 {navItems.map((item) => (
-                  <NavLink key={item.href} href={item.href} label={item.label} />
+                  <NavLink key={item.href} href={item.href} label={item.label[currentLanguage]} />
                 ))}
                  <div className="pt-4 border-t border-border">
                    <ZoomController />
@@ -216,7 +225,7 @@ export default function MainNav() {
                  <div className="pt-4 mt-4 border-t border-border">
                     <Button variant="outline" onClick={toggleLanguage} className="w-full">
                       <Languages className="mr-2 h-5 w-5" />
-                      Alterar para {currentLanguage === 'pt' ? 'Inglês' : 'Português'}
+                      Mudar para {currentLanguage === 'pt' ? 'English' : 'Português'}
                     </Button>
                   </div>
               </div>
@@ -227,4 +236,3 @@ export default function MainNav() {
     </header>
   );
 }
-

@@ -3,21 +3,24 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Leaf, ZoomIn, ZoomOut } from "lucide-react"; // Added ZoomOut
+import { Leaf, ZoomIn, ZoomOut } from "lucide-react";
 import { ThemeToggleButton } from "@/components/theme/theme-toggle-button";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect } from "react";
 import { Slider } from "@/components/ui/slider";
-import { Input } from "@/components/ui/input"; // Added Input
+import { Input } from "@/components/ui/input";
 
 const navItems = [
   { href: "/", label: "Início" },
   { href: "/medicamentos", label: "Medicamentos" },
   { href: "/midia-e-estetica", label: "Mídia e Estética" },
   { href: "/dados-reais", label: "Dados Reais" },
+  { href: "/glossario", label: "Glossário" },
+  { href: "/mitos-e-verdades", label: "Mitos e Verdades" },
+  { href: "/corpo-historia-cultura", label: "História e Cultura" },
 ];
 
 function ZoomController() {
@@ -27,7 +30,6 @@ function ZoomController() {
 
   useEffect(() => {
     setIsClient(true);
-    // Set initial inputValue based on zoomLevel when client mounts
     setInputValue(zoomLevel.toString());
   }, []);
 
@@ -61,7 +63,6 @@ function ZoomController() {
     if (!isNaN(parsedValue)) {
       updateZoom(parsedValue);
     } else {
-      // Reset to current zoomLevel if input is invalid
       setInputValue(zoomLevel.toString());
     }
   };
@@ -69,7 +70,7 @@ function ZoomController() {
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       handleInputBlur();
-      e.currentTarget.blur(); // Optionally blur input on Enter
+      e.currentTarget.blur();
     }
   };
 
@@ -85,13 +86,13 @@ function ZoomController() {
     return (
       <div className="flex flex-col items-center gap-1 w-[180px] md:w-[200px]" title="Controlar zoom da página">
         <div className="flex items-center gap-1 h-7">
-          <div className="w-12 h-full bg-muted rounded-md animate-pulse" /> {/* Placeholder for input */}
+          <div className="w-12 h-full bg-muted rounded-md animate-pulse" />
           <span className="text-xs text-muted-foreground">%</span>
         </div>
         <div className="flex items-center gap-2 h-7 w-full">
-          <div className="h-full w-7 bg-muted rounded-md animate-pulse" /> {/* Placeholder for ZoomOut button */}
-          <div className="w-[100px] md:w-[120px] h-2 bg-muted rounded-full animate-pulse" /> {/* Placeholder for slider track */}
-          <div className="h-full w-7 bg-muted rounded-md animate-pulse" /> {/* Placeholder for ZoomIn button */}
+          <div className="h-full w-7 bg-muted rounded-md animate-pulse" />
+          <div className="w-[100px] md:w-[120px] h-2 bg-muted rounded-full animate-pulse" />
+          <div className="h-full w-7 bg-muted rounded-md animate-pulse" />
         </div>
       </div>
     );
@@ -159,13 +160,13 @@ export default function MainNav() {
           <span className="font-bold text-lg">Corpo em Disputa</span>
         </Link>
 
-        <nav className="hidden md:flex items-center space-x-6">
+        <nav className="hidden md:flex items-center space-x-4 lg:space-x-6"> {/* Adjusted spacing for more items */}
           {navItems.map((item) => (
             <NavLink key={item.href} href={item.href} label={item.label} />
           ))}
         </nav>
         
-        <div className="flex items-center gap-2 md:gap-3"> {/* Adjusted gap for better spacing */}
+        <div className="flex items-center gap-2 md:gap-3">
           <div className="hidden md:flex">
             <ZoomController />
           </div>

@@ -2,68 +2,90 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { SectionContainer } from "@/components/shared/section-container";
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { AlertCircle, ShieldCheck, Info } from "lucide-react";
+import { AlertCircle, ShieldCheck, Info, ImageIcon, Loader2 } from "lucide-react";
 import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
 import { useLanguage } from "@/contexts/language-context";
+import { generateImage, type GenerateImageInput } from "@/ai/flows/generate-image-flow";
 
-interface MedicationData {
+interface MedicationDisplayData {
   id: string;
-  imageSrc: string;
+  name: string;
+  description: string;
+  risks: string[];
+  regulations: string[];
+  originalImageSrc: string; // The placeholder
   aiHint: string;
+  generatedImageSrc?: string | null; // null for loading, string for success, undefined for not started
+  isGeneratingImage?: boolean;
 }
 
-const medicationsBaseData: MedicationData[] = [
-  {
-    id: "semaglutida",
-    imageSrc: "https://placehold.co/600x400.png",
-    aiHint: "medicine vial"
-  },
-  {
-    id: "liraglutida",
-    imageSrc: "https://placehold.co/600x400.png",
-    aiHint: "injection pen"
-  },
-  {
-    id: "sibutramina",
-    imageSrc: "https://placehold.co/600x400.png",
-    aiHint: "pills bottle"
-  },
-  {
-    id: "anfetaminas",
-    imageSrc: "https://placehold.co/600x400.png",
-    aiHint: "capsules medicine"
-  },
+const medicationsBaseDetails = [
+  { id: "semaglutida", aiHint: "modern medicine vial", placeholderImage: "https://placehold.co/600x400.png" },
+  { id: "liraglutida", aiHint: "sleek injection pen", placeholderImage: "https://placehold.co/600x400.png" },
+  { id: "sibutramina", aiHint: "pharmaceutical pills bottle", placeholderImage: "https://placehold.co/600x400.png" },
+  { id: "anfetaminas", aiHint: "assorted medical capsules", placeholderImage: "https://placehold.co/600x400.png" },
 ];
 
 export default function MedicamentosClientContent() {
   const { t, language } = useLanguage();
+  const [medicationData, setMedicationData] = useState<MedicationDisplayData[]>([]);
 
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
 
-  const translatedMedications = medicationsBaseData.map(med => {
-    const name = t(`medicamentosPage.medications.${med.id}.name`);
-    const description = t(`medicamentosPage.medications.${med.id}.description`);
-    let risks = t(`medicamentosPage.medications.${med.id}.risks`);
-    if (!Array.isArray(risks)) risks = [];
-    
-    let regulations = t(`medicamentosPage.medications.${med.id}.regulations`);
-    if (!Array.isArray(regulations)) regulations = [];
+  useEffect(() => {
+    const initialData = medicationsBaseDetails.map(medBase => {
+      const name = t(`medicamentosPage.medications.${medBase.id}.name`);
+      const description = t(`medicamentosPage.medications.${medBase.id}.description`);
+      let risks = t(`medicamentosPage.medications.${medBase.id}.risks`);
+      if (!Array.isArray(risks)) risks = [];
+      let regulations = t(`medicamentosPage.medications.${medBase.id}.regulations`);
+      if (!Array.isArray(regulations)) regulations = [];
 
-    return {
-      ...med,
-      name,
-      description,
-      risks,
-      regulations,
-    };
-  });
+      return {
+        id: medBase.id,
+        name,
+        description,
+        risks,
+        regulations,
+        originalImageSrc: medBase.placeholderImage,
+        aiHint: medBase.aiHint,
+        generatedImageSrc: undefined, // Start as undefined
+        isGeneratingImage: false,
+      };
+    });
+    setMedicationData(initialData);
+  }, [t, language]);
+
+
+  const fetchAndSetImage = async (medId: string, hint: string) => {
+    setMedicationData(prev => prev.map(m => m.id === medId ? { ...m, isGeneratingImage: true, generatedImageSrc: null } : m));
+    try {
+      const input: GenerateImageInput = { prompt: hint };
+      const result = await generateImage(input);
+      setMedicationData(prev => prev.map(m => m.id === medId ? { ...m, generatedImageSrc: result.imageDataUri, isGeneratingImage: false } : m));
+    } catch (error) {
+      console.error(`Failed to generate image for ${medId}:`, error);
+      setMedicationData(prev => prev.map(m => m.id === medId ? { ...m, generatedImageSrc: undefined, isGeneratingImage: false } : m)); // Reset on error to allow retry or show placeholder
+    }
+  };
+  
+  // Effect to trigger image generation for medications that don't have a generated image yet
+  useEffect(() => {
+    medicationData.forEach(med => {
+      if (med.generatedImageSrc === undefined && !med.isGeneratingImage && med.aiHint) { // Check for undefined to generate once
+        fetchAndSetImage(med.id, med.aiHint);
+      }
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [medicationData]); // Rerun if medicationData itself changes (e.g. language switch)
+
 
   return (
     <SectionContainer>
@@ -73,17 +95,25 @@ export default function MedicamentosClientContent() {
       />
 
       <div className="grid md:grid-cols-2 gap-8">
-        {translatedMedications.map((med, index) => (
+        {medicationData.map((med, index) => (
           <AnimatedScrollWrapper key={med.id} delay={index * 0.1}>
             <Card className="h-full flex flex-col overflow-hidden hover:shadow-lg transition-shadow duration-300 group-hover-scale-102">
               <CardHeader>
-                <div className="relative w-full h-48 mb-4 rounded-md overflow-hidden">
+                <div className="relative w-full h-48 mb-4 rounded-md overflow-hidden bg-muted">
+                  {med.isGeneratingImage || med.generatedImageSrc === null ? (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center text-muted-foreground">
+                      <Loader2 className="w-8 h-8 animate-spin mb-2" />
+                      <p className="text-xs">{t('medicamentosPage.medicationCard.generatingImage')}</p>
+                    </div>
+                  ) : null}
                   <Image
-                    src={med.imageSrc}
+                    src={med.generatedImageSrc || med.originalImageSrc}
                     alt={t('medicamentosPage.medicationCard.imageAlt', { medicationName: med.name })}
                     layout="fill"
                     objectFit="cover"
                     data-ai-hint={med.aiHint}
+                    className={(med.isGeneratingImage || med.generatedImageSrc === null) ? 'opacity-30' : 'opacity-100'}
+                    unoptimized={!!med.generatedImageSrc} // Data URIs are not optimized by Next/Image by default
                   />
                 </div>
                 <CardTitle className="text-2xl">{med.name}</CardTitle>
@@ -103,7 +133,7 @@ export default function MedicamentosClientContent() {
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {med.regulations.map((reg: string) => (
-                    <Badge key={reg} variant={reg.toLowerCase().includes(t('keywords.banned').toLowerCase()) || reg.toLowerCase().includes(t('keywords.restricted').toLowerCase()) ? "destructive" : "secondary"}>
+                    <Badge key={reg} variant={reg.toLowerCase().includes(t('keywords.banned', {defaultValue: "banido"}).toLowerCase()) || reg.toLowerCase().includes(t('keywords.restricted', {defaultValue: "restrito"}).toLowerCase()) ? "destructive" : "secondary"}>
                       {reg}
                     </Badge>
                   ))}
@@ -119,8 +149,8 @@ export default function MedicamentosClientContent() {
           </AnimatedScrollWrapper>
         ))}
       </div>
-
-      <AnimatedScrollWrapper className="mt-12 p-6 bg-secondary dark:bg-card rounded-lg" delay={medicationsBaseData.length * 0.1}>
+      
+      <AnimatedScrollWrapper className="mt-12 p-6 bg-secondary dark:bg-card rounded-lg" delay={medicationData.length * 0.1}>
         <h2 className="text-2xl font-semibold mb-4 text-foreground flex items-center">
           <Info className="w-6 h-6 mr-3 text-primary" /> {t('medicamentosPage.importantConsiderations.title')}
         </h2>
@@ -133,9 +163,17 @@ export default function MedicamentosClientContent() {
         <p className="text-muted-foreground">
           {t('medicamentosPage.importantConsiderations.paragraph3')}
         </p>
+         <button 
+          onClick={() => {
+            // Simple way to trigger re-generation for all images if needed for testing
+            setMedicationData(prev => prev.map(m => ({...m, generatedImageSrc: undefined, isGeneratingImage: false})))
+          }}
+          className="mt-4 text-xs text-primary underline opacity-50 hover:opacity-100"
+        >
+          {/* This button is for debugging/testing, can be removed later */}
+          {/* Recarregar imagens (teste) */}
+        </button>
       </AnimatedScrollWrapper>
     </SectionContainer>
   );
 }
-
-    

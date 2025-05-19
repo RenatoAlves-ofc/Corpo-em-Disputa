@@ -1,44 +1,15 @@
 
 {
   "siteName": "Corpo em Disputa",
-  "pageTitle": "Corpo em Disputa | Body Undone",
-  "pageDescription": "Explorando criticamente o uso de medicamentos para emagrecer e seus impactos na saúde, mídias sociais e padrões estéticos.",
-  "hero": {
-    "title": "Corpo em Disputa",
-    "subtitle": "Uma exploração crítica sobre o uso de medicamentos para emagrecer, os impactos da mídia e os padrões estéticos na sociedade contemporânea.",
-    "ctaButton": "Explorar Medicamentos"
+  "pageTitle": "Corpo em Disputa | Um Olhar Crítico sobre Medicalização",
+  "pageDescription": "Explore o uso de medicamentos para emagrecer, os impactos da mídia e os padrões estéticos. Informação crítica e baseada em evidências.",
+  "lang": {
+    "pt": "Português",
+    "en": "Inglês (English)"
   },
-  "sectionsTitle": "Navegue Pelas Seções",
-  "featureButton": "Saiba Mais",
-  "features": {
-    "medications": {
-      "title": "Medicamentos Sob Lupa",
-      "description": "Tipos, riscos e regulações dos fármacos usados para perda de peso."
-    },
-    "media": {
-      "title": "Mídia e Padrões Estéticos",
-      "description": "A influência da mídia na percepção corporal e na medicalização da aparência."
-    },
-    "data": {
-      "title": "Dados e Evidências",
-      "description": "Estatísticas, estudos e informações de fontes confiáveis sobre o tema."
-    },
-    "glossary": {
-      "title": "Glossário Crítico do Corpo",
-      "description": "Entenda termos como 'medicalização', 'gordofobia', 'cultura da dieta' e mais."
-    },
-    "myths": {
-      "title": "Mitos e Verdades",
-      "description": "Desmistificando crenças populares sobre emagrecimento e saúde."
-    },
-    "history": {
-      "title": "Corpo na História e Cultura",
-      "description": "Como os padrões de beleza e a percepção do corpo mudaram ao longo do tempo."
-    }
-  },
-  "commitment": {
-    "title": "Nosso Compromisso",
-    "text": "Este espaço é dedicado à informação crítica e consciente sobre saúde, corpo e sociedade. Acreditamos na importância de decisões bem informadas, no respeito à diversidade corporal e na promoção de um bem-estar que vai além da balança."
+  "toast": {
+    "languageChangedTo": "Idioma alterado para {{lang}}",
+    "fullSiteTranslationNotImplemented": "Apenas os rótulos de navegação e conteúdo desta página foram alterados. A tradução completa do site ainda não foi implementada."
   },
   "navigation": {
     "home": "Início",
@@ -49,23 +20,42 @@
     "mythsAndTruths": "Mitos e Verdades",
     "historyAndCulture": "História e Cultura"
   },
-  "toast": {
-    "languageChangedTo": "Idioma alterado para {{lang}}",
-    "fullSiteTranslationNotImplemented": "Os rótulos de navegação foram atualizados. A tradução completa do conteúdo do site ainda não está implementada.",
-    "linkCopiedTitle": "Link Copiado!",
-    "linkCopiedDescription": "O link da página foi copiado para a sua área de transferência.",
-    "copyErrorTitle": "Erro ao Copiar",
-    "copyErrorDescription": "Não foi possível copiar o link.",
-    "shareCancelledTitle": "Compartilhamento Cancelado",
-    "shareCancelledDescription": "A ação de compartilhar foi cancelada.",
-    "shareUnavailableTitle": "Compartilhamento Indisponível",
-    "shareUnavailableDescription": "Não foi possível usar o compartilhamento nativo. O link da página foi copiado.",
-    "shareErrorTitle": "Erro ao Compartilhar",
-    "shareErrorDescription": "Ocorreu um erro ao tentar compartilhar. O link da página foi copiado como alternativa."
+  "hero": {
+    "title": "Corpo em Disputa",
+    "subtitle": "Analisando criticamente o uso de medicamentos para emagrecer e seus impactos na saúde, cultura e sociedade.",
+    "ctaButton": "Comece a Explorar"
   },
-  "lang": {
-    "pt": "Português",
-    "en": "Inglês"
+  "sectionsTitle": "Navegue Pelas Seções",
+  "featureButton": "Saiba Mais",
+  "features": {
+    "medications": {
+      "title": "Medicamentos Sob Lupa",
+      "description": "Tipos, riscos e regulações dos fármacos para emagrecer."
+    },
+    "media": {
+      "title": "Mídia e Padrões Estéticos",
+      "description": "Influência da mídia na percepção corporal e medicalização."
+    },
+    "data": {
+      "title": "Dados e Evidências",
+      "description": "O que dizem as pesquisas e os números mais recentes."
+    },
+    "glossary": {
+      "title": "Glossário Crítico do Corpo",
+      "description": "Entenda termos chave como 'medicalização' e 'gordofobia'."
+    },
+    "myths": {
+      "title": "Mitos e Verdades",
+      "description": "Desmistificando crenças sobre emagrecimento e dietas."
+    },
+    "history": {
+      "title": "O Corpo na História e Cultura",
+      "description": "Padrões de beleza e percepção corporal ao longo do tempo."
+    }
+  },
+  "commitment": {
+    "title": "Nosso Compromisso",
+    "text": "Este espaço é dedicado à análise crítica e informada sobre o uso de medicamentos para emagrecer e seus complexos desdobramentos. Buscamos promover uma reflexão consciente, livre de julgamentos e baseada em evidências científicas e discussões sociais relevantes."
   },
   "footer": {
     "sourcesLink": "Fontes e Referências",
@@ -75,61 +65,119 @@
     "shareButton": "Compartilhar",
     "shareLinkButton": "Compartilhar Link",
     "generateQRButton": "Gerar QR Code",
-    "qrScanOrClick": "Escaneie ou clique para ampliar.",
-    "qrAltExpand": "Ampliar QR Code da página",
-    "qrAltForPage": "QR Code para {{url}} (clique para ampliar)",
+    "qrScanOrClick": "Escaneie ou clique para ampliar",
+    "qrAltExpand": "Clique para ampliar o QR Code",
+    "qrAltForPage": "QR Code para a página: {{url}}",
+    "qrAltExpandedForPage": "QR Code ampliado para a página: {{url}}",
     "qrGenerating": "Gerando QR Code...",
     "qrDialogTitle": "QR Code da Página",
-    "qrDialogDescription": "Escaneie para abrir em outro dispositivo.",
-    "qrAltExpandedForPage": "QR Code ampliado para {{url}}"
+    "qrDialogDescription": "Escaneie para acessar esta página em outro dispositivo.",
+    "toast": {
+      "linkCopiedTitle": "Link Copiado!",
+      "linkCopiedDescription": "O link da página foi copiado para sua área de transferência.",
+      "copyErrorTitle": "Erro ao Copiar",
+      "copyErrorDescription": "Não foi possível copiar o link. Tente novamente.",
+      "shareCancelledTitle": "Compartilhamento Cancelado",
+      "shareCancelledDescription": "Você cancelou a ação de compartilhar.",
+      "shareUnavailableTitle": "Compartilhamento Indisponível",
+      "shareUnavailableDescription": "O compartilhamento nativo não está disponível. O link foi copiado.",
+      "shareErrorTitle": "Erro ao Compartilhar",
+      "shareErrorDescription": "Ocorreu um erro. O link foi copiado como alternativa."
+    }
   },
   "dadosReais": {
     "page": {
-      "title": "Dados Reais e Evidências Científicas",
-      "subtitle": "Estatísticas, estudos e informações de fontes confiáveis sobre emagrecimento e saúde."
+      "title": "Dados e Evidências Reais",
+      "subtitle": "Analisando estudos, estatísticas e o cenário atual do uso de medicamentos para emagrecer."
     },
     "alert": {
-      "title": "Informação Dinâmica",
-      "description": "Os resumos abaixo são gerados por inteligência artificial para fornecer uma visão geral rápida do conteúdo. Clique no título para acessar a fonte original e obter informações completas."
+      "title": "Exploração com Inteligência Artificial",
+      "description": "Os resumos dos artigos nesta seção são gerados por IA e podem conter imprecisões. Sempre consulte a fonte original para informações completas e verificadas. A IA é uma ferramenta de exploração e não substitui a análise crítica."
     },
     "criticalAnalysis": {
-      "title": "A Importância da Análise Crítica",
-      "paragraph1": "Os dados e estudos apresentados aqui oferecem um panorama sobre o tema, mas é crucial interpretá-los com cautela e no contexto apropriado. A ciência está em constante evolução, e novas descobertas podem surgir.",
-      "paragraph2": "Sempre verifique a data das publicações e considere a metodologia dos estudos. Em caso de dúvidas, consulte especialistas e fontes acadêmicas adicionais."
+      "title": "Análise Crítica das Fontes",
+      "paragraph1": "A interpretação de dados científicos e notícias requer um olhar atento. É fundamental considerar a metodologia dos estudos, possíveis conflitos de interesse e o contexto em que as informações são divulgadas.",
+      "paragraph2": "Este site visa fornecer um ponto de partida para sua própria pesquisa e reflexão, incentivando a busca por fontes primárias e a consulta a profissionais de saúde qualificados."
     },
     "sampleArticles": {
       "article1": {
-        "title": "Tendências Globais da Obesidade OMS 2023",
+        "title": "Obesidade Global e Tendências de Saúde - OMS",
         "source": "Organização Mundial da Saúde (OMS)"
       },
       "article2": {
-        "title": "Eficácia da Semaglutida Lancet 2022",
+        "title": "Eficácia da Semaglutida no Tratamento da Obesidade - Estudo The Lancet",
         "source": "The Lancet"
       },
       "article3": {
-        "title": "Atualização da Regulação de Medicamentos ANVISA 2024",
-        "source": "ANVISA (Agência Nacional de Vigilância Sanitária)"
+        "title": "Regulamentação e Fiscalização de Medicamentos para Emagrecer no Brasil - ANVISA",
+        "source": "Agência Nacional de Vigilância Sanitária (ANVISA)"
       },
       "article4": {
-        "title": "Impacto das Mídias Sociais na Imagem Corporal PubMed 2023",
-        "source": "PubMed Central"
+        "title": "Mídias Sociais, Imagem Corporal e Tendências de Perda de Peso - PubMed Central",
+        "source": "PubMed Central (NCBI)"
       }
     },
     "articleCard": {
+      "imageAlt": "Ilustração para o artigo: {{title}}",
       "sourcePrefix": "Fonte:",
-      "summaryAITitle": "Resumo (IA):",
-      "summaryError": "Falha ao gerar resumo. Tente novamente.",
-      "summaryPlaceholder": "Clique no botão abaixo para gerar um resumo conciso deste artigo utilizando inteligência artificial.",
+      "summaryAITitle": "Resumo Gerado por IA",
+      "summaryError": "Erro ao gerar resumo. Tente novamente.",
+      "summaryPlaceholder": "Clique no botão abaixo para gerar um resumo deste artigo utilizando Inteligência Artificial.",
+      "buttonSummarizeAI": "Resumir com IA",
       "buttonGenerateNewSummary": "Gerar Novo Resumo",
-      "buttonSummarizeAI": "Resumir Artigo (IA)",
       "buttonReadFull": "Ler Artigo Completo",
-      "toastSummaryGeneratedTitle": "Resumo Gerado",
-      "toastSummaryGeneratedDescription": "O resumo do artigo foi carregado com sucesso.",
-      "toastSummaryErrorTitle": "Erro ao Resumir",
-      "toastSummaryErrorDescription": "Não foi possível gerar o resumo do artigo.",
-      "imageAlt": "Ilustração para {{title}}"
+      "toastSummaryGeneratedTitle": "Resumo Gerado!",
+      "toastSummaryGeneratedDescription": "O resumo do artigo foi gerado por IA.",
+      "toastSummaryErrorTitle": "Erro no Resumo",
+      "toastSummaryErrorDescription": "Não foi possível gerar o resumo via IA."
+    }
+  },
+  "keywords": {
+    "banned": "banido",
+    "restricted": "restrito"
+  },
+  "medicamentosPage": {
+    "page": {
+      "title": "Medicamentos para Emagrecer",
+      "subtitle": "Informações detalhadas sobre os principais medicamentos, seus riscos e regulamentações."
+    },
+    "medicationCard": {
+      "imageAlt": "Imagem ilustrativa de {{medicationName}}",
+      "risksTitle": "Riscos Potenciais",
+      "regulationsTitle": "Regulamentação",
+      "footerNote": "Esta informação não substitui o aconselhamento médico. Consulte sempre um profissional de saúde."
+    },
+    "medications": {
+      "semaglutida": {
+        "name": "Semaglutida (Ozempic, Wegovy, Rybelsus)",
+        "description": "Originalmente para diabetes tipo 2, aprovada também para obesidade. Atua como agonista do receptor GLP-1, aumentando a saciedade e retardando o esvaziamento gástrico.",
+        "risks": ["Náuseas", "Vômitos", "Diarreia", "Constipação", "Pancreatite (raro)", "Tumores de células C da tireoide (observado em roedores)"],
+        "regulations": ["Aprovado pela ANVISA, FDA, EMA"]
+      },
+      "liraglutida": {
+        "name": "Liraglutida (Saxenda, Victoza)",
+        "description": "Similar à semaglutida, é um agonista do receptor GLP-1. Victoza é para diabetes, Saxenda para obesidade.",
+        "risks": ["Efeitos gastrointestinais similares à semaglutida", "Risco de pancreatite", "Doença da vesícula biliar"],
+        "regulations": ["Aprovado pela ANVISA, FDA, EMA"]
+      },
+      "sibutramina": {
+        "name": "Sibutramina",
+        "description": "Atua no sistema nervoso central, aumentando a saciedade. Seu uso é controverso e restrito em muitos países.",
+        "risks": ["Aumento da pressão arterial e frequência cardíaca", "Insônia", "Boca seca", "Constipação", "Risco cardiovascular aumentado"],
+        "regulations": ["Uso restrito no Brasil (ANVISA)", "Banido na UE e EUA"]
+      },
+      "anfetaminas": {
+        "name": "Anfetaminas (Femproporex, Mazindol, Anfepramona)",
+        "description": "Estimulantes do sistema nervoso central que suprimem o apetite. Potencial de abuso e dependência.",
+        "risks": ["Dependência", "Ansiedade", "Insônia", "Problemas cardíacos", "Psicose (raro)"],
+        "regulations": ["Fortemente regulamentados ou banidos. ANVISA proíbe a maioria, com exceções específicas e controladas."]
+      }
+    },
+    "importantConsiderations": {
+      "title": "Considerações Importantes",
+      "paragraph1": "A decisão de usar medicamentos para emagrecer deve ser tomada em conjunto com um profissional de saúde qualificado, após uma avaliação cuidadosa dos benefícios e riscos individuais.",
+      "paragraph2": "Muitos desses medicamentos são aprovados para condições específicas, como diabetes tipo 2 ou obesidade com comorbidades, e seu uso \"off-label\" (para fins não aprovados) pode apresentar riscos adicionais.",
+      "paragraph3": "A automedicação é perigosa. Sempre busque orientação médica. As informações aqui apresentadas são para fins educativos e não constituem recomendação de uso."
     }
   }
 }
-
-    

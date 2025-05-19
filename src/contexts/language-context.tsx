@@ -7,14 +7,14 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 type Language = 'pt' | 'en';
 
 interface Translations {
-  [key: string]: string | Translations;
+  [key: string]: string | Translations | string[] | Translations[];
 }
 
 interface LanguageContextType {
   language: Language;
   setLanguage: Dispatch<SetStateAction<Language>>;
   translations: Translations;
-  t: (key: string, replacements?: Record<string, string>) => string;
+  t: (key: string, replacements?: Record<string, string>) => any; // Changed to any for flexibility
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -41,20 +41,25 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
     loadTranslations(language).then(setTranslations);
   }, [language]);
 
-  const t = useCallback((key: string, replacements?: Record<string, string>): string => {
+  const t = useCallback((key: string, replacements?: Record<string, string>): any => {
     const keys = key.split('.');
-    let result: string | Translations | undefined = translations;
+    let result: any = translations; // Start with 'any' type
+    let found = true;
 
     for (const k of keys) {
       if (result && typeof result === 'object' && k in result) {
         result = result[k];
       } else {
-        // Key not found, return the key itself as a fallback
-        console.warn(`Translation key not found: "${key}" for language "${language}"`);
-        return key;
+        found = false;
+        break;
       }
     }
     
+    if (!found) {
+      console.warn(`Translation key not found: "${key}" for language "${language}"`);
+      return key; // Return key if not found
+    }
+
     if (typeof result === 'string') {
         if (replacements) {
             return Object.entries(replacements).reduce((acc, [placeholder, value]) => {
@@ -64,8 +69,12 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
         return result;
     }
 
-    // If the result is an object, it means the key is incomplete
-    console.warn(`Translation key is incomplete: "${key}" for language "${language}" - expected string, got object.`);
+    // If the result is not a string (e.g., an array or object from JSON), return it directly
+    if (typeof result !== 'undefined') {
+        return result;
+    }
+
+    console.warn(`Translation key resolved to undefined or unexpected type: "${key}" for language "${language}". Returning key as fallback.`);
     return key;
   }, [translations, language]);
 
@@ -83,3 +92,4 @@ export const useLanguage = (): LanguageContextType => {
   }
   return context;
 };
+

@@ -21,7 +21,14 @@ import {
   Smartphone,
   Brain,
   Landmark, 
-  Info
+  Info,
+  Hourglass, // Example for Antiguidade
+  Castle, // Example for Idade Média
+  Paintbrush, // Example for Renascimento
+  Factory, // Example for Revolução Industrial
+  Tv, // Example for Era da Mídia de Massa
+  Users, // Example for Redes Sociais
+  Bot // Example for Era Digital e IA
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -43,7 +50,14 @@ const iconMap: { [key: string]: LucideIcon } = {
   Dumbbell,
   Smartphone,
   Brain,
-  Landmark, // Fallback icon
+  Landmark,
+  Hourglass,
+  Castle,
+  Paintbrush,
+  Factory,
+  Tv,
+  Users,
+  Bot
 };
 
 export default function CorpoHistoriaCulturaClientContent() {
@@ -58,7 +72,7 @@ export default function CorpoHistoriaCulturaClientContent() {
     id: point.id,
     title: point.title,
     description: point.description,
-    lucideIconName: point.lucideIconName || "Landmark", // Fallback icon name
+    lucideIconName: point.lucideIconName || "Landmark", 
   }));
   
   const pageAlert = t('corpoHistoriaCulturaPage.alert');
@@ -99,18 +113,19 @@ export default function CorpoHistoriaCulturaClientContent() {
 
             {culturalPoints.map((point, index) => {
               const IconComponent = iconMap[point.lucideIconName] || iconMap.Landmark;
-              const isLeftAligned = index % 2 !== 0; // Content on the left for odd indices
+              // MODIFIED: Start with content on the left for the first item (index 0)
+              const isContentOnTheLeft = index % 2 === 0; 
 
               return (
                 <AnimatedScrollWrapper key={point.id} delay={index * 0.15} className="mb-10 md:mb-12">
                   <div className={cn(
                     "relative flex items-start group",
-                    isLeftAligned ? "flex-row-reverse" : "flex-row"
+                    isContentOnTheLeft ? "flex-row-reverse" : "flex-row" 
                   )}>
-                    {/* Content Card Container (takes up roughly half width, accounting for spacing) */}
+                    {/* Content Card Container */}
                     <div className={cn(
                       "w-[calc(50%-2.5rem)] sm:w-[calc(50%-3rem)] md:w-[calc(50%-4rem)]",
-                      isLeftAligned ? "mr-auto pr-4 sm:pr-6 md:pr-8" : "ml-auto pl-4 sm:pl-6 md:pl-8"
+                      isContentOnTheLeft ? "mr-auto pr-4 sm:pr-6 md:pr-8" : "ml-auto pl-4 sm:pl-6 md:pl-8"
                     )}>
                       <Card className="h-full flex flex-col overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 group-hover:scale-102">
                         <CardHeader>
@@ -154,6 +169,3 @@ export default function CorpoHistoriaCulturaClientContent() {
     </SectionContainer>
   );
 }
-    
-
-    

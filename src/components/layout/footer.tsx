@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 // Helper function to safely get and format translated string with markup
 const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any, replacements?: Record<string, string>): string => {
   if (typeof textKey !== 'string' || !textKey) {
+    // console.warn(`[Footer] getFormattedHtml called with invalid key: ${textKey}`);
     return '';
   }
   const rawText = tFunction(textKey, replacements);
@@ -31,7 +32,7 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
       .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
   }
   // console.warn(`[Footer] Translation for key '${textKey}' was NOT a string. Received:`, rawText, `Type: ${typeof rawText}. Falling back to the key itself.`);
-  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : ''; // Sanitize key
+  return textKey; // Fallback to the original key if rawText is not a string
 };
 
 
@@ -49,15 +50,19 @@ export default function Footer() {
 
   useEffect(() => {
     setIsClient(true);
-    // Ensure window specific code runs only on client
     if (typeof window !== "undefined") {
       setCurrentUrl(window.location.href);
     }
     setCurrentYear(new Date().getFullYear().toString());
-    // Defer setting siteTitle until client-side to ensure 't' function is stable
-    // and translations are likely loaded.
-    setSiteTitle(t('siteTitle')); 
-  }, [t]); // Add t to dependencies so siteTitle updates if t changes
+    // Site title will be set in a separate effect that depends on t and isClient
+  }, []);
+
+  // Separate useEffect for siteTitle to ensure it updates when t changes or after client is confirmed
+  useEffect(() => {
+    if (isClient) {
+      setSiteTitle(t('siteTitle'));
+    }
+  }, [isClient, t]); 
   
   const handleCopyLink = async () => {
     if (!currentUrl) return;
@@ -81,7 +86,7 @@ export default function Footer() {
     if (!currentUrl || !isClient) return;
 
     const shareData = {
-      title: document.title, // document.title should be fine here as it's a client-side action
+      title: document.title, // document.title will reflect server-set metadata initially
       text: t('footer.shareTextPlaceholder'),
       url: currentUrl,
     };
@@ -116,7 +121,6 @@ export default function Footer() {
         }
       }
     } else {
-      // Fallback if Web Share API is not supported
       await handleCopyLink();
     }
   };
@@ -250,3 +254,5 @@ export default function Footer() {
     </footer>
   );
 }
+
+    

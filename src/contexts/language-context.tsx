@@ -15,6 +15,7 @@ interface LanguageContextType {
   setLanguage: Dispatch<SetStateAction<Language>>;
   translations: Translations;
   t: (key: string, replacements?: Record<string, string>) => any;
+  isLoadingTranslations: boolean; // Novo estado
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -40,18 +41,24 @@ async function loadTranslations(language: Language): Promise<Translations> {
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [language, setLanguage] = useState<Language>('pt');
   const [translations, setTranslations] = useState<Translations>({});
+  const [isLoadingTranslations, setIsLoadingTranslations] = useState<boolean>(true); // Novo estado
 
   useEffect(() => {
     // console.log(`LanguageProvider: Language state changed to "${language}". Fetching translations...`);
+    setIsLoadingTranslations(true); // Inicia o carregamento
     loadTranslations(language).then(loadedTranslations => {
       // console.log(`LanguageProvider: Setting translations for ${language}`);
       setTranslations(loadedTranslations);
+      setIsLoadingTranslations(false); // Finaliza o carregamento
+    }).catch(() => {
+      setIsLoadingTranslations(false); // Finaliza o carregamento mesmo em caso de erro
     });
   }, [language]);
 
   // useEffect(() => {
   //   console.log("[LanguageProvider] Translations state updated:", JSON.stringify(translations).substring(0, 500));
-  // }, [translations]);
+  //   console.log("[LanguageProvider] isLoadingTranslations state updated:", isLoadingTranslations);
+  // }, [translations, isLoadingTranslations]);
 
   const t = useCallback((key: string, replacements?: Record<string, string>): any => {
     // console.log(`[LanguageContext] t() called with key: "${key}", current language: "${language}"`);
@@ -76,27 +83,25 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
       }
     }
     
-    if (found) { // If the key path was successfully traversed
-        if (typeof result === 'string') { // And the final result is a string
+    if (found) {
+        if (typeof result === 'string') {
             if (replacements) {
                 return Object.entries(replacements).reduce((acc, [placeholder, value]) => {
-                    // Ensure value is a string before replacing, otherwise use an empty string or a default
-                    const replacementValue = typeof value === 'string' ? value : '';
+                    const replacementValue = typeof value === 'string' ? value : (value !== undefined && value !== null ? String(value) : '');
                     return acc.replace(new RegExp(`{{${placeholder}}}`, 'g'), replacementValue);
-                }, result); // Apply replacements to the *translated string*
+                }, result);
             }
-            return result; // Return the translated string
+            return result;
         }
-        // If the result is an array or object (e.g., for list of terms), return it directly
         if (Array.isArray(result) || (typeof result === 'object' && result !== null)) {
             // console.log(`[LanguageContext] Returning non-string for key "${key}":`, result);
             return result;
         }
     }
 
-    // If key not found, or result is not string/array/object after traversal
     // console.warn(`[LanguageContext] Translation key NOT FOUND or resolved to unexpected type: "${key}" for language "${language}". Type: ${typeof result}. Value: ${result}. Returning key as fallback.`);
-    // DO NOT apply replacements to the key itself if it's a fallback.
+    // Se a chave não foi encontrada E ela tinha replacements, não retorne a chave com os placeholders não resolvidos.
+    // Apenas retorne a chave pura.
     return key; 
 
   }, [translations, language]); 
@@ -105,8 +110,9 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
     language,
     setLanguage,
     translations,
-    t
-  }), [language, setLanguage, translations, t]);
+    t,
+    isLoadingTranslations // Expor o novo estado
+  }), [language, setLanguage, translations, t, isLoadingTranslations]);
 
   return (
     <LanguageContext.Provider value={contextValue}>
@@ -122,4 +128,3 @@ export const useLanguage = (): LanguageContextType => {
   }
   return context;
 };
-

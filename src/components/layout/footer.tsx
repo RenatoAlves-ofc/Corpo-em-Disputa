@@ -25,16 +25,18 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
     return '';
   }
   const rawText = tFunction(textKey, replacements);
+
+  // If tFunction returns the key itself (translation not found), don't apply markdown
+  // UNLESS the key itself was meant to have placeholders (very unlikely for a fallback key).
+  if (rawText === textKey && !Object.keys(replacements || {}).some(p => textKey.includes(`{{${p}}}`))) {
+      return rawText;
+  }
+  
   if (typeof rawText === 'string') {
-    // Only apply markdown formatting if rawText is not the key itself (i.e., translation was successful)
-    if (rawText !== textKey) {
-      return rawText
-        .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
-        .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
-    }
-    // If rawText is the key itself, return it as is (it shouldn't contain markdown formatting)
-    return rawText;
+    return rawText
+      .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
+      .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
   }
   // console.warn(`[Footer] Translation for key '${textKey}' was NOT a string. Received:`, rawText, `Type: ${typeof rawText}. Falling back to the key itself.`);
   return textKey; // Fallback to the original key if rawText is not a string
@@ -42,7 +44,7 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
 
 
 export default function Footer() {
-  const { t, language } = useLanguage();
+  const { t, language, isLoadingTranslations } = useLanguage(); // Adicionado isLoadingTranslations
   const { toast } = useToast();
   const [currentUrl, setCurrentUrl] = useState('');
   const [currentYear, setCurrentYear] = useState('');
@@ -58,16 +60,11 @@ export default function Footer() {
     if (typeof window !== "undefined") {
       setCurrentUrl(window.location.href);
     }
+    setCurrentYear(new Date().getFullYear().toString());
   }, []);
 
   useEffect(() => {
-    if (isClient) {
-      setCurrentYear(new Date().getFullYear().toString());
-    }
-  }, [isClient]);
-
-  useEffect(() => {
-    if (isClient) {
+    if (isClient && !isLoadingTranslations) { // Adicionado !isLoadingTranslations
       const translatedSiteTitle = t('siteTitle');
       if (translatedSiteTitle && translatedSiteTitle !== 'siteTitle') {
         setSiteTitle(translatedSiteTitle);
@@ -75,10 +72,10 @@ export default function Footer() {
         setSiteTitle("Corpo em Disputa"); // Default/fallback site title
       }
     }
-  }, [isClient, t, language]); 
+  }, [isClient, t, language, isLoadingTranslations]);  // Adicionado isLoadingTranslations
   
   const handleCopyLink = async () => {
-    if (!currentUrl) return;
+    if (!currentUrl || isLoadingTranslations) return; // Adicionado isLoadingTranslations
     try {
       await navigator.clipboard.writeText(currentUrl);
       toast({
@@ -96,11 +93,11 @@ export default function Footer() {
   };
 
   const handlePrimaryShareAction = async () => {
-    if (!currentUrl || !isClient) return;
+    if (!currentUrl || !isClient || isLoadingTranslations) return; // Adicionado isLoadingTranslations
 
     const shareData = {
       title: document.title, 
-      text: t('footer.shareTextPlaceholder'), // This key should exist in your JSON
+      text: t('footer.shareTextPlaceholder'),
       url: currentUrl,
     };
 
@@ -145,27 +142,20 @@ export default function Footer() {
           
           {/* Left Column */}
           <div className="text-center md:text-left space-y-1">
-             {isClient && currentYear && siteTitle ? (
+             {isClient && !isLoadingTranslations && currentYear && siteTitle ? (
               <>
                 <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine1', t, { year: currentYear, siteName: siteTitle }) }} />
                 <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine2', t) }} />
               </>
-            ) : (
-              <>
-                <p></p> 
-                <p></p>
-              </>
-            )}
+            ) : null}
           </div>
 
           {/* Center Column */}
           <div className="flex flex-col items-center space-y-2 md:items-center">
-            {isClient ? (
+            {isClient && !isLoadingTranslations ? (
               <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.contentUpdated', t) }} />
-            ) : (
-              <p></p>
-            )}
-            {isClient && (
+            ) : null}
+            {isClient && !isLoadingTranslations && (
               <Popover open={isSharePopoverOpen} onOpenChange={setIsSharePopoverOpen}>
                 <PopoverTrigger asChild>
                   <Button variant="outline" size="sm" className="hover-scale-103">
@@ -231,7 +221,7 @@ export default function Footer() {
 
           {/* Right Column */}
           <div className="flex flex-col items-center md:items-end space-y-2">
-            {isClient ? (
+            {isClient && !isLoadingTranslations ? (
               <>
                 <DelayedLink href="/referencias" className="inline-flex items-center text-primary hover:underline hover-scale-103 transition-transform">
                   <BookText size={14} className="mr-1.5" />
@@ -242,17 +232,12 @@ export default function Footer() {
                   <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.policyLink', t) }} />
                 </DelayedLink>
               </>
-            ) : (
-              <>
-                <p></p>
-                <p></p>
-              </>
-            )}
+            ) : null}
           </div>
         </div>
       </div>
 
-      {isClient && currentUrl && (
+      {isClient && !isLoadingTranslations && currentUrl && (
         <Dialog open={isQrDialogOpen} onOpenChange={setIsQrDialogOpen}>
           <DialogContent className="sm:max-w-xs p-4" hideCloseButton={true}>
             <DialogHeader className="mb-2">
@@ -279,5 +264,3 @@ export default function Footer() {
     </footer>
   );
 }
-
-    

@@ -80,26 +80,25 @@ export default function DadosReaisClientContent() {
     document.documentElement.lang = language;
   }, [language]);
 
-  const translatedArticles = sampleArticlesData.map(article => ({
+  // Pass keys to ArticleSummaryCard for it to handle translations
+  const articlesForCard = sampleArticlesData.map(article => ({
     ...article,
-    title: t(article.titleKey),
-    source: t(article.sourceKey),
+    // title and source are no longer needed here, as keys are passed
   }));
-
-  const alertTitle = t('dadosReais.alert.title');
-  const analysisTitle = t('dadosReais.criticalAnalysis.title');
 
   return (
     <SectionContainer>
       <PageHeader
-        title={<><BarChartHorizontalBig className="inline-block h-10 w-10 mr-3 text-primary" /> {t('dadosReais.page.title')} 📊</>}
+        title={<><BarChartHorizontalBig className="inline-block h-10 w-10 mr-3 text-primary" /> <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.page.title', t) }} /> 📊</>}
         subtitle={<span dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.page.subtitle', t) }} />}
       />
 
       <AnimatedScrollWrapper>
         <Alert className="mb-10 bg-block-blue dark:bg-block-blue shadow-md">
           <Info className="h-5 w-5 text-primary" />
-          <AlertTitle className="font-semibold text-primary">{alertTitle}</AlertTitle>
+          <AlertTitle className="font-semibold text-primary">
+            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.alert.title', t) }} />
+          </AlertTitle>
           <AlertDescription className="text-foreground/80">
             <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.alert.description', t) }} />
           </AlertDescription>
@@ -107,7 +106,7 @@ export default function DadosReaisClientContent() {
       </AnimatedScrollWrapper>
 
       <div className="grid md:grid-cols-2 gap-8">
-        {translatedArticles.map((article, index) => (
+        {articlesForCard.map((article, index) => ( // Use articlesForCard
           <AnimatedScrollWrapper key={article.id} delay={index * 0.1}>
             <ArticleSummaryCard article={article} />
           </AnimatedScrollWrapper>
@@ -115,7 +114,7 @@ export default function DadosReaisClientContent() {
       </div>
        <AnimatedScrollWrapper className="mt-12 p-6 bg-block-pink dark:bg-block-pink rounded-lg shadow-md" delay={sampleArticlesData.length * 0.1}>
         <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center">
-          <CheckCircle className="w-7 h-7 mr-3 text-primary" /> {analysisTitle}
+          <CheckCircle className="w-7 h-7 mr-3 text-primary" /> <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.criticalAnalysis.title', t) }} />
         </h2>
         <p className="text-muted-foreground mb-3 leading-relaxed" dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.criticalAnalysis.paragraph1', t) }} />
         <p className="text-muted-foreground leading-relaxed" dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.criticalAnalysis.paragraph2', t) }} />

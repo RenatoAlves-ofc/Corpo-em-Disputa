@@ -14,8 +14,8 @@ import { cn } from '@/lib/utils';
 
 interface Article {
   id: string;
-  title: string;
-  source: string;
+  titleKey: string;
+  sourceKey: string;
   year: number;
   link: string;
   content: string;
@@ -67,8 +67,8 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
           });
         } catch (e) {
           console.error("Error re-summarizing article:", e);
-          setError(t('dadosReais.articleCard.summaryError'));
-          setSummary(null); // Clear previous summary on error
+          setError(t('dadosReais.articleCard.summaryError')); // This key needs to be simple text for the error state
+          setSummary(null);
            toast({
             title: t('dadosReais.articleCard.toastSummaryErrorTitle'),
             description: t('dadosReais.articleCard.toastSummaryErrorDescription'),
@@ -78,10 +78,12 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
           setIsLoading(false);
         }
       });
-    } else if (language && error && !summary) { // If language changes and there was an error but no summary, clear error
+    } else if (language && error && !summary) { 
       setError(null);
+    } else if (language && !summary && !error) { 
+      setSummary(null);
     }
-  }, [language, article.content]); // Removed summary and toast from dependencies to avoid loops, t can also cause loops if not stable
+  }, [language]);
 
   const handleSummarize = () => {
     setIsLoading(true);
@@ -112,14 +114,19 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
       }
     });
   };
+  
+  const translatedTitle = getFormattedHtml(article.titleKey, t);
+  const translatedSource = getFormattedHtml(article.sourceKey, t);
+  const imageAltText = t('dadosReais.articleCard.imageAlt', { title: t(article.titleKey) });
+
 
   return (
     <Card className="h-full flex flex-col overflow-hidden hover:shadow-xl transition-shadow duration-300 group-hover-scale-102 shadow-md bg-card">
       <CardHeader className="p-6">
         <div className="relative w-full h-40 mb-4 rounded-md overflow-hidden bg-muted">
           <Image
-            src={`https://placehold.co/600x400.png?text=${article.title.substring(0,20)}...`}
-            alt={t('dadosReais.articleCard.imageAlt', { title: article.title })}
+            src={`https://placehold.co/600x400.png?text=${t(article.titleKey).substring(0,20)}...`}
+            alt={imageAltText}
             fill
             objectFit="cover"
             className="group-hover-scale-102 transition-transform"
@@ -128,18 +135,20 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
         </div>
         <Link href={article.link} target="_blank" rel="noopener noreferrer" className="hover:underline group">
           <CardTitle className="text-xl font-bold flex items-center group-hover:text-primary transition-colors">
-             <FileText size={20} className="mr-2 text-primary shrink-0" /> {article.title.replace(/_/g, ' ')} <ExternalLink size={16} className="ml-2 text-muted-foreground group-hover:text-primary transition-colors" />
+             <FileText size={20} className="mr-2 text-primary shrink-0" /> <span dangerouslySetInnerHTML={{ __html: translatedTitle }} /> <ExternalLink size={16} className="ml-2 text-muted-foreground group-hover:text-primary transition-colors" />
           </CardTitle>
         </Link>
         <CardDescription className="mt-1">
-          {t('dadosReais.articleCard.sourcePrefix')} <strong className="font-medium text-foreground/90">{article.source}</strong> ({article.year})
+          <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.articleCard.sourcePrefix', t) }}/> <strong className="font-medium text-foreground/90"><span dangerouslySetInnerHTML={{ __html: translatedSource }}/></strong> ({article.year})
         </CardDescription>
       </CardHeader>
       <CardContent className="flex-grow p-6 pt-0">
         {(isLoading || isPending) && !summary && (
           <div className="flex items-center justify-center p-4">
             <Loader2 className="h-8 w-8 animate-spin text-primary" />
-            <p className="ml-2 text-muted-foreground">{t('dadosReais.articleCard.loadingSummary')}</p>
+            <p className="ml-2 text-muted-foreground">
+              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.articleCard.loadingSummary', t) }} />
+            </p>
           </div>
         )}
         {summary && !(isLoading || isPending) && (
@@ -155,14 +164,14 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
             <h4 className="font-semibold text-md mb-1 text-primary flex items-center">
               <Sparkles size={18} className="mr-2" />
               <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.articleCard.summaryAITitle', t)}} />
-               ({t('dadosReais.articleCard.updatingSummary')})
+               (<span dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.articleCard.updatingSummary', t)}} />)
             </h4>
             <p className="text-sm text-foreground leading-relaxed">{summary}</p>
           </div>
         )}
-        {error && (
+        {error && ( // Error message should be plain text
           <div className="mt-4 p-3 bg-destructive/10 text-destructive rounded-md flex items-center gap-2">
-            <AlertTriangle size={18} className="shrink-0" /> <p className="text-sm">{error}</p>
+            <AlertTriangle size={18} className="shrink-0" /> <p className="text-sm">{t(error)}</p>
           </div>
         )}
         {!summary && !error && !(isLoading || isPending) && (
@@ -182,11 +191,11 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
           ) : (
             <Sparkles className="mr-2 h-4 w-4" />
           )}
-          {summary && !isLoading ? t('dadosReais.articleCard.buttonGenerateNewSummary') : t('dadosReais.articleCard.buttonSummarizeAI')}
+          <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(summary && !isLoading ? 'dadosReais.articleCard.buttonGenerateNewSummary' : 'dadosReais.articleCard.buttonSummarizeAI', t) }} />
         </Button>
         <Button asChild variant="outline" className="w-full hover-scale-103">
           <Link href={article.link} target="_blank" rel="noopener noreferrer" >
-            {t('dadosReais.articleCard.buttonReadFull')} <ExternalLink className="ml-2 h-4 w-4" />
+            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.articleCard.buttonReadFull', t) }} /> <ExternalLink className="ml-2 h-4 w-4" />
           </Link>
         </Button>
       </CardFooter>

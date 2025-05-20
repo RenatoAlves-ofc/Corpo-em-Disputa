@@ -82,14 +82,16 @@ export default function CorpoHistoriaCulturaClientContent() {
   return (
     <SectionContainer>
       <PageHeader
-        title={<><BookOpen className="inline-block h-10 w-10 mr-3 text-primary" /> {t('corpoHistoriaCulturaPage.page.title')} ✨</>}
+        title={<><BookOpen className="inline-block h-10 w-10 mr-3 text-primary" /> <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('corpoHistoriaCulturaPage.page.title', t) }} /> ✨</>}
         subtitle={<span dangerouslySetInnerHTML={{ __html: getFormattedHtml('corpoHistoriaCulturaPage.page.subtitle', t) }} />}
       />
       {t(pageAlertTitleKey) && (
          <AnimatedScrollWrapper>
             <Alert className="mb-10 bg-secondary dark:bg-card border-primary/30 shadow-md">
             <Info className="h-5 w-5 text-primary" />
-            <AlertTitle className="text-primary font-semibold">{t(pageAlertTitleKey)}</AlertTitle>
+            <AlertTitle className="text-primary font-semibold">
+              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(pageAlertTitleKey, t) }} />
+            </AlertTitle>
             <AlertDescription className="text-foreground/80">
                  <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(pageAlertDescriptionKey, t) }} />
             </AlertDescription>
@@ -102,7 +104,7 @@ export default function CorpoHistoriaCulturaClientContent() {
           <AnimatedScrollWrapper>
             <h2 className="text-2xl font-bold mb-12 text-foreground flex items-center justify-center">
               {React.createElement(iconMap.Landmark || BookOpen, { className: "w-8 h-8 mr-3 text-primary" })}
-              {t('corpoHistoriaCulturaPage.pointSectionTitle')}
+              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('corpoHistoriaCulturaPage.pointSectionTitle', t) }} />
             </h2>
           </AnimatedScrollWrapper>
 
@@ -129,7 +131,7 @@ export default function CorpoHistoriaCulturaClientContent() {
                       <Card className="h-full flex flex-col overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 group-hover:scale-102 bg-card p-1">
                         <CardHeader className="p-4 md:p-5">
                           <CardTitle className="text-xl md:text-2xl text-primary font-bold">
-                              {t(point.titleKey)}
+                              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(point.titleKey, t) }} />
                           </CardTitle>
                         </CardHeader>
                         <CardContent className="flex-grow p-4 md:p-5 pt-0">
@@ -160,7 +162,7 @@ export default function CorpoHistoriaCulturaClientContent() {
         !t(pageAlertTitleKey) && (
           <AnimatedScrollWrapper>
             <p className="text-muted-foreground text-center py-10">
-              {t('corpoHistoriaCulturaPage.noItems')}
+              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('corpoHistoriaCulturaPage.noItems', t) }} />
             </p>
           </AnimatedScrollWrapper>
         )

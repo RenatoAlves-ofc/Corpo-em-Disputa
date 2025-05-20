@@ -13,8 +13,8 @@ import { cn } from "@/lib/utils";
 
 interface GlossaryTerm {
   id: string;
-  nameKey: string;      // Key for translation of term name
-  definitionKey: string; // Key for translation of definition
+  nameKey: string;
+  definitionKey: string;
   bgColorClass?: string;
 }
 
@@ -42,8 +42,8 @@ export default function GlossarioClientContent() {
   const termsFromT = Array.isArray(t('glossarioPage.terms')) ? t('glossarioPage.terms') : [];
   const glossaryTerms: GlossaryTerm[] = termsFromT.map((term: any, index: number) => ({
     id: term.id,
-    nameKey: term.nameKey, // Pass the key
-    definitionKey: term.definitionKey, // Pass the key
+    nameKey: term.nameKey,
+    definitionKey: term.definitionKey,
     bgColorClass: index % 2 === 0 ? "bg-block-pink dark:bg-block-pink" : "bg-block-blue dark:bg-block-blue"
   }));
 
@@ -54,14 +54,16 @@ export default function GlossarioClientContent() {
   return (
     <SectionContainer>
       <PageHeader
-        title={<><BookOpenText className="inline-block h-10 w-10 mr-3 text-primary" />{t('glossarioPage.page.title')} 📚</>}
+        title={<><BookOpenText className="inline-block h-10 w-10 mr-3 text-primary" /><span dangerouslySetInnerHTML={{ __html: getFormattedHtml('glossarioPage.page.title', t) }}/> 📚</>}
         subtitle={<span dangerouslySetInnerHTML={{ __html: getFormattedHtml('glossarioPage.page.subtitle', t) }} />}
       />
       {t(pageAlertTitleKey) && (
          <AnimatedScrollWrapper>
             <Alert className="mb-8 bg-secondary dark:bg-card shadow-md">
             <Info className="h-5 w-5 text-primary" />
-            <AlertTitle className="font-semibold text-primary">{t(pageAlertTitleKey)}</AlertTitle>
+            <AlertTitle className="font-semibold text-primary">
+              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(pageAlertTitleKey, t) }} />
+            </AlertTitle>
             <AlertDescription className="text-foreground/80">
                 <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(pageAlertDescriptionKey, t) }} />
             </AlertDescription>
@@ -73,7 +75,7 @@ export default function GlossarioClientContent() {
         <>
           <AnimatedScrollWrapper>
             <h2 className="text-2xl font-bold mb-8 text-foreground flex items-center justify-center">
-               {t('glossarioPage.termSectionTitle')}
+               <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('glossarioPage.termSectionTitle', t) }} />
             </h2>
           </AnimatedScrollWrapper>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
@@ -85,7 +87,8 @@ export default function GlossarioClientContent() {
                   )}>
                   <CardHeader className="p-6">
                     <CardTitle className="text-xl font-bold text-primary flex items-center">
-                        <CheckCircle size={20} className="mr-2.5 text-green-600 dark:text-green-500 shrink-0" /> {t(item.nameKey)}
+                        <CheckCircle size={20} className="mr-2.5 text-green-600 dark:text-green-500 shrink-0" /> 
+                        <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(item.nameKey, t) }} />
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="flex-grow p-6 pt-0">
@@ -100,7 +103,7 @@ export default function GlossarioClientContent() {
         !t(pageAlertTitleKey) && (
           <AnimatedScrollWrapper>
             <p className="text-muted-foreground text-center py-10">
-              {t('glossarioPage.noTerms')}
+              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('glossarioPage.noTerms', t) }} />
             </p>
           </AnimatedScrollWrapper>
         )

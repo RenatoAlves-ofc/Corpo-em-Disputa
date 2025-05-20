@@ -14,8 +14,8 @@ import { cn } from "@/lib/utils";
 
 interface MedicationDisplayData {
   id: string;
-  name: string;
-  descriptionKey: string; // Changed from description to descriptionKey
+  nameKey: string;
+  descriptionKey: string;
   topics: { titleKey: string; itemsKey: string; icon: JSX.Element }[];
   originalImageSrc: string;
   aiHint: string;
@@ -25,24 +25,28 @@ interface MedicationDisplayData {
 const medicationsBaseDetails = [
   {
     id: "semaglutida",
+    nameKey: "medicamentosPage.medications.semaglutida.name",
     aiHint: "modern medicine vial",
     placeholderImage: "https://placehold.co/600x400.png",
     bgColorClass: "bg-block-pink dark:bg-block-pink"
   },
   {
     id: "liraglutida",
+    nameKey: "medicamentosPage.medications.liraglutida.name",
     aiHint: "sleek injection pen",
     placeholderImage: "https://placehold.co/600x400.png",
     bgColorClass: "bg-block-blue dark:bg-block-blue"
   },
   {
     id: "sibutramina",
+    nameKey: "medicamentosPage.medications.sibutramina.name",
     aiHint: "pharmaceutical pills bottle",
     placeholderImage: "https://placehold.co/600x400.png",
     bgColorClass: "bg-block-pink dark:bg-block-pink"
   },
   {
     id: "anfepramona",
+    nameKey: "medicamentosPage.medications.anfepramona.name",
     aiHint: "assorted medical capsules",
     placeholderImage: "https://placehold.co/600x400.png",
     bgColorClass: "bg-block-blue dark:bg-block-blue"
@@ -90,8 +94,7 @@ export default function MedicamentosClientContent() {
 
   useEffect(() => {
     const initialData = medicationsBaseDetails.map(medBase => {
-      const name = t(`medicamentosPage.medications.${medBase.id}.name`);
-      const descriptionKey = `medicamentosPage.medications.${medBase.id}.description`; // Store the key
+      const descriptionKey = `medicamentosPage.medications.${medBase.id}.description`;
 
       const topics = [
         {
@@ -113,8 +116,8 @@ export default function MedicamentosClientContent() {
 
       return {
         id: medBase.id,
-        name,
-        descriptionKey, // Use the key here
+        nameKey: medBase.nameKey,
+        descriptionKey,
         topics,
         originalImageSrc: medBase.placeholderImage,
         aiHint: medBase.aiHint,
@@ -127,7 +130,7 @@ export default function MedicamentosClientContent() {
   return (
     <SectionContainer>
       <PageHeader
-        title={<><FlaskConical className="inline-block h-10 w-10 mr-3 text-primary" /> {t('medicamentosPage.page.title')} 🧪</>}
+        title={<><FlaskConical className="inline-block h-10 w-10 mr-3 text-primary" /> <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('medicamentosPage.page.title', t) }} /> 🧪</>}
         subtitle={<span dangerouslySetInnerHTML={{ __html: getFormattedHtml('medicamentosPage.page.subtitle', t) }} />}
       />
 
@@ -142,24 +145,23 @@ export default function MedicamentosClientContent() {
                 <div className="relative w-full h-48 mb-4 rounded-md overflow-hidden bg-muted">
                   <Image
                     src={med.originalImageSrc}
-                    alt={t('medicamentosPage.medicationCard.imageAlt', { medicationName: med.name })}
+                    alt={t('medicamentosPage.medicationCard.imageAlt', { medicationName: t(med.nameKey) })}
                     fill
                     objectFit="cover"
                     className="group-hover-scale-102 transition-transform"
                     data-ai-hint={med.aiHint}
                   />
                 </div>
-                <CardTitle className="text-2xl font-bold">{med.name}</CardTitle>
+                <CardTitle className="text-2xl font-bold">
+                  <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(med.nameKey, t) }} />
+                </CardTitle>
                 <CardDescription className="mt-1 leading-relaxed">
                     <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(med.descriptionKey, t) }} />
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex-grow p-6 pt-0">
                 {med.topics.map(topic => {
-                  const itemsArray = t(topic.itemsKey);
-                  const regulationsArray = Array.isArray(itemsArray) ? itemsArray.map(item => typeof item === 'string' ? item : '') : [];
-
-                  if (regulationsArray.length === 0 && topic.titleKey !== 'medicamentosPage.medicationCard.regulationsTitle') return null;
+                  const topicTitleHtml = getFormattedHtml(topic.titleKey, t);
 
                   return (
                     <div key={topic.titleKey} className="mt-4">
@@ -168,17 +170,17 @@ export default function MedicamentosClientContent() {
                         topic.titleKey.includes('effects') ? 'text-destructive' :
                         topic.titleKey.includes('regulations') ? 'text-green-600 dark:text-green-400' : 'text-primary'
                       )}>
-                        {topic.icon} {t(topic.titleKey)}
+                        {topic.icon} <span dangerouslySetInnerHTML={{ __html: topicTitleHtml }} />
                       </h3>
                       {topic.titleKey === 'medicamentosPage.medicationCard.regulationsTitle' ? (
                         <div className="flex flex-wrap gap-2">
-                          {regulationsArray.map((reg: string, regIdx: number) => (
+                          {getFormattedListHtml(topic.itemsKey, t).map((regHtml: string, regIdx: number) => (
                             <Badge key={regIdx} variant={
-                              reg.toLowerCase().includes(t('keywords.banned', {defaultValue: "banid"}).toLowerCase()) ||
-                              reg.toLowerCase().includes(t('keywords.restricted', {defaultValue: "restrit"}).toLowerCase()) ?
+                              regHtml.toLowerCase().includes(getFormattedHtml('keywords.banned', t).toLowerCase()) ||
+                              regHtml.toLowerCase().includes(getFormattedHtml('keywords.restricted', t).toLowerCase()) ?
                               "destructive" : "secondary"
                             }>
-                              {reg}
+                              <span dangerouslySetInnerHTML={{ __html: regHtml }} />
                             </Badge>
                           ))}
                         </div>
@@ -209,7 +211,7 @@ export default function MedicamentosClientContent() {
 
       <AnimatedScrollWrapper className="mt-12 p-6 bg-secondary dark:bg-card rounded-lg shadow-md" delay={medicationData.length * 0.1}>
         <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center">
-          <ListChecks className="w-7 h-7 mr-3 text-primary" /> {t('medicamentosPage.importantConsiderations.title')}
+          <ListChecks className="w-7 h-7 mr-3 text-primary" /> <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('medicamentosPage.importantConsiderations.title', t) }} />
         </h2>
         <blockquote className="pl-4 border-l-4 border-primary italic text-muted-foreground my-4">
             <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('medicamentosPage.importantConsiderations.quote', t) }}/>

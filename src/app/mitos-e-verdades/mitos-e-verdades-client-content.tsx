@@ -52,14 +52,16 @@ export default function MitosVerdadesClientContent() {
   return (
     <SectionContainer>
       <PageHeader
-        title={<><HelpCircle className="inline-block h-10 w-10 mr-3 text-primary" />{t('mitosVerdadesPage.page.title')} 🎯</>}
+        title={<><HelpCircle className="inline-block h-10 w-10 mr-3 text-primary" /><span dangerouslySetInnerHTML={{ __html: getFormattedHtml('mitosVerdadesPage.page.title', t) }} /> 🎯</>}
         subtitle={<span dangerouslySetInnerHTML={{ __html: getFormattedHtml('mitosVerdadesPage.page.subtitle', t) }} />}
       />
       {t(pageAlertTitleKey) && (
          <AnimatedScrollWrapper>
             <Alert className="mb-8 bg-secondary dark:bg-card shadow-md">
             <Info className="h-5 w-5 text-primary" />
-            <AlertTitle className="font-semibold text-primary">{t(pageAlertTitleKey)}</AlertTitle>
+            <AlertTitle className="font-semibold text-primary">
+              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(pageAlertTitleKey, t) }} />
+            </AlertTitle>
             <AlertDescription className="text-foreground/80">
                 <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(pageAlertDescriptionKey, t) }} />
             </AlertDescription>
@@ -70,7 +72,7 @@ export default function MitosVerdadesClientContent() {
       {mythTruthItems && mythTruthItems.length > 0 ? (
         <AnimatedScrollWrapper>
            <h2 className="text-2xl font-bold mb-8 text-foreground flex items-center justify-center">
-             {t('mitosVerdadesPage.itemSectionTitle')}
+             <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('mitosVerdadesPage.itemSectionTitle', t) }} />
           </h2>
           <Accordion type="single" collapsible className="w-full space-y-4">
             {mythTruthItems.map((item, index) => (
@@ -102,7 +104,7 @@ export default function MitosVerdadesClientContent() {
          !t(pageAlertTitleKey) && (
           <AnimatedScrollWrapper>
             <p className="text-muted-foreground text-center py-10">
-              {t('mitosVerdadesPage.noItems')}
+              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('mitosVerdadesPage.noItems', t) }} />
             </p>
           </AnimatedScrollWrapper>
         )

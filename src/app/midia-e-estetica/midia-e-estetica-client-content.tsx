@@ -73,14 +73,14 @@ export default function MidiaEsteticaClientContent() {
 
   const translatedTopics = topicConfigs.map(topic => ({
     ...topic,
-    title: t(`midiaEsteticaPage.topics.${topic.id}.title`),
+    titleKey: `midiaEsteticaPage.topics.${topic.id}.title`,
     contentKey: `midiaEsteticaPage.topics.${topic.id}.content`,
   }));
 
   return (
     <SectionContainer>
       <PageHeader
-        title={<><MonitorPlay className="inline-block h-10 w-10 mr-3 text-primary" /> {t('midiaEsteticaPage.page.title')} 📺</>}
+        title={<><MonitorPlay className="inline-block h-10 w-10 mr-3 text-primary" /> <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('midiaEsteticaPage.page.title', t) }} /> 📺</>}
         subtitle={<span dangerouslySetInnerHTML={{ __html: getFormattedHtml('midiaEsteticaPage.page.subtitle', t) }} />}
       />
 
@@ -94,7 +94,7 @@ export default function MidiaEsteticaClientContent() {
               <div className="relative w-full h-56 md:h-64">
                 <Image
                   src={topic.imageSrc}
-                  alt={topic.title}
+                  alt={t(topic.titleKey)}
                   fill
                   objectFit="cover"
                   className="group-hover-scale-102 transition-transform"
@@ -103,7 +103,9 @@ export default function MidiaEsteticaClientContent() {
               </div>
               <CardHeader className="p-6">
                 <div className="mb-3">{React.cloneElement(topic.icon, {className: "w-10 h-10 text-primary"})}</div>
-                <CardTitle className="text-2xl font-bold">{topic.title}</CardTitle>
+                <CardTitle className="text-2xl font-bold">
+                  <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(topic.titleKey, t) }} />
+                </CardTitle>
               </CardHeader>
               <CardContent className="p-6 pt-0 flex-grow">
                 <p
@@ -120,7 +122,7 @@ export default function MidiaEsteticaClientContent() {
         <CardHeader className="p-0 pb-4">
           <CardTitle className="text-2xl text-center font-bold flex items-center justify-center">
             <Quote className="w-7 h-7 mr-3 text-primary transform -scale-x-100" />
-            {t('midiaEsteticaPage.reflection.title')}
+            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('midiaEsteticaPage.reflection.title', t) }} />
             <Quote className="w-7 h-7 ml-3 text-primary" />
           </CardTitle>
         </CardHeader>

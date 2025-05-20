@@ -15,18 +15,18 @@ import { cn } from "@/lib/utils";
 
 interface ReferenceItem {
   id: string;
-  title: string;
-  author: string;
+  titleKey: string;
+  authorKey: string;
   summaryKey: string;
   url: string;
-  type: string;
+  typeKey: string;
   year?: number;
 }
 
 interface ReferenceCategory {
   id: string;
   iconName: string;
-  title: string;
+  titleKey: string;
   descriptionKey?: string;
   items: ReferenceItem[];
   bgColorClass?: string;
@@ -58,26 +58,27 @@ export default function ReferenciasClientContent() {
   }, [language]);
 
   const rawCategoriesFromT: any[] = Array.isArray(t('referenciasPage.categories')) ? t('referenciasPage.categories') : [];
-  const iconMapTranslations: Record<string, string> = t('referenciasPage.iconMap') || {};
+  const iconMapTranslations: Record<string, string> = typeof t('referenciasPage.iconMap') === 'object' && t('referenciasPage.iconMap') !== null ? t('referenciasPage.iconMap') : {};
+
 
   const detailedReferenceCategories: ReferenceCategory[] = rawCategoriesFromT.map((cat: any, index: number) => {
-    const categoryId = cat.id || `category-${index}`;
+    const categoryId = cat.id || `category-${index}`; // Use existing ID or generate one
     const itemsArray = Array.isArray(t(`referenciasPage.categories.${categoryId}.items`)) ? t(`referenciasPage.categories.${categoryId}.items`) : [];
-
+    
     return {
       id: categoryId,
-      iconName: t(`referenciasPage.categories.${categoryId}.iconName`) || iconMapTranslations[categoryId] || "BookOpenCheck",
-      title: t(cat.titleKey || `referenciasPage.categories.${categoryId}.title`),
+      iconName: cat.iconName || iconMapTranslations[categoryId] || "BookOpenCheck", // Use existing iconName or fallback
+      titleKey: cat.titleKey || `referenciasPage.categories.${categoryId}.title`,
       descriptionKey: cat.descriptionKey || `referenciasPage.categories.${categoryId}.description`,
       items: itemsArray.map((item: any, itemIndex: number) => {
-        const itemId = item.id || `item-${itemIndex}`;
+        const itemId = item.id || `item-${itemIndex}`; // Use existing item ID or generate one
         return {
           id: itemId,
-          title: t(item.titleKey || `referenciasPage.categories.${categoryId}.items.${itemId}.title`),
-          author: t(item.authorKey || `referenciasPage.categories.${categoryId}.items.${itemId}.author`),
+          titleKey: item.titleKey || `referenciasPage.categories.${categoryId}.items.${itemId}.title`,
+          authorKey: item.authorKey || `referenciasPage.categories.${categoryId}.items.${itemId}.author`,
           summaryKey: item.summaryKey || `referenciasPage.categories.${categoryId}.items.${itemId}.summary`,
           url: item.url,
-          type: t(item.typeKey || `referenciasPage.categories.${categoryId}.items.${itemId}.type`),
+          typeKey: item.typeKey || `referenciasPage.categories.${categoryId}.items.${itemId}.type`,
           year: item.year
         };
       }),
@@ -93,7 +94,7 @@ export default function ReferenciasClientContent() {
   return (
     <SectionContainer>
       <PageHeader
-        title={<><Library className="inline-block h-10 w-10 mr-3 text-primary" /> {t('referenciasPage.page.title')} 📚</>}
+        title={<><Library className="inline-block h-10 w-10 mr-3 text-primary" /> <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('referenciasPage.page.title', t) }} /> 📚</>}
         subtitle={<span dangerouslySetInnerHTML={{ __html: getFormattedHtml('referenciasPage.page.subtitle', t) }} />}
       />
 
@@ -102,6 +103,7 @@ export default function ReferenciasClientContent() {
           {detailedReferenceCategories.map((category, categoryIndex) => {
              const IconComponent = iconMap[category.iconName] || BookOpenCheck;
              const categoryDescription = category.descriptionKey ? getFormattedHtml(category.descriptionKey, t) : null;
+             const categoryTitle = getFormattedHtml(category.titleKey, t);
 
             return (
             <AnimatedScrollWrapper key={category.id} delay={categoryIndex * 0.1}>
@@ -112,7 +114,9 @@ export default function ReferenciasClientContent() {
                 <CardHeader className="p-6">
                   <div className="flex items-center mb-2">
                     <IconComponent size={32} className="mr-3 text-primary"/>
-                    <CardTitle className="text-2xl font-bold">{category.title}</CardTitle>
+                    <CardTitle className="text-2xl font-bold">
+                      <span dangerouslySetInnerHTML={{ __html: categoryTitle }} />
+                    </CardTitle>
                   </div>
                   {categoryDescription && (
                     <CardDescription className="text-md leading-relaxed">
@@ -132,20 +136,24 @@ export default function ReferenciasClientContent() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="group hover-scale-103"
-                                aria-label={t('referenciasPage.accessLinkTitle', { title: item.title })}
+                                aria-label={t('referenciasPage.accessLinkTitle', { title: t(item.titleKey) })}
                               >
                                 <h4 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors flex items-center">
                                   <CheckCircle size={18} className="mr-2 text-green-600 shrink-0" />
-                                  {item.title}
+                                  <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(item.titleKey, t) }} />
                                   <ExternalLink size={16} className="ml-1.5 inline-block opacity-70 group-hover:opacity-100 transition-opacity shrink-0" />
                                 </h4>
                               </Link>
-                              <Badge variant="outline" className="ml-2 shrink-0">{item.type}</Badge>
+                              <Badge variant="outline" className="ml-2 shrink-0">
+                                <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(item.typeKey, t) }} />
+                              </Badge>
                             </div>
                             <p className="text-sm text-muted-foreground mb-1">
-                              <strong className="font-medium text-foreground/80">{t('referenciasPage.authorInstitutionLabel')}</strong> {item.author}
+                              <strong className="font-medium text-foreground/80">
+                                <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('referenciasPage.authorInstitutionLabel', t) }} />
+                              </strong> <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(item.authorKey, t) }} />
                               {item.year && (
-                                <span className="ml-2 text-xs">({t('referenciasPage.publishedInLabel')} {item.year})</span>
+                                <span className="ml-2 text-xs">(<span dangerouslySetInnerHTML={{ __html: getFormattedHtml('referenciasPage.publishedInLabel', t) }} /> {item.year})</span>
                               )}
                             </p>
                             <p className="text-sm text-muted-foreground leading-relaxed" dangerouslySetInnerHTML={{ __html: getFormattedHtml(item.summaryKey, t) }}/>
@@ -155,7 +163,9 @@ export default function ReferenciasClientContent() {
                     </ul>
                   ) : (
                      <AnimatedScrollWrapper>
-                        <p className="text-muted-foreground">{t('referenciasPage.noReferencesInCategory')}</p>
+                        <p className="text-muted-foreground">
+                          <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('referenciasPage.noReferencesInCategory', t) }} />
+                        </p>
                     </AnimatedScrollWrapper>
                   )}
                 </CardContent>
@@ -165,7 +175,9 @@ export default function ReferenciasClientContent() {
         </div>
       ) : (
         <AnimatedScrollWrapper>
-            <p className="text-muted-foreground text-center py-10">{t('referenciasPage.noCategories')}</p>
+            <p className="text-muted-foreground text-center py-10">
+              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('referenciasPage.noCategories', t) }} />
+            </p>
         </AnimatedScrollWrapper>
       )}
 
@@ -174,7 +186,7 @@ export default function ReferenciasClientContent() {
         <AnimatedScrollWrapper className="mt-16 p-6 bg-secondary dark:bg-card rounded-lg text-center shadow-md" delay={(detailedReferenceCategories.length || 0) * 0.1}>
             <div className="max-w-3xl mx-auto">
               <h3 className="text-xl font-bold mb-3 text-foreground flex items-center justify-center">
-                  <NotaIcon size={24} className="mr-3 text-primary"/> {t(notaTitleKey)}
+                  <NotaIcon size={24} className="mr-3 text-primary"/> <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(notaTitleKey, t) }}/>
               </h3>
               <blockquote className="text-muted-foreground leading-relaxed">
                 <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(notaParagraphKey, t) }}/>

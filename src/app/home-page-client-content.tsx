@@ -28,7 +28,7 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
 
   // DEBUGGING for the specific key from user example
   if (textKey === 'homePage.hero.subtitle') {
-    console.log("[DEBUG] homePage.hero.subtitle - rawText from t():", JSON.stringify(rawText));
+    // console.log("[DEBUG] homePage.hero.subtitle - rawText from t():", JSON.stringify(rawText));
   }
 
   if (typeof rawText === 'string') {
@@ -39,7 +39,7 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
 
     // DEBUGGING for the specific key from user example
     if (textKey === 'homePage.hero.subtitle') {
-      console.log("[DEBUG] homePage.hero.subtitle - processedText:", JSON.stringify(processedText));
+      // console.log("[DEBUG] homePage.hero.subtitle - processedText:", JSON.stringify(processedText));
     }
     return processedText;
   }
@@ -114,7 +114,7 @@ export default function HomePageClientContent() {
     const mainFeatures = featureConfigs;
     return [
       ...mainFeatures.map(feature => ({
-        title: t(feature.titleKey),
+        titleKey: feature.titleKey,
         icon: feature.icon,
         descriptionKey: feature.descriptionKey
       })),
@@ -160,7 +160,7 @@ export default function HomePageClientContent() {
                 {React.cloneElement(tourSections[currentHighlightIndex].icon, { className: "w-16 h-16 sm:w-20 sm:h-20" })}
               </div>
               <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground">
-                {tourSections[currentHighlightIndex].title}
+                <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(tourSections[currentHighlightIndex].titleKey, t) }} />
               </h3>
                <p className="text-md sm:text-lg text-muted-foreground mt-4 leading-relaxed"
                   dangerouslySetInnerHTML={{ __html: getFormattedHtml(tourSections[currentHighlightIndex].descriptionKey, t) }}
@@ -176,7 +176,9 @@ export default function HomePageClientContent() {
             transition={{ duration: 0.5 }}
             className="text-center"
           >
-            <p className="text-xl sm:text-2xl text-muted-foreground">{t('homePage.tour.returningToHome')}</p>
+            <p className="text-xl sm:text-2xl text-muted-foreground">
+              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('homePage.tour.returningToHome', t) }} />
+            </p>
           </motion.div>
         )}
       </div>
@@ -188,7 +190,7 @@ export default function HomePageClientContent() {
       <SectionContainer className="pt-16 pb-10 md:pt-24 md:pb-16 text-center bg-card dark:bg-background">
         <AnimatedScrollWrapper animation="translate-y-up">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl text-foreground">
-            {t('homePage.hero.title')}
+            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('homePage.hero.title', t) }} />
           </h1>
         </AnimatedScrollWrapper>
         <AnimatedScrollWrapper animation="translate-y-up" delay={0.1}>
@@ -198,7 +200,7 @@ export default function HomePageClientContent() {
         </AnimatedScrollWrapper>
         <AnimatedScrollWrapper animation="fade-in" delay={0.2}>
           <Button size="lg" className="mt-10 hover-scale-103" onClick={handleStartTour}>
-            {t('homePage.hero.ctaButton')} <ArrowRight className="ml-2 h-5 w-5" />
+            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('homePage.hero.ctaButton', t) }} /> <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
         </AnimatedScrollWrapper>
       </SectionContainer>
@@ -206,7 +208,7 @@ export default function HomePageClientContent() {
       <SectionContainer>
         <AnimatedScrollWrapper animation="translate-y-up">
           <h2 className="text-3xl font-bold tracking-tight text-center text-foreground sm:text-4xl mb-16">
-            {t('homePage.sectionsTitle')}
+            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('homePage.sectionsTitle', t) }} />
           </h2>
         </AnimatedScrollWrapper>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -222,7 +224,9 @@ export default function HomePageClientContent() {
                 )}>
                 <CardHeader className="items-center text-center p-6">
                   {React.cloneElement(feature.icon, { className: "w-12 h-12 mb-4 text-primary group-hover:scale-105 transition-transform"})}
-                  <CardTitle className="text-2xl mt-2 group-hover:text-primary transition-colors">{t(feature.titleKey)}</CardTitle>
+                  <CardTitle className="text-2xl mt-2 group-hover:text-primary transition-colors">
+                    <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(feature.titleKey, t) }} />
+                  </CardTitle>
                 </CardHeader>
                 <CardContent className="flex-grow text-center p-6 pt-0">
                   <CardDescription className="leading-relaxed text-base">
@@ -232,7 +236,7 @@ export default function HomePageClientContent() {
                 <div className="p-6 pt-0">
                   <Button asChild variant="outline" className="w-full hover-scale-103 border-primary text-primary hover:bg-primary hover:text-primary-foreground">
                     <DelayedLink href={feature.href}>
-                      {t('homePage.featureButton')} <ArrowRight className="ml-2 h-4 w-4" />
+                      <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('homePage.featureButton', t) }} /> <ArrowRight className="ml-2 h-4 w-4" />
                     </DelayedLink>
                   </Button>
                 </div>
@@ -246,7 +250,7 @@ export default function HomePageClientContent() {
          <AnimatedScrollWrapper animation="fade-in">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl flex items-center justify-center">
-             <HandHeart className="w-10 h-10 mr-3 text-primary"/> {t('homePage.commitment.title')}
+             <HandHeart className="w-10 h-10 mr-3 text-primary"/> <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('homePage.commitment.title', t) }} />
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground"
              dangerouslySetInnerHTML={{ __html: getFormattedHtml('homePage.commitment.text', t) }}

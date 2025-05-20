@@ -2,8 +2,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Leaf, ZoomIn, ZoomOut, Menu, Languages, Sun, Moon } from "lucide-react"; // Added Sun, Moon
-import { useTheme } from "next-themes"; // Added useTheme for direct toggle logic
+import { Leaf, ZoomIn, ZoomOut, Menu, Languages, Sun, Moon } from "lucide-react";
+import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -13,6 +13,20 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/language-context"; 
 import { DelayedLink } from "@/components/shared/delayed-link";
+
+// Helper function to safely get and format translated string with markup
+const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any): string => {
+  const rawText = tFunction(textKey);
+  if (typeof rawText === 'string') {
+    return rawText
+      .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
+      .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
+  }
+  // console.warn(`[MainNav] Translation for key '${textKey}' was not a string. Received:`, rawText);
+  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : '';
+};
+
 
 type NavItemConfig = {
   href: string;
@@ -84,38 +98,39 @@ function ZoomController() {
   };
 
   const decreaseZoom = () => {
-    updateZoom(zoomLevel - 1);
+    updateZoom(zoomLevel - 5);
   };
 
   const increaseZoom = () => {
-    updateZoom(zoomLevel + 1);
+    updateZoom(zoomLevel + 5);
   };
 
-  const translatedDecreaseAriaLabel = t('zoomController.decreaseAriaLabel') || "Diminuir zoom";
-  const translatedIncreaseAriaLabel = t('zoomController.increaseAriaLabel') || "Aumentar zoom";
-  const translatedInputAriaLabel = t('zoomController.inputAriaLabel') || "Porcentagem do zoom";
-  const translatedTitle = t('zoomController.title', { zoomLevel: zoomLevel.toString() }) || `Controlador de Zoom: ${zoomLevel}%`;
+  const translatedDecreaseAriaLabel = t('zoomController.decreaseAriaLabel');
+  const translatedIncreaseAriaLabel = t('zoomController.increaseAriaLabel');
+  const translatedInputAriaLabel = t('zoomController.inputAriaLabel');
+  const translatedTitle = t('zoomController.title', { zoomLevel: zoomLevel.toString() });
 
   if (!isClient) {
+    // Simplified placeholder for SSR
     return (
-      <div className="flex flex-col items-center gap-1 w-auto" title={translatedTitle}>
-        <div className="flex items-center gap-1 mt-0.5">
-          <div className="w-16 h-7 px-1 text-center text-xs tabular-nums bg-transparent"/>
-          <span className="text-xs text-muted-foreground">%</span>
+        <div className="flex flex-col items-center gap-1 w-auto">
+            <div className="flex items-center gap-1 mt-0.5">
+                <div className="w-16 h-7 px-1 text-center text-xs tabular-nums bg-transparent"/>
+                <span className="text-xs text-muted-foreground">%</span>
+            </div>
+            <div className="flex items-center gap-2">
+                <div className="h-7 w-7 bg-muted rounded-sm animate-pulse" />
+                <div className="w-[100px] md:w-[110px] h-2 bg-muted rounded-full animate-pulse" />
+                <div className="h-7 w-7 bg-muted rounded-sm animate-pulse" />
+            </div>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="h-7 w-7 bg-muted rounded-sm animate-pulse" />
-          <div className="w-[100px] md:w-[110px] h-2 bg-muted rounded-full animate-pulse" />
-          <div className="h-7 w-7 bg-muted rounded-sm animate-pulse" />
-        </div>
-      </div>
     );
   }
 
   return (
-    <div className="flex flex-col items-center gap-0.5 w-auto" title={translatedTitle}>
-      <div className="flex items-center gap-1">
-        <Button variant="ghost" size="icon" onClick={decreaseZoom} className="h-7 w-7" aria-label={translatedDecreaseAriaLabel}>
+    <div className="flex flex-col items-center gap-0.5 w-auto" title={translatedTitle || `Controlador de Zoom: ${zoomLevel}%`}>
+       <div className="flex items-center gap-1 mb-1">
+        <Button variant="ghost" size="icon" onClick={decreaseZoom} className="h-7 w-7" aria-label={translatedDecreaseAriaLabel || "Diminuir zoom"}>
           <ZoomOut className="h-4 w-4" />
         </Button>
         <Slider
@@ -127,7 +142,7 @@ function ZoomController() {
           onValueChange={handleSliderChange}
           aria-labelledby="zoom-percentage-label"
         />
-        <Button variant="ghost" size="icon" onClick={increaseZoom} className="h-7 w-7" aria-label={translatedIncreaseAriaLabel}>
+        <Button variant="ghost" size="icon" onClick={increaseZoom} className="h-7 w-7" aria-label={translatedIncreaseAriaLabel || "Aumentar zoom"}>
           <ZoomIn className="h-4 w-4" />
         </Button>
       </div>
@@ -142,7 +157,7 @@ function ZoomController() {
           className="w-14 h-7 px-1 text-center text-xs tabular-nums bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
           min="75"
           max="125"
-          aria-label={translatedInputAriaLabel}
+          aria-label={translatedInputAriaLabel || "Porcentagem do zoom"}
         />
         <span className="text-xs text-muted-foreground">%</span>
       </div>
@@ -203,7 +218,7 @@ export default function MainNav() {
       onClick={() => setIsSheetOpen(false)}
       aria-current={pathname === href ? "page" : undefined}
     >
-      {t(labelKey)}
+      <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(labelKey, t) }} />
     </DelayedLink>
   );
 
@@ -212,7 +227,7 @@ export default function MainNav() {
       <div className="container flex h-16 items-center justify-between">
         <DelayedLink href="/" className="flex items-center gap-2 group" onClick={() => setIsSheetOpen(false)}>
           <Leaf className="h-7 w-7 text-primary transition-transform group-hover:rotate-12" />
-          <span className="font-bold text-xl text-foreground">{t('siteTitle')}</span>
+          <span className="font-bold text-xl text-foreground" dangerouslySetInnerHTML={{ __html: getFormattedHtml('siteTitle', t) }} />
         </DelayedLink>
 
         <nav className="hidden md:flex items-center space-x-4 lg:space-x-6">
@@ -235,7 +250,7 @@ export default function MainNav() {
           >
             <Languages className="h-5 w-5" />
           </Button>
-          <ThemeToggleButtonRedesigned /> {/* Use redesigned theme toggle */}
+          <ThemeToggleButtonRedesigned />
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild className="md:hidden">
               <Button variant="ghost" size="icon">
@@ -247,7 +262,7 @@ export default function MainNav() {
               <div className="flex flex-col space-y-4 p-4">
                 <DelayedLink href="/" className="flex items-center gap-2 mb-3" onClick={() => setIsSheetOpen(false)}>
                   <Leaf className="h-7 w-7 text-primary" />
-                  <span className="font-bold text-xl">{t('siteTitle')}</span>
+                  <span className="font-bold text-xl" dangerouslySetInnerHTML={{ __html: getFormattedHtml('siteTitle', t) }} />
                 </DelayedLink>
                 <nav className="flex flex-col space-y-3">
                   {navItemConfigs.map((item) => (
@@ -260,7 +275,7 @@ export default function MainNav() {
                  <div className="pt-4 mt-2 border-t border-border">
                     <Button variant="outline" onClick={toggleLanguageHandler} className="w-full">
                       <Languages className="mr-2 h-5 w-5" />
-                      {t(language === 'pt' ? 'navigation.changeToEnglish' : 'navigation.changeToPortuguese')}
+                      <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(language === 'pt' ? 'navigation.changeToEnglish' : 'navigation.changeToPortuguese', t) }} />
                     </Button>
                   </div>
               </div>

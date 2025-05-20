@@ -26,10 +26,15 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
   }
   const rawText = tFunction(textKey, replacements);
   if (typeof rawText === 'string') {
-    return rawText
-      .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
-      .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
-      .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
+    // Only apply markdown formatting if rawText is not the key itself (i.e., translation was successful)
+    if (rawText !== textKey) {
+      return rawText
+        .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
+        .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
+    }
+    // If rawText is the key itself, return it as is (it shouldn't contain markdown formatting)
+    return rawText;
   }
   // console.warn(`[Footer] Translation for key '${textKey}' was NOT a string. Received:`, rawText, `Type: ${typeof rawText}. Falling back to the key itself.`);
   return textKey; // Fallback to the original key if rawText is not a string
@@ -53,16 +58,24 @@ export default function Footer() {
     if (typeof window !== "undefined") {
       setCurrentUrl(window.location.href);
     }
-    setCurrentYear(new Date().getFullYear().toString());
-    // Site title will be set in a separate effect that depends on t and isClient
   }, []);
 
-  // Separate useEffect for siteTitle to ensure it updates when t changes or after client is confirmed
   useEffect(() => {
     if (isClient) {
-      setSiteTitle(t('siteTitle'));
+      setCurrentYear(new Date().getFullYear().toString());
     }
-  }, [isClient, t]); 
+  }, [isClient]);
+
+  useEffect(() => {
+    if (isClient) {
+      const translatedSiteTitle = t('siteTitle');
+      if (translatedSiteTitle && translatedSiteTitle !== 'siteTitle') {
+        setSiteTitle(translatedSiteTitle);
+      } else {
+        setSiteTitle("Corpo em Disputa"); // Default/fallback site title
+      }
+    }
+  }, [isClient, t, language]); 
   
   const handleCopyLink = async () => {
     if (!currentUrl) return;
@@ -86,8 +99,8 @@ export default function Footer() {
     if (!currentUrl || !isClient) return;
 
     const shareData = {
-      title: document.title, // document.title will reflect server-set metadata initially
-      text: t('footer.shareTextPlaceholder'),
+      title: document.title, 
+      text: t('footer.shareTextPlaceholder'), // This key should exist in your JSON
       url: currentUrl,
     };
 
@@ -137,14 +150,21 @@ export default function Footer() {
                 <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine1', t, { year: currentYear, siteName: siteTitle }) }} />
                 <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine2', t) }} />
               </>
-            ) : null}
+            ) : (
+              <>
+                <p></p> 
+                <p></p>
+              </>
+            )}
           </div>
 
           {/* Center Column */}
           <div className="flex flex-col items-center space-y-2 md:items-center">
             {isClient ? (
               <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.contentUpdated', t) }} />
-            ) : null}
+            ) : (
+              <p></p>
+            )}
             {isClient && (
               <Popover open={isSharePopoverOpen} onOpenChange={setIsSharePopoverOpen}>
                 <PopoverTrigger asChild>
@@ -222,7 +242,12 @@ export default function Footer() {
                   <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.policyLink', t) }} />
                 </DelayedLink>
               </>
-            ) : null}
+            ) : (
+              <>
+                <p></p>
+                <p></p>
+              </>
+            )}
           </div>
         </div>
       </div>

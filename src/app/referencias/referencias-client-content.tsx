@@ -15,20 +15,20 @@ import { cn } from "@/lib/utils";
 
 interface ReferenceItem {
   id: string;
-  title: string;
-  author: string;
-  summaryKey: string; // Key for translation
+  title: string; // This will be populated by t(item.titleKey)
+  author: string; // This will be populated by t(item.authorKey)
+  summaryKey: string; 
   url: string;
-  type: string; 
+  type: string; // This will be populated by t(item.typeKey)
   year?: number;
 }
 
 interface ReferenceCategory {
   id: string;
   iconName: string; 
-  title: string;
-  descriptionKey?: string; // Key for translation
-  items: ReferenceItem[];
+  title: string; // This will be populated by t(cat.titleKey)
+  descriptionKey?: string; 
+  items: ReferenceItem[]; // Items will be translated version
   bgColorClass?: string;
 }
 
@@ -45,7 +45,7 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
       .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
       .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
   }
-  console.warn(`[ReferenciasClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
+  // console.warn(`[ReferenciasClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
   return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : ''; 
 };
 
@@ -57,22 +57,31 @@ export default function ReferenciasClientContent() {
     document.documentElement.lang = language;
   }, [language]);
 
-  const categoriesFromT = t('referenciasPage.categories');
-  const detailedReferenceCategories: ReferenceCategory[] = Array.isArray(categoriesFromT) ? categoriesFromT.map((cat: any, index: number) => ({
-      ...cat,
-      title: t(cat.titleKey || cat.id), // Use titleKey if available, else fallback to id for title itself
+  // Fetch raw categories structure (keys for titles, etc.)
+  const rawCategoriesFromT = t('referenciasPage.categories');
+
+  // Map to translated structure
+  const detailedReferenceCategories: ReferenceCategory[] = Array.isArray(rawCategoriesFromT) ? rawCategoriesFromT.map((cat: any, index: number) => ({
+      id: cat.id,
+      iconName: cat.iconName,
+      title: t(cat.titleKey || cat.id), 
+      descriptionKey: cat.descriptionKey,
       items: Array.isArray(cat.items) ? cat.items.map((item: any) => ({
-        ...item,
-        title: t(item.titleKey || item.id), // Use titleKey if available
+        id: item.id,
+        title: t(item.titleKey || item.id), 
         author: t(item.authorKey || ''),
-        // summaryKey is already in item
+        summaryKey: item.summaryKey,
+        url: item.url,
         type: t(item.typeKey || ''),
+        year: item.year
       })) : [],
       bgColorClass: index % 2 === 0 ? "bg-block-pink dark:bg-block-pink" : "bg-block-blue dark:bg-block-blue"
   })) : [];
   
   const notaTitleKey = 'referenciasPage.nota.title';
   const notaParagraphKey = 'referenciasPage.nota.paragraph';
+
+  const NotaIcon = iconMap["BookOpenCheck"] || BookOpenCheck;
 
   return (
     <SectionContainer>
@@ -158,7 +167,7 @@ export default function ReferenciasClientContent() {
         <AnimatedScrollWrapper className="mt-16 p-6 bg-secondary dark:bg-card rounded-lg text-center shadow-md" delay={(detailedReferenceCategories.length || 0) * 0.1}>
             <div className="max-w-3xl mx-auto">
               <h3 className="text-xl font-bold mb-3 text-foreground flex items-center justify-center">
-                  {iconMap["BookOpenCheck"] || <BookOpenCheck size={24} className="mr-3 text-primary"/>} {t(notaTitleKey)}
+                  <NotaIcon size={24} className="mr-3 text-primary"/> {t(notaTitleKey)}
               </h3>
               <blockquote className="text-muted-foreground leading-relaxed">
                 <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(notaParagraphKey, t) }}/>

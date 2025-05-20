@@ -1,8 +1,9 @@
 import { cn } from "@/lib/utils";
 import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
+import type { ReactNode } from 'react';
 
 interface PageHeaderProps {
-  title: string;
+  title: ReactNode; // Alterado de string para ReactNode
   subtitle?: string;
   className?: string;
 }

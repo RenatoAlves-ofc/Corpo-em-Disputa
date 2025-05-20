@@ -4,16 +4,16 @@
 import { SectionContainer } from "@/components/shared/section-container";
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookOpenText, Info, CheckCircle } from "lucide-react"; 
+import { BookOpenText, Info, CheckCircle } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
 import { useLanguage } from "@/contexts/language-context";
 import { useEffect } from "react";
-import { cn } from "@/lib/utils"; 
+import { cn } from "@/lib/utils";
 
 interface GlossaryTerm {
   id: string;
-  name: string; // This will be directly from t(term.nameKey)
+  nameKey: string;      // Key for translation of term name
   definitionKey: string; // Key for translation of definition
   bgColorClass?: string;
 }
@@ -28,7 +28,7 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
       .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
   }
   console.warn(`[GlossarioClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
-  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : ''; 
+  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : '';
 };
 
 
@@ -39,11 +39,11 @@ export default function GlossarioClientContent() {
     document.documentElement.lang = language;
   }, [language]);
 
-  const termsFromT = t('glossarioPage.terms');
-  const glossaryTerms: GlossaryTerm[] = (Array.isArray(termsFromT) ? termsFromT : []).map((term: any, index: number) => ({
+  const termsFromT = Array.isArray(t('glossarioPage.terms')) ? t('glossarioPage.terms') : [];
+  const glossaryTerms: GlossaryTerm[] = termsFromT.map((term: any, index: number) => ({
     id: term.id,
-    name: t(term.nameKey || `glossarioPage.termNames.${term.id}`), // Use nameKey if available, else construct
-    definitionKey: term.definitionKey || `glossarioPage.termDefinitions.${term.id}`, // Use definitionKey, else construct
+    nameKey: term.nameKey, // Pass the key
+    definitionKey: term.definitionKey, // Pass the key
     bgColorClass: index % 2 === 0 ? "bg-block-pink dark:bg-block-pink" : "bg-block-blue dark:bg-block-blue"
   }));
 
@@ -85,7 +85,7 @@ export default function GlossarioClientContent() {
                   )}>
                   <CardHeader className="p-6">
                     <CardTitle className="text-xl font-bold text-primary flex items-center">
-                        <CheckCircle size={20} className="mr-2.5 text-green-600 dark:text-green-500 shrink-0" /> {item.name}
+                        <CheckCircle size={20} className="mr-2.5 text-green-600 dark:text-green-500 shrink-0" /> {t(item.nameKey)}
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="flex-grow p-6 pt-0">
@@ -97,7 +97,7 @@ export default function GlossarioClientContent() {
           </div>
         </>
       ) : (
-        !t(pageAlertTitleKey) && ( 
+        !t(pageAlertTitleKey) && (
           <AnimatedScrollWrapper>
             <p className="text-muted-foreground text-center py-10">
               {t('glossarioPage.noTerms')}
@@ -108,5 +108,3 @@ export default function GlossarioClientContent() {
     </SectionContainer>
   );
 }
-
-    

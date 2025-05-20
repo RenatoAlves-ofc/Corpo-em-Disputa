@@ -17,7 +17,7 @@ interface SampleArticle {
   sourceKey: string;
   year: number;
   link: string;
-  content: string; 
+  content: string;
   aiHint: string;
 }
 
@@ -69,8 +69,8 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
       .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
       .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
   }
-  // console.warn(`[DadosReaisClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
-  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : ''; 
+  console.warn(`[DadosReaisClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
+  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : '';
 };
 
 export default function DadosReaisClientContent() {
@@ -126,5 +126,3 @@ export default function DadosReaisClientContent() {
     </SectionContainer>
   );
 }
-
-    

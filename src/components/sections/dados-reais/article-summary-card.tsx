@@ -49,14 +49,15 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
   const { toast } = useToast();
 
   useEffect(() => {
-    if (summary && language) { 
+    // If a summary exists and the language changes, re-summarize
+    if (summary && language) {
       setIsLoading(true);
       setError(null);
       startTransition(async () => {
         try {
           const input: SummarizeArticleInput = {
             articleContent: article.content,
-            language: language, 
+            language: language,
           };
           const result = await summarizeArticle(input);
           setSummary(result.summary);
@@ -67,7 +68,7 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
         } catch (e) {
           console.error("Error re-summarizing article:", e);
           setError(t('dadosReais.articleCard.summaryError'));
-          setSummary(null); 
+          setSummary(null); // Clear previous summary on error
            toast({
             title: t('dadosReais.articleCard.toastSummaryErrorTitle'),
             description: t('dadosReais.articleCard.toastSummaryErrorDescription'),
@@ -77,15 +78,15 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
           setIsLoading(false);
         }
       });
-    } else if (language && error && !summary) { 
+    } else if (language && error && !summary) { // If language changes and there was an error but no summary, clear error
       setError(null);
     }
-  }, [language, article.content, summary, t, toast, error]); 
+  }, [language, article.content]); // Removed summary and toast from dependencies to avoid loops, t can also cause loops if not stable
 
   const handleSummarize = () => {
     setIsLoading(true);
     setError(null);
-    setSummary(null); 
+    setSummary(null);
     startTransition(async () => {
       try {
         const input: SummarizeArticleInput = {
@@ -135,13 +136,13 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
         </CardDescription>
       </CardHeader>
       <CardContent className="flex-grow p-6 pt-0">
-        {(isLoading || isPending) && !summary && ( 
+        {(isLoading || isPending) && !summary && (
           <div className="flex items-center justify-center p-4">
             <Loader2 className="h-8 w-8 animate-spin text-primary" />
             <p className="ml-2 text-muted-foreground">{t('dadosReais.articleCard.loadingSummary')}</p>
           </div>
         )}
-        {summary && !(isLoading || isPending) && ( 
+        {summary && !(isLoading || isPending) && (
           <div className="mt-4 p-4 bg-secondary dark:bg-muted/50 rounded-md shadow">
             <h4 className="font-semibold text-md mb-1 text-primary flex items-center">
               <Sparkles size={18} className="mr-2" /> <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.articleCard.summaryAITitle', t)}} />
@@ -149,10 +150,10 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
             <p className="text-sm text-foreground leading-relaxed">{summary}</p>
           </div>
         )}
-         {(isLoading || isPending) && summary && ( 
+         {(isLoading || isPending) && summary && (
           <div className="mt-4 p-4 bg-secondary dark:bg-muted/50 rounded-md opacity-70 shadow">
             <h4 className="font-semibold text-md mb-1 text-primary flex items-center">
-              <Sparkles size={18} className="mr-2" /> 
+              <Sparkles size={18} className="mr-2" />
               <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.articleCard.summaryAITitle', t)}} />
                ({t('dadosReais.articleCard.updatingSummary')})
             </h4>
@@ -192,5 +193,3 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
     </Card>
   );
 }
-
-    

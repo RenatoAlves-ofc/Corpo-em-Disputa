@@ -7,28 +7,28 @@ import { SectionContainer } from "@/components/shared/section-container";
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink, Pill, Tv, Brain, Scale, BarChart3, MessageSquareText, BookOpenCheck, Building, FileText, Users, ShieldAlert, CheckCircle, Library } from "lucide-react"; 
+import { ExternalLink, Pill, Tv, Brain, Scale, BarChart3, MessageSquareText, BookOpenCheck, Building, FileText, Users, ShieldAlert, CheckCircle, Library } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
 import { useLanguage } from "@/contexts/language-context";
-import { cn } from "@/lib/utils"; 
+import { cn } from "@/lib/utils";
 
 interface ReferenceItem {
   id: string;
-  title: string; 
-  author: string; 
-  summaryKey: string; 
+  title: string;
+  author: string;
+  summaryKey: string;
   url: string;
-  type: string; 
+  type: string;
   year?: number;
 }
 
 interface ReferenceCategory {
   id: string;
-  iconName: string; 
-  title: string; 
-  descriptionKey?: string; 
-  items: ReferenceItem[]; 
+  iconName: string;
+  title: string;
+  descriptionKey?: string;
+  items: ReferenceItem[];
   bgColorClass?: string;
 }
 
@@ -45,8 +45,8 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
       .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
       .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
   }
-  // console.warn(`[ReferenciasClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
-  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : ''; 
+  console.warn(`[ReferenciasClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
+  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : '';
 };
 
 
@@ -57,20 +57,20 @@ export default function ReferenciasClientContent() {
     document.documentElement.lang = language;
   }, [language]);
 
-  const rawCategoriesFromT: any[] = t('referenciasPage.categories') || [];
+  const rawCategoriesFromT: any[] = Array.isArray(t('referenciasPage.categories')) ? t('referenciasPage.categories') : [];
   const iconMapTranslations: Record<string, string> = t('referenciasPage.iconMap') || {};
 
-  const detailedReferenceCategories: ReferenceCategory[] = Array.isArray(rawCategoriesFromT) ? rawCategoriesFromT.map((cat: any, index: number) => {
-    const categoryId = cat.id || `category-${index}`; // Fallback id
-    const itemsArray = t(`referenciasPage.categories.${categoryId}.items`);
+  const detailedReferenceCategories: ReferenceCategory[] = rawCategoriesFromT.map((cat: any, index: number) => {
+    const categoryId = cat.id || `category-${index}`;
+    const itemsArray = Array.isArray(t(`referenciasPage.categories.${categoryId}.items`)) ? t(`referenciasPage.categories.${categoryId}.items`) : [];
 
     return {
       id: categoryId,
       iconName: t(`referenciasPage.categories.${categoryId}.iconName`) || iconMapTranslations[categoryId] || "BookOpenCheck",
       title: t(cat.titleKey || `referenciasPage.categories.${categoryId}.title`),
       descriptionKey: cat.descriptionKey || `referenciasPage.categories.${categoryId}.description`,
-      items: Array.isArray(itemsArray) ? itemsArray.map((item: any, itemIndex: number) => {
-        const itemId = item.id || `item-${itemIndex}`; // Fallback id
+      items: itemsArray.map((item: any, itemIndex: number) => {
+        const itemId = item.id || `item-${itemIndex}`;
         return {
           id: itemId,
           title: t(item.titleKey || `referenciasPage.categories.${categoryId}.items.${itemId}.title`),
@@ -80,11 +80,11 @@ export default function ReferenciasClientContent() {
           type: t(item.typeKey || `referenciasPage.categories.${categoryId}.items.${itemId}.type`),
           year: item.year
         };
-      }) : [],
+      }),
       bgColorClass: index % 2 === 0 ? "bg-block-pink dark:bg-block-pink" : "bg-block-blue dark:bg-block-blue"
     };
-  }) : [];
-  
+  });
+
   const notaTitleKey = 'referenciasPage.nota.title';
   const notaParagraphKey = 'referenciasPage.nota.paragraph';
 
@@ -185,6 +185,3 @@ export default function ReferenciasClientContent() {
     </SectionContainer>
   );
 }
-
-
-    

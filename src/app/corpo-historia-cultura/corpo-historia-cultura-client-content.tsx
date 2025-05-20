@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
 import { useLanguage } from "@/contexts/language-context";
-import { cn } from "@/lib/utils"; 
+import { cn } from "@/lib/utils";
 import {
   Scale,
   Shield,
@@ -20,14 +20,14 @@ import {
   Dumbbell,
   Smartphone,
   Brain,
-  Landmark, 
+  Landmark,
   Info,
-  Hourglass, 
-  Castle, 
-  Paintbrush, 
-  Factory, 
-  Tv, 
-  Users, 
+  Hourglass,
+  Castle,
+  Paintbrush,
+  Factory,
+  Tv,
+  Users,
   Bot,
   BookOpen
 } from "lucide-react";
@@ -35,8 +35,8 @@ import type { LucideIcon } from "lucide-react";
 
 interface CulturalPoint {
   id: string;
-  titleKey: string; // Key for translation
-  descriptionKey: string; // Key for translation
+  titleKey: string;
+  descriptionKey: string;
   lucideIconName: string;
 }
 
@@ -55,7 +55,7 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
       .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
   }
   console.warn(`[CorpoHistoriaCulturaClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
-  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : ''; 
+  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : '';
 };
 
 
@@ -66,14 +66,14 @@ export default function CorpoHistoriaCulturaClientContent() {
     document.documentElement.lang = language;
   }, [language]);
 
-  const pointsFromT = t('corpoHistoriaCulturaPage.points');
-  const culturalPoints: CulturalPoint[] = (Array.isArray(pointsFromT) ? pointsFromT : []).map((point: any) => ({
+  const pointsFromT = Array.isArray(t('corpoHistoriaCulturaPage.points')) ? t('corpoHistoriaCulturaPage.points') : [];
+  const culturalPoints: CulturalPoint[] = pointsFromT.map((point: any) => ({
     id: point.id,
     titleKey: point.titleKey,
     descriptionKey: point.descriptionKey,
-    lucideIconName: point.lucideIconName || "Landmark", 
+    lucideIconName: point.lucideIconName || "Landmark",
   }));
-  
+
   const pageAlertTitleKey = 'corpoHistoriaCulturaPage.alert.title';
   const pageAlertDescriptionKey = 'corpoHistoriaCulturaPage.alert.description';
   const itemDisclaimerKey = 'corpoHistoriaCulturaPage.itemDisclaimer';
@@ -83,7 +83,7 @@ export default function CorpoHistoriaCulturaClientContent() {
     <SectionContainer>
       <PageHeader
         title={<><BookOpen className="inline-block h-10 w-10 mr-3 text-primary" /> {t('corpoHistoriaCulturaPage.page.title')} ✨</>}
-        subtitle={t('corpoHistoriaCulturaPage.page.subtitle')}
+        subtitle={<span dangerouslySetInnerHTML={{ __html: getFormattedHtml('corpoHistoriaCulturaPage.page.subtitle', t) }} />}
       />
       {t(pageAlertTitleKey) && (
          <AnimatedScrollWrapper>
@@ -101,26 +101,26 @@ export default function CorpoHistoriaCulturaClientContent() {
         <>
           <AnimatedScrollWrapper>
             <h2 className="text-2xl font-bold mb-12 text-foreground flex items-center justify-center">
-              {React.createElement(iconMap.Landmark || BookOpen, { className: "w-8 h-8 mr-3 text-primary" })} 
+              {React.createElement(iconMap.Landmark || BookOpen, { className: "w-8 h-8 mr-3 text-primary" })}
               {t('corpoHistoriaCulturaPage.pointSectionTitle')}
             </h2>
           </AnimatedScrollWrapper>
-          
+
           <div className="relative py-8">
-            <div 
-              className="absolute top-0 bottom-0 left-1/2 w-1 bg-primary/30 rounded-full -translate-x-1/2" 
+            <div
+              className="absolute top-0 bottom-0 left-1/2 w-1 bg-primary/30 rounded-full -translate-x-1/2"
               aria-hidden="true"
             ></div>
 
             {culturalPoints.map((point, index) => {
               const IconComponent = iconMap[point.lucideIconName] || iconMap.Landmark || BookOpen;
-              const isContentOnTheLeft = index % 2 === 0; 
+              const isContentOnTheLeft = index % 2 === 0;
 
               return (
                 <AnimatedScrollWrapper key={point.id} delay={index * 0.15} className="mb-10 md:mb-12">
                   <div className={cn(
                     "relative flex items-start group",
-                    isContentOnTheLeft ? "flex-row-reverse" : "flex-row" 
+                    isContentOnTheLeft ? "flex-row-reverse" : "flex-row"
                   )}>
                     <div className={cn(
                       "w-[calc(50%-2.5rem)] sm:w-[calc(50%-3rem)] md:w-[calc(50%-4rem)]",
@@ -137,7 +137,7 @@ export default function CorpoHistoriaCulturaClientContent() {
                             <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(point.descriptionKey, t) }} />
                           </CardDescription>
                            <p className="mt-4 text-xs italic text-muted-foreground/80">
-                              <Info size={14} className="inline-block mr-1" /> 
+                              <Info size={14} className="inline-block mr-1" />
                               <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(itemDisclaimerKey, t) }} />
                           </p>
                         </CardContent>

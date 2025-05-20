@@ -42,7 +42,7 @@ const topicConfigs: TopicConfig[] = [
     aiHint: "person stressed phone",
     bgColorClass: "bg-block-pink dark:bg-block-pink"
   },
-   { 
+   {
     id: "mediaLiteracy",
     icon: <MessageCircleQuestion className="w-10 h-10 text-primary" />,
     imageSrc: "https://placehold.co/600x400.png",
@@ -61,7 +61,7 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
       .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
   }
   console.warn(`[MidiaEsteticaClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
-  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : ''; 
+  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : '';
 };
 
 export default function MidiaEsteticaClientContent() {
@@ -74,7 +74,7 @@ export default function MidiaEsteticaClientContent() {
   const translatedTopics = topicConfigs.map(topic => ({
     ...topic,
     title: t(`midiaEsteticaPage.topics.${topic.id}.title`),
-    contentKey: `midiaEsteticaPage.topics.${topic.id}.content`, 
+    contentKey: `midiaEsteticaPage.topics.${topic.id}.content`,
   }));
 
   return (
@@ -94,7 +94,7 @@ export default function MidiaEsteticaClientContent() {
               <div className="relative w-full h-56 md:h-64">
                 <Image
                   src={topic.imageSrc}
-                  alt={topic.title} 
+                  alt={topic.title}
                   fill
                   objectFit="cover"
                   className="group-hover-scale-102 transition-transform"
@@ -106,9 +106,9 @@ export default function MidiaEsteticaClientContent() {
                 <CardTitle className="text-2xl font-bold">{topic.title}</CardTitle>
               </CardHeader>
               <CardContent className="p-6 pt-0 flex-grow">
-                <p 
+                <p
                   className="text-muted-foreground leading-relaxed"
-                  dangerouslySetInnerHTML={{ __html: getFormattedHtml(topic.contentKey, t) }} 
+                  dangerouslySetInnerHTML={{ __html: getFormattedHtml(topic.contentKey, t) }}
                 />
               </CardContent>
             </Card>
@@ -119,13 +119,13 @@ export default function MidiaEsteticaClientContent() {
       <AnimatedScrollWrapper className="mt-16 p-6 bg-secondary dark:bg-card rounded-lg shadow-md" delay={topicConfigs.length * 0.15}>
         <CardHeader className="p-0 pb-4">
           <CardTitle className="text-2xl text-center font-bold flex items-center justify-center">
-            <Quote className="w-7 h-7 mr-3 text-primary transform -scale-x-100" /> 
+            <Quote className="w-7 h-7 mr-3 text-primary transform -scale-x-100" />
             {t('midiaEsteticaPage.reflection.title')}
-            <Quote className="w-7 h-7 ml-3 text-primary" /> 
+            <Quote className="w-7 h-7 ml-3 text-primary" />
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0">
-          <blockquote 
+          <blockquote
              className="text-center max-w-3xl mx-auto text-lg leading-relaxed"
              dangerouslySetInnerHTML={{ __html: getFormattedHtml('midiaEsteticaPage.reflection.paragraph', t) }}
            />
@@ -139,6 +139,3 @@ export default function MidiaEsteticaClientContent() {
     </SectionContainer>
   );
 }
-
-
-    

@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 interface MedicationDisplayData {
   id: string;
   name: string;
-  description: string;
+  descriptionKey: string; // Changed from description to descriptionKey
   topics: { titleKey: string; itemsKey: string; icon: JSX.Element }[];
   originalImageSrc: string;
   aiHint: string;
@@ -23,27 +23,27 @@ interface MedicationDisplayData {
 }
 
 const medicationsBaseDetails = [
-  { 
-    id: "semaglutida", 
-    aiHint: "modern medicine vial", 
+  {
+    id: "semaglutida",
+    aiHint: "modern medicine vial",
     placeholderImage: "https://placehold.co/600x400.png",
     bgColorClass: "bg-block-pink dark:bg-block-pink"
   },
-  { 
-    id: "liraglutida", 
-    aiHint: "sleek injection pen", 
+  {
+    id: "liraglutida",
+    aiHint: "sleek injection pen",
     placeholderImage: "https://placehold.co/600x400.png",
     bgColorClass: "bg-block-blue dark:bg-block-blue"
   },
-  { 
-    id: "sibutramina", 
-    aiHint: "pharmaceutical pills bottle", 
+  {
+    id: "sibutramina",
+    aiHint: "pharmaceutical pills bottle",
     placeholderImage: "https://placehold.co/600x400.png",
     bgColorClass: "bg-block-pink dark:bg-block-pink"
   },
-  { 
+  {
     id: "anfepramona",
-    aiHint: "assorted medical capsules", 
+    aiHint: "assorted medical capsules",
     placeholderImage: "https://placehold.co/600x400.png",
     bgColorClass: "bg-block-blue dark:bg-block-blue"
   },
@@ -59,7 +59,7 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
       .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
   }
   console.warn(`[MedicamentosClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
-  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : ''; 
+  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : '';
 };
 
 const getFormattedListHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any): string[] => {
@@ -72,7 +72,7 @@ const getFormattedListHtml = (textKey: string, tFunction: (key: string, replacem
           .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
           .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
       }
-      return ''; // Fallback for non-string items in array
+      return '';
     });
   }
   console.warn(`[MedicamentosClientContent] Translation for list key '${textKey}' was not an array. Received:`, rawItems);
@@ -91,22 +91,22 @@ export default function MedicamentosClientContent() {
   useEffect(() => {
     const initialData = medicationsBaseDetails.map(medBase => {
       const name = t(`medicamentosPage.medications.${medBase.id}.name`);
-      const description = t(`medicamentosPage.medications.${medBase.id}.description`); // This is a key for a string
-      
+      const descriptionKey = `medicamentosPage.medications.${medBase.id}.description`; // Store the key
+
       const topics = [
-        { 
-          titleKey: 'medicamentosPage.medicationCard.substancesTitle', 
-          itemsKey: `medicamentosPage.medications.${medBase.id}.substances`, // This is a key for an array of strings
+        {
+          titleKey: 'medicamentosPage.medicationCard.substancesTitle',
+          itemsKey: `medicamentosPage.medications.${medBase.id}.substances`,
           icon: <FlaskConical className="w-5 h-5 mr-2 text-primary" />
         },
-        { 
-          titleKey: 'medicamentosPage.medicationCard.effectsTitle', 
-          itemsKey: `medicamentosPage.medications.${medBase.id}.effects`, // Key for array
+        {
+          titleKey: 'medicamentosPage.medicationCard.effectsTitle',
+          itemsKey: `medicamentosPage.medications.${medBase.id}.effects`,
           icon: <Thermometer className="w-5 h-5 mr-2 text-destructive" />
         },
-        { 
-          titleKey: 'medicamentosPage.medicationCard.regulationsTitle', 
-          itemsKey: `medicamentosPage.medications.${medBase.id}.regulations`, // Key for array
+        {
+          titleKey: 'medicamentosPage.medicationCard.regulationsTitle',
+          itemsKey: `medicamentosPage.medications.${medBase.id}.regulations`,
           icon: <ShieldCheck className="w-5 h-5 mr-2 text-green-600 dark:text-green-400" />
         },
       ];
@@ -114,7 +114,7 @@ export default function MedicamentosClientContent() {
       return {
         id: medBase.id,
         name,
-        description, // This will be used by getFormattedHtml
+        descriptionKey, // Use the key here
         topics,
         originalImageSrc: medBase.placeholderImage,
         aiHint: medBase.aiHint,
@@ -128,7 +128,7 @@ export default function MedicamentosClientContent() {
     <SectionContainer>
       <PageHeader
         title={<><FlaskConical className="inline-block h-10 w-10 mr-3 text-primary" /> {t('medicamentosPage.page.title')} 🧪</>}
-        subtitle={t('medicamentosPage.page.subtitle')}
+        subtitle={<span dangerouslySetInnerHTML={{ __html: getFormattedHtml('medicamentosPage.page.subtitle', t) }} />}
       />
 
       <div className="grid md:grid-cols-2 gap-8">
@@ -151,15 +151,13 @@ export default function MedicamentosClientContent() {
                 </div>
                 <CardTitle className="text-2xl font-bold">{med.name}</CardTitle>
                 <CardDescription className="mt-1 leading-relaxed">
-                    <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(med.description, t) }} />
+                    <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(med.descriptionKey, t) }} />
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex-grow p-6 pt-0">
                 {med.topics.map(topic => {
-                  // For itemsKey, we expect an array of strings from t()
-                  const itemsArray = t(topic.itemsKey); 
+                  const itemsArray = t(topic.itemsKey);
                   const regulationsArray = Array.isArray(itemsArray) ? itemsArray.map(item => typeof item === 'string' ? item : '') : [];
-
 
                   if (regulationsArray.length === 0 && topic.titleKey !== 'medicamentosPage.medicationCard.regulationsTitle') return null;
 
@@ -167,7 +165,7 @@ export default function MedicamentosClientContent() {
                     <div key={topic.titleKey} className="mt-4">
                       <h3 className={cn(
                         "font-semibold text-lg mb-2 flex items-center",
-                        topic.titleKey.includes('effects') ? 'text-destructive' : 
+                        topic.titleKey.includes('effects') ? 'text-destructive' :
                         topic.titleKey.includes('regulations') ? 'text-green-600 dark:text-green-400' : 'text-primary'
                       )}>
                         {topic.icon} {t(topic.titleKey)}
@@ -176,8 +174,8 @@ export default function MedicamentosClientContent() {
                         <div className="flex flex-wrap gap-2">
                           {regulationsArray.map((reg: string, regIdx: number) => (
                             <Badge key={regIdx} variant={
-                              reg.toLowerCase().includes(t('keywords.banned', {defaultValue: "banid"}).toLowerCase()) || 
-                              reg.toLowerCase().includes(t('keywords.restricted', {defaultValue: "restrit"}).toLowerCase()) ? 
+                              reg.toLowerCase().includes(t('keywords.banned', {defaultValue: "banid"}).toLowerCase()) ||
+                              reg.toLowerCase().includes(t('keywords.restricted', {defaultValue: "restrit"}).toLowerCase()) ?
                               "destructive" : "secondary"
                             }>
                               {reg}
@@ -208,7 +206,7 @@ export default function MedicamentosClientContent() {
           </AnimatedScrollWrapper>
         ))}
       </div>
-      
+
       <AnimatedScrollWrapper className="mt-12 p-6 bg-secondary dark:bg-card rounded-lg shadow-md" delay={medicationData.length * 0.1}>
         <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center">
           <ListChecks className="w-7 h-7 mr-3 text-primary" /> {t('medicamentosPage.importantConsiderations.title')}

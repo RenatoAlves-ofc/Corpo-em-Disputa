@@ -81,7 +81,7 @@ export default function MidiaEsteticaClientContent() {
     <SectionContainer>
       <PageHeader
         title={<><MonitorPlay className="inline-block h-10 w-10 mr-3 text-primary" /> {t('midiaEsteticaPage.page.title')} 📺</>}
-        subtitle={t('midiaEsteticaPage.page.subtitle')}
+        subtitle={<span dangerouslySetInnerHTML={{ __html: getFormattedHtml('midiaEsteticaPage.page.subtitle', t) }} />}
       />
 
       <div className="space-y-12 md:space-y-0 md:grid md:grid-cols-2 md:gap-8 lg:gap-12">
@@ -126,7 +126,7 @@ export default function MidiaEsteticaClientContent() {
         </CardHeader>
         <CardContent className="p-0">
           <blockquote 
-             className="text-center max-w-3xl mx-auto text-lg leading-relaxed" // Added leading-relaxed
+             className="text-center max-w-3xl mx-auto text-lg leading-relaxed"
              dangerouslySetInnerHTML={{ __html: getFormattedHtml('midiaEsteticaPage.reflection.paragraph', t) }}
            />
           <div className="mt-6 text-center">
@@ -139,3 +139,6 @@ export default function MidiaEsteticaClientContent() {
     </SectionContainer>
   );
 }
+
+
+    

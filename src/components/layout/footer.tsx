@@ -18,7 +18,7 @@ import { useLanguage } from "@/contexts/language-context";
 import { DelayedLink } from "@/components/shared/delayed-link";
 import { cn } from "@/lib/utils";
 
-// Helper function to safely get and format translated string with markup
+// Helper function to safely get and format translated string with markup (for non-toast content)
 const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any): string => {
   const rawText = tFunction(textKey);
   if (typeof rawText === 'string') {
@@ -55,14 +55,14 @@ export default function Footer() {
     try {
       await navigator.clipboard.writeText(currentUrl);
       toast({
-        title: getFormattedHtml('footer.toast.linkCopiedTitle', t),
-        description: getFormattedHtml('footer.toast.linkCopiedDescription', t),
+        title: t('footer.toast.linkCopiedTitle'),
+        description: t('footer.toast.linkCopiedDescription'),
       });
     } catch (error) {
       console.error("Erro ao copiar link:", error);
       toast({
-        title: getFormattedHtml('footer.toast.copyErrorTitle', t),
-        description: getFormattedHtml('footer.toast.copyErrorDescription', t),
+        title: t('footer.toast.copyErrorTitle'),
+        description: t('footer.toast.copyErrorDescription'),
         variant: "destructive",
       });
     }
@@ -72,8 +72,8 @@ export default function Footer() {
     if (!currentUrl) return;
 
     const shareData = {
-      title: isClient ? document.title : getFormattedHtml('siteTitle', t), 
-      text: getFormattedHtml('footer.shareTextPlaceholder', t), 
+      title: isClient ? document.title : t('siteTitle'), 
+      text: t('footer.shareTextPlaceholder'), 
       url: currentUrl,
     };
 
@@ -84,23 +84,23 @@ export default function Footer() {
         const err = error as Error;
         if (err.name === 'AbortError') {
           toast({
-            title: getFormattedHtml('footer.toast.shareCancelledTitle',t),
-            description: getFormattedHtml('footer.toast.shareCancelledDescription',t),
+            title: t('footer.toast.shareCancelledTitle'),
+            description: t('footer.toast.shareCancelledDescription'),
             variant: "default"
           });
         } else if (err.name === 'NotAllowedError') {
           console.warn("Permissão para Web Share API negada. Recorrendo à cópia do link.", err);
           toast({
-            title: getFormattedHtml('footer.toast.shareUnavailableTitle',t),
-            description: getFormattedHtml('footer.toast.shareUnavailableDescription',t),
+            title: t('footer.toast.shareUnavailableTitle'),
+            description: t('footer.toast.shareUnavailableDescription'),
             variant: "default", 
           });
           await handleCopyLink(); 
         } else {
           console.error("Erro inesperado ao usar Web Share API. Recorrendo à cópia do link.", err);
           toast({
-            title: getFormattedHtml('footer.toast.shareErrorTitle',t),
-            description: getFormattedHtml('footer.toast.shareErrorDescription',t),
+            title: t('footer.toast.shareErrorTitle'),
+            description: t('footer.toast.shareErrorDescription'),
             variant: "destructive",
           });
           await handleCopyLink(); 
@@ -111,28 +111,28 @@ export default function Footer() {
     }
   };
   
-  const siteTitle = getFormattedHtml('siteTitle', t);
+  const siteTitle = t('siteTitle');
 
   return (
     <footer className="border-t py-8 bg-background text-muted-foreground">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start text-sm">
           
           {/* Left Column */}
           <div className="text-center md:text-left space-y-1">
-            <p dangerouslySetInnerHTML={{ __html: t('footer.copyrightText', { year: currentYear.toString(), siteName: siteTitle }) }} />
-            <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.allRightsReserved', t) }} />
+             <p dangerouslySetInnerHTML={{ __html: t('footer.copyrightText', { year: currentYear.toString(), siteName: siteTitle }) }} />
+             <p dangerouslySetInnerHTML={{ __html: t('footer.allRightsReserved') }} />
           </div>
 
           {/* Center Column */}
           <div className="flex flex-col items-center space-y-2">
-            <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.contentUpdated2025', t) }} />
+            <p dangerouslySetInnerHTML={{ __html: t('footer.contentUpdated2025') }} />
             {isClient && (
               <Popover open={isSharePopoverOpen} onOpenChange={setIsSharePopoverOpen}>
                 <PopoverTrigger asChild>
                   <Button variant="outline" size="sm" className="hover-scale-103">
                     <Share2 className="mr-2 h-4 w-4" />
-                    <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.shareButton', t) }} />
+                    <span dangerouslySetInnerHTML={{ __html: t('footer.shareButton') }} />
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-2" align="center" sideOffset={5}>
@@ -147,30 +147,30 @@ export default function Footer() {
                       className="justify-start px-2 py-1.5"
                     >
                       <LinkIcon className="mr-2 h-4 w-4" />
-                      <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.shareLinkButton', t) }} />
+                      <span dangerouslySetInnerHTML={{ __html: t('footer.shareLinkButton') }} />
                     </Button>
 
                     <Popover open={isQrCodePopoverOpen} onOpenChange={setIsQrCodePopoverOpen}>
                       <PopoverTrigger asChild>
                          <Button variant="ghost" size="sm" className="justify-start px-2 py-1.5 w-full">
                           <QrCode className="mr-2 h-4 w-4" />
-                          <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.generateQRButton', t) }} />
+                          <span dangerouslySetInnerHTML={{ __html: t('footer.generateQRButton') }} />
                         </Button>
                       </PopoverTrigger>
                       <PopoverContent className="w-auto p-3" align="center" side="left" sideOffset={5}>
                          <div className="flex flex-col items-center gap-2">
                           <p className="text-xs text-muted-foreground">
-                            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.qrScanOrClick', t) }} />
+                            <span dangerouslySetInnerHTML={{ __html: t('footer.qrScanOrClick') }} />
                           </p>
                           {currentUrl ? (
                             <button 
                               onClick={() => { setIsQrDialogOpen(true); setIsQrCodePopoverOpen(false); setIsSharePopoverOpen(false); }} 
                               className="cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring rounded-md overflow-hidden"
-                              aria-label={getFormattedHtml('footer.qrAltExpand', t)}
+                              aria-label={t('footer.qrAltExpand')}
                             >
                               <Image
                                 src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(currentUrl)}&format=png`}
-                                alt={getFormattedHtml('footer.qrAltForPage', t).replace('{{url}}', currentUrl)}
+                                alt={t('footer.qrAltForPage', { url: currentUrl })}
                                 width={150}
                                 height={150}
                                 data-ai-hint="qr code"
@@ -179,7 +179,7 @@ export default function Footer() {
                             </button>
                           ) : (
                             <p className="text-sm p-4">
-                              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.qrGenerating', t) }} />
+                              <span dangerouslySetInnerHTML={{ __html: t('footer.qrGenerating') }} />
                             </p>
                           )}
                         </div>
@@ -195,11 +195,11 @@ export default function Footer() {
           <div className="flex flex-col items-center md:items-end space-y-2">
             <DelayedLink href="/referencias" className="inline-flex items-center text-primary hover:underline hover-scale-103 transition-transform">
               <BookText size={14} className="mr-1.5" />
-              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.sourcesLink', t) }} />
+              <span dangerouslySetInnerHTML={{ __html: t('footer.sourcesLink') }} />
             </DelayedLink>
             <DelayedLink href="/politica-de-uso" className="inline-flex items-center text-muted-foreground hover:text-primary hover:underline hover-scale-103 transition-transform">
               <FileTextIcon size={14} className="mr-1.5" />
-              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.policyLink', t) }} />
+              <span dangerouslySetInnerHTML={{ __html: t('footer.policyLink') }} />
             </DelayedLink>
           </div>
         </div>
@@ -210,16 +210,16 @@ export default function Footer() {
           <DialogContent className="sm:max-w-xs p-4" hideCloseButton={true}>
             <DialogHeader className="mb-2">
               <DialogTitle className="text-center">
-                <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.qrDialogTitle', t) }} />
+                <span dangerouslySetInnerHTML={{ __html: t('footer.qrDialogTitle') }} />
               </DialogTitle>
               <DialogDescription className="text-center">
-                <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.qrDialogDescription', t) }} />
+                <span dangerouslySetInnerHTML={{ __html: t('footer.qrDialogDescription') }} />
               </DialogDescription>
             </DialogHeader>
             <div className="flex justify-center py-2">
                 <Image
                   src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(currentUrl)}&format=png`}
-                  alt={getFormattedHtml('footer.qrAltExpandedForPage', t).replace('{{url}}', currentUrl)}
+                  alt={t('footer.qrAltExpandedForPage', { url: currentUrl })}
                   width={250}
                   height={250}
                   data-ai-hint="qr code"
@@ -232,3 +232,5 @@ export default function Footer() {
     </footer>
   );
 }
+
+    

@@ -15,20 +15,20 @@ import { cn } from "@/lib/utils";
 
 interface ReferenceItem {
   id: string;
-  title: string; // This will be populated by t(item.titleKey)
-  author: string; // This will be populated by t(item.authorKey)
+  title: string; 
+  author: string; 
   summaryKey: string; 
   url: string;
-  type: string; // This will be populated by t(item.typeKey)
+  type: string; 
   year?: number;
 }
 
 interface ReferenceCategory {
   id: string;
   iconName: string; 
-  title: string; // This will be populated by t(cat.titleKey)
+  title: string; 
   descriptionKey?: string; 
-  items: ReferenceItem[]; // Items will be translated version
+  items: ReferenceItem[]; 
   bgColorClass?: string;
 }
 
@@ -57,37 +57,44 @@ export default function ReferenciasClientContent() {
     document.documentElement.lang = language;
   }, [language]);
 
-  // Fetch raw categories structure (keys for titles, etc.)
-  const rawCategoriesFromT = t('referenciasPage.categories');
+  const rawCategoriesFromT: any[] = t('referenciasPage.categories') || [];
+  const iconMapTranslations: Record<string, string> = t('referenciasPage.iconMap') || {};
 
-  // Map to translated structure
-  const detailedReferenceCategories: ReferenceCategory[] = Array.isArray(rawCategoriesFromT) ? rawCategoriesFromT.map((cat: any, index: number) => ({
-      id: cat.id,
-      iconName: cat.iconName,
-      title: t(cat.titleKey || cat.id), 
-      descriptionKey: cat.descriptionKey,
-      items: Array.isArray(cat.items) ? cat.items.map((item: any) => ({
-        id: item.id,
-        title: t(item.titleKey || item.id), 
-        author: t(item.authorKey || ''),
-        summaryKey: item.summaryKey,
-        url: item.url,
-        type: t(item.typeKey || ''),
-        year: item.year
-      })) : [],
+  const detailedReferenceCategories: ReferenceCategory[] = Array.isArray(rawCategoriesFromT) ? rawCategoriesFromT.map((cat: any, index: number) => {
+    const categoryId = cat.id || `category-${index}`; // Fallback id
+    const itemsArray = t(`referenciasPage.categories.${categoryId}.items`);
+
+    return {
+      id: categoryId,
+      iconName: t(`referenciasPage.categories.${categoryId}.iconName`) || iconMapTranslations[categoryId] || "BookOpenCheck",
+      title: t(cat.titleKey || `referenciasPage.categories.${categoryId}.title`),
+      descriptionKey: cat.descriptionKey || `referenciasPage.categories.${categoryId}.description`,
+      items: Array.isArray(itemsArray) ? itemsArray.map((item: any, itemIndex: number) => {
+        const itemId = item.id || `item-${itemIndex}`; // Fallback id
+        return {
+          id: itemId,
+          title: t(item.titleKey || `referenciasPage.categories.${categoryId}.items.${itemId}.title`),
+          author: t(item.authorKey || `referenciasPage.categories.${categoryId}.items.${itemId}.author`),
+          summaryKey: item.summaryKey || `referenciasPage.categories.${categoryId}.items.${itemId}.summary`,
+          url: item.url,
+          type: t(item.typeKey || `referenciasPage.categories.${categoryId}.items.${itemId}.type`),
+          year: item.year
+        };
+      }) : [],
       bgColorClass: index % 2 === 0 ? "bg-block-pink dark:bg-block-pink" : "bg-block-blue dark:bg-block-blue"
-  })) : [];
+    };
+  }) : [];
   
   const notaTitleKey = 'referenciasPage.nota.title';
   const notaParagraphKey = 'referenciasPage.nota.paragraph';
 
-  const NotaIcon = iconMap["BookOpenCheck"] || BookOpenCheck;
+  const NotaIcon = iconMap[t('referenciasPage.iconMap.defaultIcon') as string] || BookOpenCheck;
 
   return (
     <SectionContainer>
       <PageHeader
         title={<><Library className="inline-block h-10 w-10 mr-3 text-primary" /> {t('referenciasPage.page.title')} 📚</>}
-        subtitle={t('referenciasPage.page.subtitle')}
+        subtitle={<span dangerouslySetInnerHTML={{ __html: getFormattedHtml('referenciasPage.page.subtitle', t) }} />}
       />
 
       {detailedReferenceCategories.length > 0 ? (
@@ -127,10 +134,10 @@ export default function ReferenciasClientContent() {
                                 className="group hover-scale-103"
                                 aria-label={t('referenciasPage.accessLinkTitle', { title: item.title })}
                               >
-                                <h4 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
-                                  <CheckCircle size={18} className="mr-2 inline-block text-green-600" />
+                                <h4 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors flex items-center">
+                                  <CheckCircle size={18} className="mr-2 text-green-600 shrink-0" />
                                   {item.title}
-                                  <ExternalLink size={16} className="ml-1.5 inline-block opacity-70 group-hover:opacity-100 transition-opacity" />
+                                  <ExternalLink size={16} className="ml-1.5 inline-block opacity-70 group-hover:opacity-100 transition-opacity shrink-0" />
                                 </h4>
                               </Link>
                               <Badge variant="outline" className="ml-2 shrink-0">{item.type}</Badge>
@@ -178,3 +185,6 @@ export default function ReferenciasClientContent() {
     </SectionContainer>
   );
 }
+
+
+    

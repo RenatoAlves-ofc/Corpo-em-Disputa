@@ -20,15 +20,15 @@ import { cn } from "@/lib/utils";
 
 // Helper function to safely get and format translated string with markup
 const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any, replacements?: Record<string, string>): string => {
-  const rawText = tFunction(textKey, replacements); 
+  const rawText = tFunction(textKey, replacements);
   if (typeof rawText === 'string') {
     return rawText
       .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
       .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
       .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
   }
-  console.warn(`[Footer] Translation for key '${textKey}' was NOT a string. Received:`, rawText, `Type: ${typeof rawText}. Falling back to the key itself.`);
-  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : ''; // Sanitize key if it's not a string
+  // console.warn(`[Footer] Translation for key '${textKey}' was NOT a string. Received:`, rawText, `Type: ${typeof rawText}. Falling back to the key itself.`);
+  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : ''; // Sanitize key
 };
 
 
@@ -48,7 +48,9 @@ export default function Footer() {
     if (typeof window !== "undefined") {
       setCurrentUrl(window.location.href);
     }
-    setCurrentYear(new Date().getFullYear()); // Ensure currentYear is also set client-side
+    // currentYear is fine to be initialized above for SSR, 
+    // but if it caused issues, it could be moved here too.
+    // For now, the diff doesn't point to currentYear directly as the mismatch source.
   }, []);
   
   const handleCopyLink = async () => {
@@ -70,11 +72,11 @@ export default function Footer() {
   };
 
   const handlePrimaryShareAction = async () => {
-    if (!currentUrl || !isClient) return; // Guard against running on server or before client mount
+    if (!currentUrl || !isClient) return;
 
     const shareData = {
-      title: document.title, // document.title is client-side
-      text: t('footer.shareTextPlaceholder'), 
+      title: document.title,
+      text: t('footer.shareTextPlaceholder'),
       url: currentUrl,
     };
 
@@ -112,7 +114,7 @@ export default function Footer() {
     }
   };
   
-  const siteTitle = isClient ? t('siteTitle') : "Corpo em Disputa"; // Fallback for SSR
+  const siteTitle = isClient ? t('siteTitle') : "Corpo em Disputa";
 
   return (
     <footer className="border-t py-8 bg-background text-muted-foreground">
@@ -121,17 +123,17 @@ export default function Footer() {
           
           {/* Left Column */}
           <div className="text-center md:text-left space-y-1">
-             {isClient ? (
-               <>
-                 <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine1', t, { year: currentYear.toString(), siteName: siteTitle }) }} />
-                 <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine2', t) }} />
-               </>
-             ) : (
-               <>
-                 <p>&nbsp;</p>
-                 <p>&nbsp;</p>
-               </>
-             )}
+            {isClient ? (
+              <>
+                <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine1', t, { year: currentYear.toString(), siteName: siteTitle }) }} />
+                <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine2', t) }} />
+              </>
+            ) : (
+              <>
+                <p></p>
+                <p></p>
+              </>
+            )}
           </div>
 
           {/* Center Column */}
@@ -139,7 +141,7 @@ export default function Footer() {
             {isClient ? (
               <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.contentUpdated', t) }} />
             ) : (
-              <p>&nbsp;</p>
+              <p></p>
             )}
             {isClient && (
               <Popover open={isSharePopoverOpen} onOpenChange={setIsSharePopoverOpen}>
@@ -220,8 +222,8 @@ export default function Footer() {
               </>
             ) : (
               <>
-                <span className="inline-flex items-center text-primary"><BookText size={14} className="mr-1.5" />&nbsp;</span>
-                <span className="inline-flex items-center text-muted-foreground"><FileTextIcon size={14} className="mr-1.5" />&nbsp;</span>
+                <span className="inline-flex items-center text-primary"><BookText size={14} className="mr-1.5" /></span>
+                <span className="inline-flex items-center text-muted-foreground"><FileTextIcon size={14} className="mr-1.5" /></span>
               </>
             )}
           </div>

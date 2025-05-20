@@ -12,15 +12,15 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { Share2, BookText, QrCode, Link as LinkIcon, Shield, FileText as FileTextIcon } from "lucide-react";
+import { Share2, BookText, QrCode, Link as LinkIcon, FileText as FileTextIcon } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/language-context";
 import { DelayedLink } from "@/components/shared/delayed-link";
 import { cn } from "@/lib/utils";
 
-// Helper function to safely get and format translated string with markup (for non-toast content)
+// Helper function to safely get and format translated string with markup
 const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any, replacements?: Record<string, string>): string => {
-  const rawText = tFunction(textKey, replacements); // Pass replacements here
+  const rawText = tFunction(textKey, replacements); 
   if (typeof rawText === 'string') {
     return rawText
       .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
@@ -28,7 +28,7 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
       .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
   }
   console.warn(`[Footer] Translation for key '${textKey}' was NOT a string. Received:`, rawText, `Type: ${typeof rawText}. Falling back to the key itself.`);
-  return typeof textKey === 'string' ? textKey : '';
+  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : ''; // Sanitize key if it's not a string
 };
 
 
@@ -48,7 +48,7 @@ export default function Footer() {
     if (typeof window !== "undefined") {
       setCurrentUrl(window.location.href);
     }
-    setCurrentYear(new Date().getFullYear());
+    setCurrentYear(new Date().getFullYear()); // Ensure currentYear is also set client-side
   }, []);
   
   const handleCopyLink = async () => {
@@ -70,15 +70,15 @@ export default function Footer() {
   };
 
   const handlePrimaryShareAction = async () => {
-    if (!currentUrl) return;
+    if (!currentUrl || !isClient) return; // Guard against running on server or before client mount
 
     const shareData = {
-      title: isClient ? document.title : t('siteTitle'), 
+      title: document.title, // document.title is client-side
       text: t('footer.shareTextPlaceholder'), 
       url: currentUrl,
     };
 
-    if (isClient && navigator.share) {
+    if (navigator.share) {
       try {
         await navigator.share(shareData);
       } catch (error) {
@@ -93,7 +93,7 @@ export default function Footer() {
           console.warn("Permissão para Web Share API negada. Recorrendo à cópia do link.", err);
           toast({
             title: t('footer.toast.shareUnavailableTitle'),
-            description: t('footer.toast.shareUnavailableDescription'), // Ensure this key exists or provide a default
+            description: t('footer.toast.shareUnavailableDescription'), 
             variant: "default", 
           });
           await handleCopyLink(); 
@@ -112,7 +112,7 @@ export default function Footer() {
     }
   };
   
-  const siteTitle = t('siteTitle');
+  const siteTitle = isClient ? t('siteTitle') : "Corpo em Disputa"; // Fallback for SSR
 
   return (
     <footer className="border-t py-8 bg-background text-muted-foreground">
@@ -121,13 +121,26 @@ export default function Footer() {
           
           {/* Left Column */}
           <div className="text-center md:text-left space-y-1">
-             <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine1', t, { year: currentYear.toString(), siteName: siteTitle }) }} />
-             <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine2', t) }} />
+             {isClient ? (
+               <>
+                 <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine1', t, { year: currentYear.toString(), siteName: siteTitle }) }} />
+                 <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine2', t) }} />
+               </>
+             ) : (
+               <>
+                 <p>&nbsp;</p>
+                 <p>&nbsp;</p>
+               </>
+             )}
           </div>
 
           {/* Center Column */}
           <div className="flex flex-col items-center space-y-2">
-            <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.contentUpdated', t) }} />
+            {isClient ? (
+              <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.contentUpdated', t) }} />
+            ) : (
+              <p>&nbsp;</p>
+            )}
             {isClient && (
               <Popover open={isSharePopoverOpen} onOpenChange={setIsSharePopoverOpen}>
                 <PopoverTrigger asChild>
@@ -194,14 +207,23 @@ export default function Footer() {
 
           {/* Right Column */}
           <div className="flex flex-col items-center md:items-end space-y-2">
-            <DelayedLink href="/referencias" className="inline-flex items-center text-primary hover:underline hover-scale-103 transition-transform">
-              <BookText size={14} className="mr-1.5" />
-              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.sourcesLink', t) }} />
-            </DelayedLink>
-            <DelayedLink href="/politica-de-uso" className="inline-flex items-center text-muted-foreground hover:text-primary hover:underline hover-scale-103 transition-transform">
-              <FileTextIcon size={14} className="mr-1.5" />
-              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.policyLink', t) }} />
-            </DelayedLink>
+            {isClient ? (
+              <>
+                <DelayedLink href="/referencias" className="inline-flex items-center text-primary hover:underline hover-scale-103 transition-transform">
+                  <BookText size={14} className="mr-1.5" />
+                  <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.sourcesLink', t) }} />
+                </DelayedLink>
+                <DelayedLink href="/politica-de-uso" className="inline-flex items-center text-muted-foreground hover:text-primary hover:underline hover-scale-103 transition-transform">
+                  <FileTextIcon size={14} className="mr-1.5" />
+                  <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.policyLink', t) }} />
+                </DelayedLink>
+              </>
+            ) : (
+              <>
+                <span className="inline-flex items-center text-primary"><BookText size={14} className="mr-1.5" />&nbsp;</span>
+                <span className="inline-flex items-center text-muted-foreground"><FileTextIcon size={14} className="mr-1.5" />&nbsp;</span>
+              </>
+            )}
           </div>
         </div>
       </div>

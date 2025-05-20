@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Loader2, ExternalLink, Sparkles, FileText, AlertTriangle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from '@/contexts/language-context';
-import { cn } from '@/lib/utils'; // Added import
+import { cn } from '@/lib/utils';
 
 interface Article {
   id: string;
@@ -26,6 +26,20 @@ interface ArticleSummaryCardProps {
   article: Article;
 }
 
+// Helper function to safely get and format translated string with markup
+const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any): string => {
+  const rawText = tFunction(textKey);
+  if (typeof rawText === 'string') {
+    return rawText
+      .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
+      .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
+  }
+  // console.warn(`[ArticleSummaryCard] Translation for key '${textKey}' was not a string. Received:`, rawText);
+  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : '';
+};
+
+
 export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
   const { t, language } = useLanguage();
   const [summary, setSummary] = useState<string | null>(null);
@@ -35,7 +49,6 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
   const { toast } = useToast();
 
   useEffect(() => {
-    // If language changes and a summary already exists, re-summarize
     if (summary && language) { 
       setIsLoading(true);
       setError(null);
@@ -45,7 +58,6 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
             articleContent: article.content,
             language: language, 
           };
-          console.log(`Re-summarizing for language: ${language}`);
           const result = await summarizeArticle(input);
           setSummary(result.summary);
            toast({
@@ -55,7 +67,7 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
         } catch (e) {
           console.error("Error re-summarizing article:", e);
           setError(t('dadosReais.articleCard.summaryError'));
-          setSummary(null); // Clear summary on error
+          setSummary(null); 
            toast({
             title: t('dadosReais.articleCard.toastSummaryErrorTitle'),
             description: t('dadosReais.articleCard.toastSummaryErrorDescription'),
@@ -65,22 +77,21 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
           setIsLoading(false);
         }
       });
-    } else if (language && error) { // If language changed and there was a previous error, clear it
+    } else if (language && error && !summary) { 
       setError(null);
     }
-  }, [language]); // Removed article.content, summary, t from dependencies to avoid loops, only react to language change
+  }, [language, article.content, summary, t, toast, error]); 
 
   const handleSummarize = () => {
     setIsLoading(true);
     setError(null);
-    setSummary(null); // Clear previous summary before new request
+    setSummary(null); 
     startTransition(async () => {
       try {
         const input: SummarizeArticleInput = {
           articleContent: article.content,
           language: language
         };
-        console.log(`Summarizing for language: ${language}`);
         const result = await summarizeArticle(input);
         setSummary(result.summary);
         toast({
@@ -133,7 +144,7 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
         {summary && !(isLoading || isPending) && ( 
           <div className="mt-4 p-4 bg-secondary dark:bg-muted/50 rounded-md shadow">
             <h4 className="font-semibold text-md mb-1 text-primary flex items-center">
-              <Sparkles size={18} className="mr-2" /> {t('dadosReais.articleCard.summaryAITitle')}
+              <Sparkles size={18} className="mr-2" /> <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.articleCard.summaryAITitle', t)}} />
             </h4>
             <p className="text-sm text-foreground leading-relaxed">{summary}</p>
           </div>
@@ -141,7 +152,9 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
          {(isLoading || isPending) && summary && ( 
           <div className="mt-4 p-4 bg-secondary dark:bg-muted/50 rounded-md opacity-70 shadow">
             <h4 className="font-semibold text-md mb-1 text-primary flex items-center">
-              <Sparkles size={18} className="mr-2" /> {t('dadosReais.articleCard.summaryAITitle')} ({t('dadosReais.articleCard.updatingSummary')})
+              <Sparkles size={18} className="mr-2" /> 
+              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.articleCard.summaryAITitle', t)}} />
+               ({t('dadosReais.articleCard.updatingSummary')})
             </h4>
             <p className="text-sm text-foreground leading-relaxed">{summary}</p>
           </div>
@@ -153,7 +166,7 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
         )}
         {!summary && !error && !(isLoading || isPending) && (
            <p className="text-sm text-muted-foreground mt-2 italic">
-            {t('dadosReais.articleCard.summaryPlaceholder')}
+            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.articleCard.summaryPlaceholder', t)}} />
           </p>
         )}
       </CardContent>
@@ -179,3 +192,5 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
     </Card>
   );
 }
+
+    

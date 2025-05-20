@@ -69,7 +69,7 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
       .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
       .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
   }
-  console.warn(`[DadosReaisClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
+  // console.warn(`[DadosReaisClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
   return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : ''; 
 };
 
@@ -93,7 +93,7 @@ export default function DadosReaisClientContent() {
     <SectionContainer>
       <PageHeader
         title={<><BarChartHorizontalBig className="inline-block h-10 w-10 mr-3 text-primary" /> {t('dadosReais.page.title')} 📊</>}
-        subtitle={t('dadosReais.page.subtitle')}
+        subtitle={<span dangerouslySetInnerHTML={{ __html: getFormattedHtml('dadosReais.page.subtitle', t) }} />}
       />
 
       <AnimatedScrollWrapper>
@@ -126,3 +126,5 @@ export default function DadosReaisClientContent() {
     </SectionContainer>
   );
 }
+
+    

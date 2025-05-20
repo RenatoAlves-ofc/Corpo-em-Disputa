@@ -27,7 +27,7 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
       .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
       .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
   }
-  console.warn(`[Footer] Translation for key '${textKey}' was NOT a string. Received:`, rawText, `Type: ${typeof rawText}. Falling back to the key itself.`);
+  // console.warn(`[Footer] Translation for key '${textKey}' was NOT a string. Received:`, rawText, `Type: ${typeof rawText}. Falling back to the key itself.`);
   return typeof textKey === 'string' ? textKey : '';
 };
 
@@ -110,99 +110,99 @@ export default function Footer() {
       await handleCopyLink();
     }
   };
+  
+  const siteTitle = getFormattedHtml('siteTitle', t);
 
   return (
-    <footer className="border-t py-8 bg-background text-center">
-      <div className="container mx-auto text-sm text-muted-foreground space-y-3">
-        
-        <div className="space-y-1">
-          <p>
-            <span dangerouslySetInnerHTML={{ __html: `© ${currentYear} ${getFormattedHtml('siteTitle', t)}.` }} />
-          </p>
-          <p>
-            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.allRightsReserved', t) }} />
-          </p>
-          <p className="text-xs">
-            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.lastUpdated', t).replace('{{year}}', '2025') }} />
-          </p>
-        </div>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-4">
-          <DelayedLink href="/referencias" className="inline-flex items-center text-primary hover:underline hover-scale-103 transition-transform">
-            <BookText size={14} className="mr-1.5" />
-            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.sourcesLink', t) }} />
-          </DelayedLink>
-          <span className="hidden sm:inline text-muted-foreground/50">|</span>
-          <DelayedLink href="/politica-de-uso" className="inline-flex items-center text-muted-foreground hover:text-primary hover:underline hover-scale-103 transition-transform">
-            <Shield size={14} className="mr-1.5" />
-            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.policyLink', t) }} />
-          </DelayedLink>
-        </div>
-
-        {isClient && (
-          <div className="mt-4 flex justify-center">
-            <Popover open={isSharePopoverOpen} onOpenChange={setIsSharePopoverOpen}>
-              <PopoverTrigger asChild>
-                <Button variant="outline" size="sm" className="hover-scale-103">
-                  <Share2 className="mr-2 h-4 w-4" />
-                  <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.shareButton', t) }} />
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-auto p-2" align="center" sideOffset={5}>
-                <div className="flex flex-col gap-1">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => {
-                      handlePrimaryShareAction();
-                      setIsSharePopoverOpen(false); 
-                    }}
-                    className="justify-start px-2 py-1.5"
-                  >
-                    <LinkIcon className="mr-2 h-4 w-4" />
-                    <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.shareLinkButton', t) }} />
-                  </Button>
-
-                  <Popover open={isQrCodePopoverOpen} onOpenChange={setIsQrCodePopoverOpen}>
-                    <PopoverTrigger asChild>
-                       <Button variant="ghost" size="sm" className="justify-start px-2 py-1.5 w-full">
-                        <QrCode className="mr-2 h-4 w-4" />
-                        <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.generateQRButton', t) }} />
-                      </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-3" align="center" side="left" sideOffset={5}>
-                       <div className="flex flex-col items-center gap-2">
-                        <p className="text-xs text-muted-foreground">
-                          <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.qrScanOrClick', t) }} />
-                        </p>
-                        {currentUrl ? (
-                          <button 
-                            onClick={() => { setIsQrDialogOpen(true); setIsQrCodePopoverOpen(false); setIsSharePopoverOpen(false); }} 
-                            className="cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring rounded-md overflow-hidden"
-                            aria-label={getFormattedHtml('footer.qrAltExpand', t)}
-                          >
-                            <Image
-                              src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(currentUrl)}&format=png`}
-                              alt={getFormattedHtml('footer.qrAltForPage', t).replace('{{url}}', currentUrl)}
-                              width={150}
-                              height={150}
-                              data-ai-hint="qr code"
-                              className="rounded-md"
-                            />
-                          </button>
-                        ) : (
-                          <p className="text-sm p-4">
-                            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.qrGenerating', t) }} />
-                          </p>
-                        )}
-                      </div>
-                    </PopoverContent>
-                  </Popover>
-                </div>
-              </PopoverContent>
-            </Popover>
+    <footer className="border-t py-8 bg-background text-muted-foreground">
+      <div className="container mx-auto px-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+          
+          {/* Left Column */}
+          <div className="text-center md:text-left space-y-1">
+            <p dangerouslySetInnerHTML={{ __html: t('footer.copyrightText', { year: currentYear.toString(), siteName: siteTitle }) }} />
+            <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.allRightsReserved', t) }} />
           </div>
-        )}
+
+          {/* Center Column */}
+          <div className="flex flex-col items-center space-y-2">
+            <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.contentUpdated2025', t) }} />
+            {isClient && (
+              <Popover open={isSharePopoverOpen} onOpenChange={setIsSharePopoverOpen}>
+                <PopoverTrigger asChild>
+                  <Button variant="outline" size="sm" className="hover-scale-103">
+                    <Share2 className="mr-2 h-4 w-4" />
+                    <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.shareButton', t) }} />
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-2" align="center" sideOffset={5}>
+                  <div className="flex flex-col gap-1">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => {
+                        handlePrimaryShareAction();
+                        setIsSharePopoverOpen(false); 
+                      }}
+                      className="justify-start px-2 py-1.5"
+                    >
+                      <LinkIcon className="mr-2 h-4 w-4" />
+                      <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.shareLinkButton', t) }} />
+                    </Button>
+
+                    <Popover open={isQrCodePopoverOpen} onOpenChange={setIsQrCodePopoverOpen}>
+                      <PopoverTrigger asChild>
+                         <Button variant="ghost" size="sm" className="justify-start px-2 py-1.5 w-full">
+                          <QrCode className="mr-2 h-4 w-4" />
+                          <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.generateQRButton', t) }} />
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-3" align="center" side="left" sideOffset={5}>
+                         <div className="flex flex-col items-center gap-2">
+                          <p className="text-xs text-muted-foreground">
+                            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.qrScanOrClick', t) }} />
+                          </p>
+                          {currentUrl ? (
+                            <button 
+                              onClick={() => { setIsQrDialogOpen(true); setIsQrCodePopoverOpen(false); setIsSharePopoverOpen(false); }} 
+                              className="cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring rounded-md overflow-hidden"
+                              aria-label={getFormattedHtml('footer.qrAltExpand', t)}
+                            >
+                              <Image
+                                src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(currentUrl)}&format=png`}
+                                alt={getFormattedHtml('footer.qrAltForPage', t).replace('{{url}}', currentUrl)}
+                                width={150}
+                                height={150}
+                                data-ai-hint="qr code"
+                                className="rounded-md"
+                              />
+                            </button>
+                          ) : (
+                            <p className="text-sm p-4">
+                              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.qrGenerating', t) }} />
+                            </p>
+                          )}
+                        </div>
+                      </PopoverContent>
+                    </Popover>
+                  </div>
+                </PopoverContent>
+              </Popover>
+            )}
+          </div>
+
+          {/* Right Column */}
+          <div className="flex flex-col items-center md:items-end space-y-2">
+            <DelayedLink href="/referencias" className="inline-flex items-center text-primary hover:underline hover-scale-103 transition-transform">
+              <BookText size={14} className="mr-1.5" />
+              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.sourcesLink', t) }} />
+            </DelayedLink>
+            <DelayedLink href="/politica-de-uso" className="inline-flex items-center text-muted-foreground hover:text-primary hover:underline hover-scale-103 transition-transform">
+              <FileTextIcon size={14} className="mr-1.5" />
+              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.policyLink', t) }} />
+            </DelayedLink>
+          </div>
+        </div>
       </div>
 
       {isClient && currentUrl && (

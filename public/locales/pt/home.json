@@ -9,48 +9,9 @@
     "glossary": "Glossário",
     "mythsAndTruths": "Mitos e Verdades",
     "historyAndCulture": "História e Cultura",
-    "references": "Referências",
-    "openMenu": "Abrir menu",
-    "changeToEnglish": "Mudar para Inglês (Change to English)",
-    "changeToPortuguese": "Mudar para Português (Change to Portuguese)"
-  },
-  "toast": {
-    "languageChangedTitle": "_Idioma Alterado_",
-    "languageChangedDescription": "A interface agora está em **{{lang}}**. Conteúdo principal traduzido.",
-    "aiSummaryGeneratedTitle": "✅ _Resumo Gerado!_",
-    "aiSummaryGeneratedDescription": "O resumo do artigo foi gerado com **sucesso** pela IA.",
-    "aiSummaryUpdatedDescription": "O resumo do artigo foi atualizado para o novo idioma pela IA.",
-    "aiSummaryErrorTitle": "⚠️ __Erro no Resumo__",
-    "aiSummaryErrorDescription": "Não foi possível gerar o resumo do artigo no momento. Tente novamente mais tarde."
-  },
-  "footer": {
-    "sourcesLink": "Fontes e Referências",
-    "policyLink": "Política de Uso",
-    "allRightsReserved": "Todos os direitos reservados.",
-    "lastUpdated": "Conteúdo atualizado em {{year}}",
-    "shareButton": "Compartilhar",
-    "shareLinkButton": "Compartilhar Link",
-    "generateQRButton": "Gerar QR Code",
-    "qrScanOrClick": "_Escaneie ou clique para ampliar_",
-    "qrAltExpand": "Ampliar QR Code",
-    "qrAltForPage": "QR Code para a página: {{url}}",
-    "qrAltExpandedForPage": "QR Code ampliado para a página: {{url}}",
-    "qrGenerating": "Gerando QR Code...",
-    "qrDialogTitle": "**QR Code da Página**",
-    "qrDialogDescription": "Escaneie com seu dispositivo para acessar esta página.",
-    "shareTextPlaceholder": "Confira este conteúdo do Corpo em Disputa!",
-    "toast": {
-      "linkCopiedTitle": "✅ _Link Copiado!_",
-      "linkCopiedDescription": "O link da página foi copiado para sua área de transferência.",
-      "copyErrorTitle": "⚠️ __Erro ao Copiar__",
-      "copyErrorDescription": "Não foi possível copiar o link. Tente manualmente.",
-      "shareCancelledTitle": "↪️ _Compartilhamento Cancelado_",
-      "shareCancelledDescription": "A ação de compartilhar foi cancelada pelo usuário.",
-      "shareUnavailableTitle": "ℹ️ _Compartilhamento Indisponível_",
-      "shareUnavailableDescription": "O compartilhamento nativo não está disponível. O link será copiado.",
-      "shareErrorTitle": "⚠️ __Erro ao Compartilhar__",
-      "shareErrorDescription": "Ocorreu um erro. O link será copiado como alternativa."
-    }
+    "changeToEnglish": "Mudar para Inglês",
+    "changeToPortuguese": "Mudar para Português",
+    "openMenu": "Abrir menu"
   },
   "zoomController": {
     "title": "Controlador de Zoom: {{zoomLevel}}%",
@@ -62,85 +23,118 @@
     "switchToLight": "Mudar para tema claro",
     "switchToDark": "Mudar para tema escuro"
   },
+  "toast": {
+    "languageChangedTitle": "Idioma Alterado",
+    "languageChangedDescription": "Interface alterada para {{lang}}. O conteúdo das páginas também foi atualizado.",
+    "linkCopiedTitle": "Link Copiado!",
+    "linkCopiedDescription": "O link da página foi copiado para sua área de transferência.",
+    "copyErrorTitle": "Erro ao Copiar",
+    "copyErrorDescription": "Não foi possível copiar o link. Tente novamente.",
+    "shareCancelledTitle": "Compartilhamento Cancelado",
+    "shareCancelledDescription": "A ação de compartilhar foi cancelada.",
+    "shareUnavailableTitle": "Compartilhamento Indisponível",
+    "shareUnavailableDescription": "O compartilhamento nativo não está disponível. Link copiado para a área de transferência.",
+    "shareErrorTitle": "Erro ao Compartilhar",
+    "shareErrorDescription": "Ocorreu um erro ao tentar compartilhar. Link copiado como alternativa."
+  },
+  "keywords": {
+    "banned": "Banida",
+    "restricted": "Restrita"
+  },
+  "footer": {
+    "copyrightText": "© {{year}} {{siteName}}",
+    "allRightsReserved": "Todos os direitos reservados.",
+    "contentUpdated2025": "__Conteúdo atualizado em 2025.__",
+    "policyLink": "Política de Uso",
+    "sourcesLink": "Fontes e Referências",
+    "shareButton": "Compartilhar",
+    "shareLinkButton": "Compartilhar Link",
+    "generateQRButton": "Gerar QR Code",
+    "qrScanOrClick": "_Escaneie ou clique para ampliar._",
+    "qrAltExpand": "Ampliar QR Code",
+    "qrAltForPage": "QR Code para a página: {{url}}",
+    "qrAltExpandedForPage": "QR Code ampliado para a página: {{url}}",
+    "qrGenerating": "Gerando QR Code...",
+    "qrDialogTitle": "QR Code da Página",
+    "qrDialogDescription": "Escaneie este código para acessar a página atual em outro dispositivo.",
+    "shareTextPlaceholder": "Confira este conteúdo sobre medicalização e padrões estéticos!"
+  },
   "homePage": {
-    "page": {
-      "title": "**Corpo em Disputa**: _Navegando pela Medicalização e Estética_",
-      "subtitle": "Explore criticamente o uso de **medicamentos para emagrecer**, seus __impactos na saúde__, influência da mídia e padrões estéticos contemporâneos. Um portal informativo e reflexivo."
-    },
     "hero": {
-      "title": "**Corpo em Disputa**: _Medicalização, Mídia e Padrões Estéticos_",
-      "subtitle": "Um espaço para __análise crítica__ e _informação qualificada_ sobre o universo dos medicamentos para emagrecer e suas complexas relações com a sociedade contemporânea.",
+      "title": "**Corpo em Disputa**: _Navegando pela Medicalização e Estética_ ✨",
+      "subtitle": "Um espaço para explorar criticamente o uso de **medicamentos para emagrecer**, seus _impactos na saúde_ e a influência da __mídia e padrões estéticos__ contemporâneos. Buscamos promover uma reflexão _consciente_ e _informada_.",
       "ctaButton": "Vamos Explorar"
     },
     "tour": {
-      "returningToHome": "_Retornando à página inicial..._"
+      "returningToHome": "Exploração concluída! Retornando à página inicial..."
     },
-    "sectionsTitle": "✨ _Navegue pelas Seções Principais_ ✨",
     "featureButton": "Saiba Mais",
+    "sectionsTitle": "Navegue pelas Seções Principais",
     "features": {
       "medications": {
-        "title": "🧪 **Medicamentos** Sob Lupa",
-        "description": "_Desvende_ os tipos, __riscos__, eficácia e regulações dos principais medicamentos usados para emagrecer."
+        "title": "🧪 _Medicamentos Sob Lupa_",
+        "description": "Explore os **tipos**, __riscos__ e _regulamentações_ dos principais medicamentos utilizados para emagrecimento no Brasil e no mundo."
       },
       "media": {
-        "title": "📺 **Mídia** e Padrões Estéticos",
-        "description": "Analise como a _mídia e as redes sociais_ moldam a percepção corporal e a __busca por soluções rápidas__."
+        "title": "📺 _Mídia e Padrões Estéticos_",
+        "description": "Entenda como a **mídia**, _redes sociais_ e influenciadores moldam a percepção corporal e a busca por __soluções rápidas__."
       },
       "data": {
-        "title": "📊 **Dados** e Evidências",
-        "description": "Confira o que _estudos científicos_ e __estatísticas recentes__ revelam sobre o uso desses medicamentos e seus impactos."
+        "title": "📊 _Dados e Evidências_",
+        "description": "Veja o que dizem as **pesquisas científicas**, _estatísticas de saúde pública_ e os números mais recentes sobre o tema, de forma __clara e acessível__."
       },
       "glossary": {
-        "title": "📚 **Glossário** Crítico",
-        "description": "Entenda _termos e conceitos_ fundamentais sobre corpo, saúde, __medicalização__ e padrões estéticos."
+        "title": "📚 _Glossário Crítico do Corpo_",
+        "description": "Desvende **termos** e _conceitos_ fundamentais sobre corpo, saúde, __medicalização__ e padrões estéticos para uma compreensão mais _profunda_."
       },
       "myths": {
-        "title": "🎯 **Mitos** e Verdades",
-        "description": "_Desmistifique_ crenças populares sobre perda de peso, dietas e medicamentos com base em __evidências científicas__."
+        "title": "🎯 _Mitos e Verdades_",
+        "description": "Desmistificando **crenças populares** sobre _perda de peso_, dietas e __medicamentos__ com base em _evidências científicas_."
       },
       "historyCulture": {
-        "title": "🏛️ Corpo, **História** e Cultura",
+        "title": "🏛️ _O Corpo na História e Cultura_",
         "description": "Explore como os _padrões de beleza_ e a **percepção do corpo** mudaram ao __longo do tempo__ e em diferentes **culturas**, revelando a _natureza construída_ dos ideais estéticos."
       }
     },
     "commitment": {
-      "title": "💖 Nosso **Compromisso**",
-      "text": "O **'Corpo em Disputa'** visa promover uma _reflexão crítica e informada_, __sem prescrever ou julgar decisões individuais__. Nosso foco é na _educação para a saúde_, no combate à desinformação e na valorização da __diversidade corporal__. Acreditamos que o conhecimento é a melhor ferramenta para escolhas conscientes.",
-      "imageAlt": "Ilustração conceitual representando diversidade de corpos e bem-estar."
+      "title": "Nosso Compromisso",
+      "text": "O **\"Corpo em Disputa\"** é um projeto dedicado a oferecer informações _claras_, _acessíveis_ e _embasadas cientificamente_ sobre o complexo universo dos medicamentos para emagrecer, a influência da mídia e os padrões estéticos. __Não promovemos o uso__ de qualquer substância, mas sim a _reflexão crítica_ e a _autonomia_ nas decisões sobre saúde e corpo. Priorizamos fontes _confiáveis_ e um diálogo _aberto_ e _respeitoso_.",
+      "imageAlt": "Imagem conceitual representando diversidade corporal e saúde, com elementos gráficos suaves."
     }
   },
   "medicamentosPage": {
     "page": {
-      "title": "🧪 **Medicamentos** Sob Lupa",
-      "subtitle": "Explore os tipos, __riscos__, eficácia e _regulações_ dos principais medicamentos utilizados para emagrecimento no Brasil e no mundo."
+      "title": "🧪 **Medicamentos** _Sob Lupa_",
+      "subtitle": "Explore os **tipos**, __efeitos__, _riscos_ e **regulamentações** dos principais medicamentos utilizados para emagrecimento."
     },
     "medicationCard": {
-      "imageAlt": "Imagem representando {{medicationName}}",
-      "substancesTitle": "💊 _Principais Substâncias e Marcas_",
-      "effectsTitle": "⚠️ __Efeitos Colaterais Comuns__",
-      "regulationsTitle": "🛡️ _Regulamentação e Aprovação_",
-      "footerNote": "__Importante__: Esta é uma visão geral. _Consulte sempre um profissional de saúde_ para informações personalizadas e antes de tomar qualquer decisão sobre medicamentos.",
-      "generatingImage": "_Gerando imagem com IA..._",
-      "imageGenerationError": "__Erro ao gerar imagem.__",
-      "imageGeneratedSuccess": "✅ Imagem gerada!"
+      "imageAlt": "Imagem ilustrativa do medicamento {{medicationName}}",
+      "substancesTitle": "💊 _Principais Substâncias_",
+      "effectsTitle": "⚠️ __Efeitos e Riscos__",
+      "regulationsTitle": "🛡️ _Regulamentação e Avisos_",
+      "footerNote": "_Esta informação é um resumo educativo e __não substitui a consulta médica__. Sempre procure orientação profissional._"
     },
-    "keywords": {
-      "banned": "Banid",
-      "restricted": "Restrit"
+    "importantConsiderations": {
+      "title": "📝 Considerações Importantes",
+      "quote": "_\"Nenhum medicamento é isento de riscos. A decisão de usar uma substância para emagrecer deve ser cuidadosamente avaliada com um profissional de saúde qualificado, considerando o histórico individual e os potenciais benefícios versus os riscos.\"_",
+      "paragraph1": "A busca por um **corpo idealizado** muitas vezes leva a decisões _precipitadas_ em relação ao uso de medicamentos. É fundamental entender que __não existem soluções mágicas__.",
+      "paragraph2": "Muitos medicamentos para emagrecer atuam no **sistema nervoso central**, podendo causar _dependência_ e __efeitos colaterais significativos__. Outros afetam o _metabolismo_ ou a _absorção de nutrientes_ de formas que necessitam de **monitoramento rigoroso**.",
+      "paragraph3": "A **legislação** sobre esses medicamentos varia entre países e está em _constante atualização_. No Brasil, a __ANVISA__ é o órgão responsável por regular e fiscalizar esses produtos. Consulte sempre as _fontes oficiais_."
     },
     "medications": {
       "semaglutida": {
-        "name": "**Semaglutida** (Ozempic®, Wegovy®, Rybelsus®)",
-        "description": "Um _agonista do receptor GLP-1_ inicialmente para diabetes tipo 2, que ganhou __extrema popularidade__ para perda de peso devido à sua eficácia.",
+        "name": "**Semaglutida** e Análogos de GLP-1",
+        "description": "_Agonistas do receptor GLP-1_, inicialmente para diabetes tipo 2, com crescente uso para __obesidade__. Inclui Semaglutida, Liraglutida, Tirzepatida.",
         "substances": [
-          "**Ozempic®** (semaglutida injetável, doses menores, aprovado para diabetes, usado _off-label_ para emagrecimento).",
-          "**Wegovy®** (semaglutida injetável, doses maiores, __aprovado especificamente para obesidade__).",
-          "**Rybelsus®** (semaglutida oral, aprovado para diabetes)."
+          "**Semaglutida** (_Ozempic, Wegovy, Rybelsus_)",
+          "**Liraglutida** (_Saxenda, Victoza_)",
+          "**Tirzepatida** (_Mounjaro_)"
         ],
         "effects": [
-          "_Náuseas, vômitos, diarreia, constipação, dor abdominal._",
-          "Risco de __pancreatite__, tumores de células C da tireoide (observado em estudos com roedores).",
-          "Fadiga, tontura, _perda de apetite acentuada_."
+          "**Redução do apetite** e _aumento da saciedade_.",
+          "__Náuseas, vômitos, diarreia__ são comuns, especialmente no início.",
+          "_Risco de pancreatite_ (raro, mas grave).",
+          "Potencial para _perda de massa magra_ se não acompanhado de exercícios."
         ],
         "regulations": [
           "Aprovado pela **ANVISA** e **FDA** para diabetes e/ou obesidade, dependendo da formulação e dose.",
@@ -148,16 +142,16 @@
         ]
       },
       "liraglutida": {
-        "name": "**Liraglutida** (Saxenda®, Victoza®)",
-        "description": "Outro _agonista do receptor GLP-1_, similar à semaglutida, mas com __administração diária__.",
+        "name": "**Liraglutida** (Contexto específico de emagrecimento)",
+        "description": "Um _agonista do GLP-1_ de aplicação diária, aprovado para o tratamento da __obesidade__ e sobrepeso com comorbidades.",
         "substances": [
-          "**Saxenda®** (liraglutida injetável, dose para obesidade).",
-          "**Victoza®** (liraglutida injetável, dose para diabetes tipo 2)."
+          "**Liraglutida** (_Saxenda_)"
         ],
         "effects": [
-          "Perfil de efeitos colaterais _semelhante à semaglutida_: náuseas, vômitos, diarreia.",
-          "Risco de __pancreatite__ e tumores de células C da tireoide.",
-          "_Reações no local da injeção_."
+          "Similar à Semaglutida: **controle do apetite**, _saciedade_.",
+          "__Efeitos gastrointestinais__ são frequentes.",
+          "_Custo elevado_ pode ser uma barreira.",
+          "Necessita de **ajuste gradual de dose**."
         ],
         "regulations": [
           "Aprovado pela **ANVISA** e **FDA** para indicações específicas.",
@@ -165,15 +159,16 @@
         ]
       },
       "sibutramina": {
-        "name": "**Sibutramina** (Reductil®, Plenty® - nomes antigos)",
-        "description": "Um _inibidor da recaptação de serotonina-norepinefrina_, que atua no sistema nervoso central para __aumentar a saciedade__.",
+        "name": "**Sibutramina**",
+        "description": "Um _anorexígeno_ que atua no sistema nervoso central, aumentando a sensação de __saciedade__. Seu uso é _controverso_ devido aos riscos.",
         "substances": [
-          "Cloridrato de Sibutramina Monoidratado."
+          "**Cloridrato de Sibutramina Monoidratado**"
         ],
         "effects": [
-          "_Aumento da pressão arterial e frequência cardíaca._",
-          "__Boca seca, constipação, insônia, ansiedade.__",
-          "Riscos cardiovasculares significativos em pacientes com histórico."
+          "**Aumento da pressão arterial** e _frequência cardíaca_.",
+          "__Boca seca, constipação, insônia__.",
+          "_Risco aumentado de eventos cardiovasculares_ em pacientes com histórico.",
+          "Potencial para _dependência_ e __efeitos psiquiátricos__."
         ],
         "regulations": [
           "**Uso restrito no Brasil** (tarja preta, com termo de responsabilidade).",
@@ -182,496 +177,551 @@
       },
       "anfepramona": {
         "name": "**Anfepramona** (Dietilpropiona)",
-        "description": "Um _estimulante anfetamínico_ que suprime o apetite. Seu uso é __altamente controverso__ devido ao potencial de abuso e efeitos colaterais.",
+        "description": "Uma _amina simpatomimética_ com efeito __estimulante e anorexígeno__. Seu uso é __altamente restrito__ devido ao perfil de segurança.",
         "substances": [
-          "Cloridrato de Anfepramona."
+          "**Cloridrato de Anfepramona**"
         ],
         "effects": [
-          "_Taquicardia, aumento da pressão arterial, insônia, nervosismo, euforia._",
-          "__Alto potencial de dependência e abuso.__",
-          "Riscos psiquiátricos, como _psicose anfetamínica_."
+          "**Estimulante potente**: _risco de dependência_ e abuso.",
+          "__Taquicardia, hipertensão, ansiedade, insônia severa.__",
+          "_Psicose anfetamínica_ em casos de uso prolongado ou doses altas.",
+          "**Supressão drástica do apetite**."
         ],
         "regulations": [
           "**Proibida pela ANVISA** no Brasil por um período, depois liberada sob regras __extremamente rígidas__, mas seu uso é _desencorajado_ pela maioria das sociedades médicas.",
           "__Banida em muitos países.__"
         ]
       }
-    },
-    "importantConsiderations": {
-      "title": "📜 _Considerações Críticas sobre Medicamentos para Emagrecer_",
-      "quote": "\"_Nenhum medicamento é uma solução isolada. A abordagem multidisciplinar é **fundamental**._\"",
-      "paragraph1": "A decisão de usar medicamentos para perda de peso é **complexa** e deve ser _individualizada_, sempre com __acompanhamento médico rigoroso__. É crucial entender que esses fármacos são ferramentas que podem auxiliar em contextos específicos, mas __não substituem mudanças de estilo de vida__ como alimentação equilibrada e atividade física regular.",
-      "paragraph2": "O _apelo estético_ e a _pressão social_ frequentemente impulsionam a busca por soluções rápidas, mas a saúde deve ser a **prioridade**. Discuta abertamente com seu médico sobre os __benefícios esperados versus os riscos potenciais__, seu histórico de saúde e alternativas de tratamento.",
-      "paragraph3": "A __automedicação é extremamente perigosa__ e pode levar a consequências graves. Lembre-se: o que funciona para uma pessoa pode não ser adequado ou seguro para outra. _Informe-se, questione e cuide da sua saúde de forma integral._"
     }
   },
   "midiaEsteticaPage": {
     "page": {
-      "title": "📺 **Mídia** e Padrões Estéticos",
-      "subtitle": "Entenda a _profunda influência_ da mídia e das redes sociais na **percepção corporal** e na __busca por medicamentos__ para emagrecer."
+      "title": "📺 **Mídia** e _Padrões Estéticos_",
+      "subtitle": "Entenda a _influência da mídia_ e **redes sociais** na __percepção corporal__ e na busca por _medicamentos para emagrecer_."
     },
     "topics": {
       "celebrityInfluence": {
-        "title": "🌟 **Influência** de Celebridades e _Influencers_",
-        "content": "A _promoção direta ou indireta_ de medicamentos para emagrecer por figuras públicas pode gerar uma __corrida perigosa__ por resultados rápidos. Muitas vezes, __não há transparência sobre patrocínios__ ou os reais riscos envolvidos. A idealização da vida e corpo dessas personalidades contribui para a _insatisfação corporal_ do público."
+        "title": "🌟 _Influência de Celebridades e 'Corpos Perfeitos'_",
+        "content": "A **exposição constante** a _imagens de celebridades_ com corpos muitas vezes __editados ou resultado de procedimentos extremos__ cria um padrão _inalcançável_ para a maioria. Essa busca incessante pode levar à frustração e à procura por __soluções rápidas__, como medicamentos, sem a devida orientação."
       },
       "filtersAndAI": {
-        "title": "🎨 **Filtros**, IA e a _Realidade Distorcida_",
-        "content": "O uso constante de __filtros de embelezamento__ e imagens geradas ou alteradas por IA cria _padrões de beleza inatingíveis_. Essa _distorção da realidade_ afeta a autoestima, especialmente de jovens, e pode levar à busca por __intervenções drásticas__, incluindo o uso indevido de medicamentos."
+        "title": "🤖 _Filtros, Inteligência Artificial e a Realidade Distorcida_",
+        "content": "**Filtros de embelezamento** em redes sociais e o uso de __IA para gerar imagens__ de corpos \"perfeitos\" distorcem nossa _percepção da realidade_. A comparação com esses ideais _digitais e inexistentes_ pode minar a **autoestima** e aumentar a __insatisfação corporal__."
       },
       "digitalPressure": {
-        "title": "📱 **Pressão Estética** Digital e _Comunidades Online_",
-        "content": "As redes sociais, com seus algoritmos e _cultura de comparação_, intensificam a __pressão por um corpo 'perfeito'__. Grupos e comunidades online podem tanto oferecer suporte quanto __reforçar comportamentos de risco__ e a disseminação de informações não verificadas sobre dietas e medicamentos."
+        "title": "📱 _Pressão Estética Digital e a Cultura do 'Antes e Depois'_",
+        "content": "As **redes sociais** frequentemente se tornam palco de uma _intensa pressão estética_. A cultura do \"antes e depois\", muitas vezes associada a __dietas restritivas__ e uso de medicamentos, pode gerar _ansiedade_ e um ciclo vicioso de __busca por aprovação__ através da imagem corporal."
       },
       "mediaLiteracy": {
-        "title": "🤔 **Literacia Midiática**: _Questionando o que Vemos_",
-        "content": "Desenvolver a _capacidade de analisar criticamente_ o conteúdo consumido na mídia é **fundamental**. Isso envolve questionar as intenções por trás das mensagens, __identificar manipulações__ e buscar fontes de informação confiáveis. A _educação midiática_ é uma ferramenta poderosa contra a desinformação."
+        "title": "🧠 _Literacia Midiática e Consumo Consciente_",
+        "content": "Desenvolver a **literacia midiática** é crucial. Isso envolve _questionar criticamente_ as mensagens e imagens que consumimos, entender os __interesses comerciais__ por trás de muitas narrativas sobre beleza e saúde, e buscar _fontes de informação confiáveis_ para tomar decisões **conscientes** sobre o próprio corpo."
       }
     },
     "reflection": {
-      "title": "💬 _Reflexão Necessária_",
-      "paragraph": "A mídia, em suas diversas formas, não apenas reflete, mas também _constrói ativamente_ nossos ideais de beleza e saúde. Estar ciente dessa dinâmica é o primeiro passo para uma __relação mais saudável__ com nosso corpo e com as informações que consumimos. __Questionar é preciso.__",
-      "quote": "_\"A beleza está nos olhos de quem vê, mas a mídia muitas vezes nos diz como ver.\"_ (Autor Desconhecido)"
+      "title": "🤔 _Reflexão Crítica Necessária_",
+      "paragraph": "A _mídia e as redes sociais_ são ferramentas poderosas que moldam nossa **cultura e percepções**. É essencial desenvolver um olhar _crítico_ para filtrar as mensagens sobre corpo e beleza, reconhecendo que muitos dos padrões exibidos são __construídos, editados e, frequentemente, irreais__. A busca pela saúde deve ser _integral_ e __respeitar a individualidade__, e não ser guiada por tendências ou comparações.",
+      "quote": "_\"A beleza real reside na diversidade e na aceitação, não na conformidade com padrões efêmeros.\"_"
     }
   },
   "dadosReais": {
     "page": {
-      "title": "📊 **Dados** e Evidências Científicas",
-      "subtitle": "Análise de _dados, estudos científicos e estatísticas_ sobre o uso de medicamentos para emagrecer e seus __impactos na saúde pública e individual__."
+      "title": "📊 **Dados** e _Evidências_",
+      "subtitle": "Análise de **dados**, _estudos científicos_ e __estatísticas__ sobre o uso de medicamentos para emagrecer e seus _impactos_."
     },
     "alert": {
-      "title": "💡 _Análise Crítica dos Dados_",
-      "description": "Os dados apresentados são um recorte para _ilustrar tendências e achados relevantes_. É **fundamental** consultar as fontes originais e buscar __acompanhamento profissional__ para interpretações e decisões de saúde. __Não se automedique.__"
+      "title": "💡 _Nota sobre os Resumos por IA_",
+      "description": "Os resumos dos artigos são gerados por uma **ferramenta de Inteligência Artificial** (_experimental_) e visam oferecer uma _visão geral rápida_ do conteúdo. Para uma compreensão completa e precisa, recomendamos __sempre a leitura do artigo original na íntegra__."
     },
     "sampleArticles": {
       "article1": {
-        "title": "**Obesidade Global**: Um Desafio Crescente (_OMS, 2023_)",
+        "title": "Obesidade e Sobrepeso: Dados Globais da OMS",
         "source": "Organização Mundial da Saúde (OMS)"
       },
       "article2": {
-        "title": "**Semaglutida no Tratamento da Obesidade**: Estudo STEP 1 (_The Lancet, 2022_)",
+        "title": "Eficácia da Semaglutida no Tratamento da Obesidade (Estudo STEP 1)",
         "source": "The Lancet"
       },
       "article3": {
-        "title": "**Regulamentação de Agonistas GLP-1 no Brasil**: Diretrizes ANVISA (_ANVISA, 2024_)",
+        "title": "Monitoramento e Diretrizes da ANVISA para Medicamentos de Perda de Peso",
         "source": "Agência Nacional de Vigilância Sanitária (ANVISA)"
       },
       "article4": {
-        "title": "**Mídias Sociais e Imagem Corporal**: Meta-Análise (_PubMed Central, 2023_)",
+        "title": "Impacto das Mídias Sociais na Imagem Corporal e Uso de Medicamentos (Meta-análise)",
         "source": "PubMed Central (NCBI)"
       }
     },
     "articleCard": {
       "sourcePrefix": "Fonte:",
-      "loadingSummary": "_Carregando resumo com IA..._",
       "summaryAITitle": "🤖 _Resumo por IA_",
-      "updatingSummary": "_atualizando..._",
-      "summaryError": "__Erro ao gerar resumo.__ Tente novamente.",
-      "summaryPlaceholder": "_Clique abaixo para gerar um resumo deste artigo usando Inteligência Artificial._",
+      "summaryPlaceholder": "_Clique no botão abaixo para gerar um resumo conciso deste artigo usando Inteligência Artificial._",
+      "loadingSummary": "Gerando resumo...",
+      "updatingSummary": "Atualizando resumo...",
+      "summaryError": "__Erro ao gerar o resumo. Tente novamente mais tarde.__",
       "buttonSummarizeAI": "Sumarizar com IA ✨",
-      "buttonGenerateNewSummary": "Gerar Novo Resumo (IA) ✨",
-      "buttonReadFull": "Ler Artigo Completo ↗"
+      "buttonGenerateNewSummary": "Gerar Novo Resumo",
+      "buttonReadFull": "Ler Artigo Completo",
+      "toastSummaryGeneratedTitle": "✅ Resumo Gerado!",
+      "toastSummaryGeneratedDescription": "O resumo do artigo foi gerado pela IA.",
+      "toastSummaryUpdatedDescription": "O resumo do artigo foi atualizado para o idioma atual.",
+      "toastSummaryErrorTitle": "❌ Erro no Resumo",
+      "toastSummaryErrorDescription": "Não foi possível gerar o resumo do artigo no momento."
     },
     "criticalAnalysis": {
-      "title": "🔬 _Análise Crítica e Contextualização_",
-      "paragraph1": "Os dados mostram uma _tendência crescente_ no uso de medicamentos para emagrecer, muitas vezes impulsionada por __novas formulações e forte apelo midiático__. É crucial diferenciar o uso terapêutico, sob prescrição e acompanhamento médico, do uso indiscriminado para fins puramente estéticos.",
-      "paragraph2": "Estudos como o STEP 1 demonstram a **eficácia de certas substâncias** em contextos clínicos específicos, mas também alertam para _efeitos colaterais e a necessidade de monitoramento_. A regulamentação por órgãos como a ANVISA busca __equilibrar o acesso__ a tratamentos necessários com a __proteção da saúde pública__ contra riscos.",
-      "quote": "_\"A ciência avança, mas a responsabilidade individual e profissional no uso de medicamentos deve avançar junto.\"_"
+      "title": "🔬 _Análise Crítica dos Dados_",
+      "paragraph1": "Os **dados apresentados** indicam uma _complexa interação_ entre a __epidemia global de obesidade__, o desenvolvimento de __novos medicamentos__ e a _influência sociocultural_ na busca por soluções para perda de peso. É crucial interpretar esses números com **cautela e criticidade**.",
+      "paragraph2": "Enquanto alguns estudos demonstram a _eficácia de certas substâncias_ em contextos clínicos controlados, outros alertam para os __riscos do uso indiscriminado__, a _pressão estética_ exacerbada pelas mídias e a necessidade de __abordagens multidisciplinares__ para a saúde e bem-estar, que vão _além da medicalização_.",
+      "quote": "_\"A verdadeira saúde transcende o peso na balança e a conformidade com padrões estéticos. Ela reside no equilíbrio, no autocuidado e no respeito à diversidade dos corpos.\"_"
     }
   },
   "referenciasPage": {
     "page": {
-      "title": "📚 **Fontes** e Referências",
-      "subtitle": "Consulte as _bases científicas, institucionais e jornalísticas_ que embasam o conteúdo deste site. __Transparência e credibilidade__ são nossos pilares."
+      "title": "📚 **Fontes** e _Referências_",
+      "subtitle": "Consulte as **bases** que _embasam_ o conteúdo deste site, incluindo __fontes científicas__, _institucionais_ e **jornalísticas**."
     },
+    "accessLinkTitle": "Acessar o conteúdo original de: {{title}}",
+    "authorInstitutionLabel": "Autor/Instituição:",
+    "publishedInLabel": "Publicado em",
+    "noReferencesInCategory": "_Nenhuma referência listada nesta categoria no momento._",
+    "noCategories": "_Nenhuma categoria de referência disponível no momento._",
     "iconMap": {
-      "science": "FlaskConical",
+      "scientific": "FlaskConical",
       "media": "Newspaper",
-      "officialOrgans": "Landmark",
+      "official": "Landmark",
       "legal": "Gavel",
-      "dataStats": "BarChartBig",
-      "narratives": "Users",
+      "reports": "BarChart3",
+      "psychology": "Brain",
       "defaultIcon": "BookOpenCheck"
     },
-    "authorInstitutionLabel": "_Autor/Instituição:_",
-    "publishedInLabel": "Publicado em:",
-    "accessLinkTitle": "Acessar fonte original de {{title}}",
-    "noReferencesInCategory": "_Nenhuma referência cadastrada nesta categoria no momento._",
-    "noCategories": "_Nenhuma categoria de referência encontrada._",
     "categories": {
-      "medicamentos": {
-        "id": "medicamentos",
-        "iconName": "Pill",
-        "title": "💊 **Medicamentos** para Emagrecer: _Ciência e Regulação_",
-        "description": "Fontes sobre _substâncias ativas, estudos clínicos, eficácia, riscos_ e __diretrizes regulatórias__ de órgãos como ANVISA, FDA, EMA e OMS.",
+      "scientificStudies": {
+        "title": "🔬 _Estudos Científicos e Publicações Acadêmicas_",
+        "description": "**Artigos de pesquisa**, _revisões sistemáticas_ e __meta-análises__ publicadas em periódicos científicos revisados por pares, focando em __eficácia, segurança e mecanismos de ação__ de medicamentos, bem como os _impactos psicossociais_ da obesidade e da busca pelo emagrecimento.",
         "items": [
           {
-            "id": "anvisaOzempic",
-            "titleKey": "Bula do Profissional - Ozempic® (Semaglutida)",
-            "authorKey": "ANVISA (Agência Nacional de Vigilância Sanitária)",
-            "summaryKey": "_Informações técnicas completas_ sobre a semaglutida, incluindo indicações, posologia, __efeitos adversos__ e precauções. Documento oficial da agência reguladora brasileira.",
-            "url": "https://consultas.anvisa.gov.br/#/bulario/",
-            "typeKey": "Órgão Oficial",
+            "id": "step1Trial",
+            "titleKey": "referenciasPage.categories.scientificStudies.items.step1Trial.title",
+            "authorKey": "referenciasPage.categories.scientificStudies.items.step1Trial.author",
+            "summaryKey": "referenciasPage.categories.scientificStudies.items.step1Trial.summary",
+            "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2032183",
+            "typeKey": "referenciasPage.categories.scientificStudies.items.step1Trial.type",
+            "year": 2021
+          },
+          {
+            "id": "socialMediaBodyImage",
+            "titleKey": "referenciasPage.categories.scientificStudies.items.socialMediaBodyImage.title",
+            "authorKey": "referenciasPage.categories.scientificStudies.items.socialMediaBodyImage.author",
+            "summaryKey": "referenciasPage.categories.scientificStudies.items.socialMediaBodyImage.summary",
+            "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7859530/",
+            "typeKey": "referenciasPage.categories.scientificStudies.items.socialMediaBodyImage.type",
+            "year": 2021
+          }
+        ],
+        "step1Trial": {
+          "title": "**Eficácia e Segurança da Semaglutida subcutânea uma vez por semana em adultos com sobrepeso ou obesidade** (Estudo STEP 1)",
+          "author": "Wilding, J. P. H., Batterham, R. L., Calanna, S., et al. (NEJM)",
+          "summary": "Este _ensaio clínico randomizado de fase 3_ investigou a __eficácia da semaglutida 2.4 mg__ em comparação com placebo para perda de peso em adultos com sobrepeso ou obesidade sem diabetes. Demonstrou _perda de peso significativamente maior_ com semaglutida.",
+          "type": "Artigo Científico"
+        },
+        "socialMediaBodyImage": {
+          "title": "**O Impacto do Uso de Mídias Sociais na Imagem Corporal, Autoestima e Comportamento Alimentar em Adolescentes: Uma Revisão Sistemática**",
+          "author": "Fardouly, J., \u0026 Vartanian, L. R. (PubMed Central)",
+          "summary": "Revisão que explora a _associação entre o uso de mídias sociais_ e __resultados negativos_ relacionados à imagem corporal, como _baixa autoestima_ e _comportamento alimentar disfuncional_ em adolescentes. Discute mecanismos como __comparação social e internalização de ideais de magreza__.",
+          "type": "Revisão Sistemática"
+        }
+      },
+      "officialOrganizations": {
+        "title": "🏛️ _Organizações Oficiais e Agências Regulatórias_",
+        "description": "**Diretrizes**, _comunicados_, __normativas__ e _relatórios_ de organizações de saúde nacionais e internacionais como a **Organização Mundial da Saúde (OMS)**, __ANVISA__, _FDA_, entre outras, sobre medicamentos, saúde pública e regulação.",
+        "items": [
+          {
+            "id": "whoObesity",
+            "titleKey": "referenciasPage.categories.officialOrganizations.items.whoObesity.title",
+            "authorKey": "referenciasPage.categories.officialOrganizations.items.whoObesity.author",
+            "summaryKey": "referenciasPage.categories.officialOrganizations.items.whoObesity.summary",
+            "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+            "typeKey": "referenciasPage.categories.officialOrganizations.items.whoObesity.type",
             "year": 2023
           },
           {
-            "id": "thelancetStep1",
-            "titleKey": "Semaglutide Treatment Effect in People with obesity (STEP 1) trial results",
-            "authorKey": "John Wilding et al. (The Lancet)",
-            "summaryKey": "Publicação do _estudo clínico fundamental_ que demonstrou a __eficácia da semaglutida (2.4mg)__ para perda de peso em adultos com obesidade. Detalha a metodologia e os resultados.",
-            "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(21)00213-0/fulltext",
-            "typeKey": "Ciência (Artigo)",
-            "year": 2021
-          }
-        ]
-      },
-      "midiaCultura": {
-        "id": "midiaCultura",
-        "iconName": "Tv",
-        "title": "📺 **Mídia**, Influência e _Cultura Estética_",
-        "description": "Artigos e estudos sobre o __impacto das redes sociais__, publicidade e _padrões de beleza_ na percepção corporal e na busca por medicamentos.",
-        "items": [
-          {
-            "id": "nexoMidiaCorpo",
-            "titleKey": "Corpo, saúde e redes sociais: os riscos da busca por um ideal",
-            "authorKey": "Nexo Jornal",
-            "summaryKey": "Reportagem que explora a _relação complexa_ entre o uso de redes sociais, a __pressão por padrões estéticos__ e os riscos à saúde física e mental, incluindo a busca por medicamentos.",
-            "url": "https://www.nexojornal.com.br/",
-            "typeKey": "Jornalismo",
+            "id": "anvisaSemaglutida",
+            "titleKey": "referenciasPage.categories.officialOrganizations.items.anvisaSemaglutida.title",
+            "authorKey": "referenciasPage.categories.officialOrganizations.items.anvisaSemaglutida.author",
+            "summaryKey": "referenciasPage.categories.officialOrganizations.items.anvisaSemaglutida.summary",
+            "url": "https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/novos-medicamentos-e-indicacoes/wegovy-semaglutida-nova-indicacao",
+            "typeKey": "referenciasPage.categories.officialOrganizations.items.anvisaSemaglutida.type",
             "year": 2023
           }
-        ]
+        ],
+        "whoObesity": {
+          "title": "**Obesidade e Sobrepeso - Ficha Informativa OMS**",
+          "author": "Organização Mundial da Saúde (OMS)",
+          "summary": "Apresenta __dados globais sobre a prevalência da obesidade e sobrepeso__, suas _causas_, __consequências para a saúde__ e _estratégias de prevenção e controle_ recomendadas pela OMS.",
+          "type": "Relatório Institucional"
+        },
+        "anvisaSemaglutida": {
+          "title": "**Wegovy (semaglutida): Nova Indicação Aprovada pela ANVISA**",
+          "author": "Agência Nacional de Vigilância Sanitária (ANVISA)",
+          "summary": "Comunicado oficial da __ANVISA sobre a aprovação da semaglutida (Wegovy)__ para o tratamento de _sobrepeso e obesidade_ no Brasil, detalhando as **condições de uso e indicações**.",
+          "type": "Comunicado Oficial"
+        }
       },
-      "impactosPsicologicos": {
-        "id": "impactosPsicologicos",
-        "iconName": "Brain",
-        "title": "🧠 **Impactos Psicológicos** e _Transtornos Alimentares_",
-        "description": "Publicações sobre _transtornos alimentares, dismorfia corporal, ansiedade_ e depressão relacionados à imagem e ao uso de medicamentos para emagrecer. Fontes de instituições de saúde mental e pesquisa.",
+      "reliableMedia": {
+        "title": "📰 _Mídia Confiável e Jornalismo Investigativo_",
+        "description": "**Reportagens**, _análises_ e __matérias especiais__ de veículos jornalísticos reconhecidos pela _qualidade e profundidade_ na cobertura de temas relacionados à __saúde, ciência, comportamento e sociedade__.",
         "items": [
           {
-            "id": "abesoTranstornos",
-            "titleKey": "Diretrizes Brasileiras de Obesidade - Capítulo sobre Transtornos Alimentares",
-            "authorKey": "ABESO (Associação Brasileira para o Estudo da Obesidade e da Síndrome Metabólica)",
-            "summaryKey": "Documento que aborda a _interface entre obesidade e transtornos alimentares_, fornecendo __recomendações para avaliação e manejo__, incluindo a consideração de aspectos psicológicos.",
-            "url": "https://abeso.org.br/diretrizes-pdf/",
-            "typeKey": "Órgão Oficial (Sociedade)",
+            "id": "nexoSibutramina",
+            "titleKey": "referenciasPage.categories.reliableMedia.items.nexoSibutramina.title",
+            "authorKey": "referenciasPage.categories.reliableMedia.items.nexoSibutramina.author",
+            "summaryKey": "referenciasPage.categories.reliableMedia.items.nexoSibutramina.summary",
+            "url": "https://www.nexojornal.com.br/expresso/2022/03/04/A-volta-da-sibutramina-ao-debate-sobre-o-tratamento-da-obesidade",
+            "typeKey": "referenciasPage.categories.reliableMedia.items.nexoSibutramina.type",
             "year": 2022
           }
-        ]
-      },
-      "eticaLegislacao": {
-        "id": "eticaLegislacao",
-        "iconName": "Scale",
-        "title": "⚖️ **Ética**, Legislação e _Publicidade_",
-        "description": "Documentos oficiais da ANVISA, CFM e outros órgãos sobre a _venda, promoção e publicidade_ de medicamentos, além de discussões éticas.",
-        "items": [
-          {
-            "id": "cfmCodigoEtica",
-            "titleKey": "Código de Ética Médica - Publicidade Médica",
-            "authorKey": "Conselho Federal de Medicina (CFM)",
-            "summaryKey": "Capítulos do código que regem a __publicidade e a divulgação de assuntos médicos__, incluindo a _prescrição e promoção de tratamentos e medicamentos_.",
-            "url": "https://portal.cfm.org.br/",
-            "typeKey": "Documento Legal/Ético",
-            "year": 2019
-          }
-        ]
-      },
-      "dadosEstatisticas": {
-        "id": "dadosEstatisticas",
-        "iconName": "BarChart3",
-        "title": "📈 **Dados** e _Estatísticas (Brasil e Mundo)_",
-        "description": "Relatórios e bases de dados com _números sobre o uso de medicamentos para emagrecer_, obesidade, __impactos na saúde pública__ e mercado farmacêutico.",
-        "items": [
-          {
-            "id": "omsObesidadeStats",
-            "titleKey": "Obesity and overweight - Key facts",
-            "authorKey": "Organização Mundial da Saúde (OMS)",
-            "summaryKey": "_Dados globais atualizados_ sobre a prevalência de obesidade e sobrepeso, __fatores de risco__ e recomendações da OMS.",
-            "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
-            "typeKey": "Órgão Oficial (Relatório)",
-            "year": 2023
-          }
-        ]
-      },
-      "depoimentosNarrativas": {
-        "id": "depoimentosNarrativas",
-        "iconName": "MessageSquareText",
-        "title": "🗣️ _Depoimentos e Narrativas Reais_ (Curadoria Externa)",
-        "description": "Reportagens e pesquisas que compilam _experiências de usuários_ com medicamentos para emagrecer, e __perspectivas de profissionais de saúde__. (Nota: O site 'Corpo em Disputa' __não coleta depoimentos diretos__.)",
-        "items": [
-          {
-            "id": "bbcRelatosOzempic",
-            "titleKey": "Ozempic para emagrecer: os relatos de quem usou e os alertas de especialistas",
-            "authorKey": "BBC News Brasil",
-            "summaryKey": "Reportagem que _reúne diversas narrativas_ de pessoas que utilizaram Ozempic para perda de peso, contrastando com __opiniões de médicos e especialistas__ sobre os riscos e benefícios.",
-            "url": "https://www.bbc.com/portuguese/geral-64500540",
-            "typeKey": "Jornalismo",
-            "year": 2023
-          }
-        ]
+        ],
+        "nexoSibutramina": {
+          "title": "**A volta da sibutramina ao debate sobre o tratamento da obesidade**",
+          "author": "Nexo Jornal",
+          "summary": "Artigo que discute o _histórico controverso da sibutramina_, seus __riscos cardiovasculares__, as _mudanças na legislação brasileira_ e o **debate médico e social** em torno de seu uso para emagrecimento.",
+          "type": "Artigo Jornalístico"
+        }
       }
     },
     "nota": {
       "title": "📝 _Nota Sobre as Fontes_",
-      "paragraph": "Priorizamos fontes _oficiais, acadêmicas e de mídia_ com reconhecida credibilidade. A lista acima __não é exaustiva__, mas representa os principais tipos de referências utilizadas para a construção do conteúdo do site. Encorajamos a busca por conhecimento **mais aprofundado** diretamente nas fontes citadas."
+      "paragraph": "Priorizamos **fontes oficiais**, _acadêmicas_ e de __mídia com reconhecida credibilidade__. A lista acima é uma _seleção inicial_ e não é exaustiva, mas representa os principais tipos de referências utilizadas para a construção do conteúdo do site. Encorajamos a **busca por conhecimento mais aprofundado** diretamente nas _fontes citadas_."
     }
   },
   "glossarioPage": {
     "page": {
-      "title": "📚 **Glossário** Crítico do Corpo",
-      "subtitle": "Desvende _termos e conceitos_ fundamentais sobre corpo, saúde, __medicalização__ e padrões estéticos contemporâneos."
+      "title": "📚 **Glossário** _Crítico do Corpo_",
+      "subtitle": "Desvende **termos** e _conceitos_ fundamentais sobre corpo, saúde, __medicalização__ e padrões estéticos para uma _compreensão mais profunda_."
     },
     "alert": {
-      "title": "💡 _Conceitos Essenciais_",
-      "description": "Este glossário apresenta uma _seleção curada_ de termos para auxiliar na compreensão dos debates complexos sobre o corpo e a saúde na sociedade atual. __A linguagem utilizada busca ser acessível__, mas sem simplificar excessivamente as nuances."
+      "title": "💡 _Sobre Este Glossário_",
+      "description": "Este glossário apresenta uma **seleção curada de termos essenciais** para a discussão crítica sobre o corpo e a medicalização. _Ele não é exaustivo_, mas busca oferecer _clareza e base_ para o entendimento dos temas abordados no site. Cada termo é uma porta de entrada para __reflexões mais amplas__."
     },
     "termSectionTitle": "Termos Fundamentais",
-    "noTerms": "_Nenhum termo encontrado. Estamos trabalhando para expandir nosso glossário!_",
+    "noTerms": "_Nenhum termo disponível no momento. Estamos trabalhando para expandir esta seção!_",
     "terms": [
       {
         "id": "medicalizacao",
         "name": "**Medicalização** 🩺",
-        "definition": "A _medicalização_ refere-se ao processo pelo qual aspectos da vida humana, que antes eram considerados _normais ou sociais_, passam a ser definidos e tratados como __problemas médicos__. Isso pode incluir desde o nascimento e a morte até comportamentos, emoções e características físicas. No contexto do emagrecimento, a medicalização se manifesta na __transformação do sobrepeso e da obesidade__ (e até de corpos fora de um padrão estético específico) em 'doenças' que necessitam de _intervenção farmacológica_, muitas vezes ignorando fatores sociais, psicológicos e ambientais."
+        "definition": "_Processo pelo qual problemas não médicos_ (sociais, comportamentais, existenciais) são definidos e tratados como __questões médicas__, muitas vezes envolvendo o uso de _medicamentos_ ou _intervenções terapêuticas_. Pode levar à __patologização de aspectos normais da vida__ e à dependência de soluções farmacêuticas para questões complexas."
       },
       {
         "id": "gordofobia",
-        "name": "**Gordofobia** 혐",
-        "definition": "É o __preconceito, a discriminação e a aversão__ direcionados a pessoas gordas. A _gordofobia_ se manifesta de diversas formas, desde comentários ofensivos e piadas até a __exclusão social, profissional e a negligência médica__. Ela está profundamente enraizada em _padrões estéticos irreais_ e na crença equivocada de que o peso é unicamente uma questão de __escolha individual e falta de 'força de vontade'__, desconsiderando fatores genéticos, socioeconômicos e de saúde mental. O combate à gordofobia é essencial para uma _sociedade mais justa e inclusiva_."
+        "name": "**Gordofobia** ⚖️",
+        "definition": "_Preconceito, discriminação ou aversão_ direcionada a pessoas gordas. Manifesta-se de __formas sutis ou explícitas__, resultando em _estigmatização_, __exclusão social__ e _impactos negativos_ na saúde física e mental das vítimas. É uma **construção social** que associa o corpo gordo à _falta de saúde, preguiça ou desleixo_, ignorando a complexidade dos fatores que influenciam o peso."
       },
       {
         "id": "culturaDieta",
-        "name": "**Cultura da Dieta** 🥗 restrictive",
-        "definition": "A _Cultura da Dieta_ é um sistema de crenças que valoriza o __peso, a forma e o tamanho do corpo__ acima da saúde e do bem-estar integrais. Ela promove a ideia de que existe um _'corpo ideal'_ (geralmente magro) e que a busca por ele justifica __restrições alimentares severas__, controle excessivo e, muitas vezes, o uso de produtos e medicamentos 'milagrosos'. Essa cultura __demoniza certos alimentos__, cria ciclos de culpa e ansiedade em relação à comida e pode levar a _transtornos alimentares e uma relação disfuncional com o corpo_."
+        "name": "**Cultura da Dieta** 🥗",
+        "definition": "Um _conjunto de crenças e práticas sociais_ que valoriza a **magreza** como ideal de saúde e beleza, promove a __restrição alimentar__ como meio de alcançá-la, e _moraliza os alimentos_ (bons vs. ruins). Frequentemente leva a uma __relação disfuncional com a comida e o corpo__, perpetuando a _insatisfação corporal_ e o __ciclo de dietas__."
       },
       {
-        "id": "glp1",
+        "id": "agonistasGLP1",
         "name": "**Agonistas do GLP-1** 💉",
-        "definition": "Os _agonistas do receptor do peptídeo-1 semelhante ao glucagon (GLP-1)_ são uma classe de medicamentos inicialmente desenvolvidos para o tratamento do __diabetes tipo 2__. Eles mimetizam a ação do hormônio GLP-1, que, entre outras funções, _aumenta a secreção de insulina, retarda o esvaziamento gástrico e promove a saciedade_. Devido a esses efeitos, medicamentos como a **semaglutida** e a **liraglutida** demonstraram __eficácia na perda de peso__ e foram aprovados também para o tratamento da obesidade. Seu uso, no entanto, deve ser __estritamente acompanhado por um médico__ devido a potenciais _efeitos colaterais e riscos_."
+        "definition": "_Classe de medicamentos_ (como semaglutida, liraglutida) que imitam a ação do hormônio __GLP-1 (peptídeo-1 semelhante ao glucagon)__ naturalmente produzido no intestino. Originalmente desenvolvidos para _diabetes tipo 2_, promovem a **liberação de insulina**, _reduzem a produção de glucagon_, __retardam o esvaziamento gástrico__ e aumentam a _saciedade_, levando à perda de peso. Seu uso para obesidade requer __acompanhamento médico rigoroso__."
       },
       {
         "id": "padraoEstetico",
-        "name": "**Padrão Estético** 💃🕺",
-        "definition": "Um _padrão estético_ é um conjunto de características físicas e de aparência que são __socialmente valorizadas e consideradas 'belas'__ em uma determinada cultura e período histórico. Esses padrões são _construídos socialmente_ e __influenciados pela mídia, arte, moda e indústria da beleza__. Frequentemente, os padrões estéticos são __restritivos, irreais e excludentes__, levando à _insatisfação corporal, baixa autoestima_ e à busca por modificações corporais, incluindo o uso de medicamentos para se adequar ao ideal vigente. É crucial reconhecer a __natureza mutável e muitas vezes arbitrária__ desses padrões."
+        "name": "**Padrão Estético** 💃",
+        "definition": "Um _conjunto de características físicas_ (como tipo de corpo, traços faciais, cor de cabelo/pele) que é __valorizado e considerado ideal__ por uma determinada sociedade em um _período específico_. Esses padrões são __socialmente construídos, mutáveis ao longo do tempo e culturalmente variáveis__. A mídia e a indústria da beleza desempenham um papel crucial na __disseminação e reforço__ desses ideais, muitas vezes _inalcançáveis_ e geradores de __pressão e insatisfação__."
       },
       {
         "id": "imagemCorporal",
-        "name": "**Imagem Corporal** (Body Image) 🖼️",
-        "definition": "A _imagem corporal_ é a **percepção subjetiva** que uma pessoa tem sobre seu próprio corpo, incluindo _pensamentos, sentimentos, atitudes e comportamentos_ relacionados à aparência física. Pode ser __positiva, negativa ou neutra__. Uma imagem corporal _negativa_ está associada à insatisfação com o corpo e pode ser um fator de risco para __transtornos alimentares, depressão e ansiedade__. A construção de uma imagem corporal _positiva_ envolve autoaceitação, respeito pelo corpo e o reconhecimento de que a __saúde e o valor pessoal vão além da aparência__."
+        "name": "**Imagem Corporal** 🧘",
+        "definition": "A _percepção subjetiva_ que uma pessoa tem sobre seu __próprio corpo__, incluindo _pensamentos, sentimentos e comportamentos_ relacionados à aparência física. Uma **imagem corporal positiva** envolve _aceitação e respeito_ pelo corpo, enquanto uma __negativa__ está associada à _insatisfação, vergonha e comportamentos prejudiciais_ na tentativa de alterá-lo."
       },
       {
         "id": "dismorfiaCorporal",
-        "name": "**Dismorfia Corporal** (Body Dysmorphia) 😵",
-        "definition": "O _Transtorno Dismórfico Corporal (TDC)_ é uma condição de saúde mental caracterizada por uma __preocupação excessiva e angustiante__ com um ou mais defeitos _percebidos_ na aparência física, que são __imperceptíveis ou parecem leves para os outros__. Pessoas com TDC podem gastar horas pensando em suas 'falhas', realizar _comportamentos repetitivos_ (como verificar-se no espelho, beliscar a pele) e buscar __procedimentos estéticos ou medicamentos de forma compulsiva__. O TDC causa _sofrimento significativo_ e interfere na vida social e profissional, necessitando de __tratamento especializado__."
+        "name": "**Dismorfia Corporal** (TDC) 👁️‍🗨️",
+        "definition": "_Transtorno Dismórfico Corporal_ (TDC) é uma __condição de saúde mental__ caracterizada por uma _preocupação excessiva e angustiante_ com um ou mais __defeitos percebidos na aparência física__, que são _mínimos ou inexistentes_ para os outros. Essas preocupações causam **sofrimento significativo** e _interferem na vida diária_."
       },
       {
         "id": "pressaoEstetica",
-        "name": "**Pressão Estética** (Aesthetic Pressure) 🏋️‍♀️",
-        "definition": "A _pressão estética_ refere-se à __influência social e cultural__ que impele os indivíduos a se conformarem a _determinados padrões de beleza_. Essa pressão pode vir de diversas fontes: __mídia, redes sociais, família, amigos e até do próprio indivíduo internalizando esses ideais__. Ela pode levar à _insatisfação corporal, baixa autoestima, comportamentos alimentares disfuncionais_ e à busca por soluções rápidas para modificar o corpo, como o uso de __medicamentos para emagrecer sem necessidade médica__."
+        "name": "**Pressão Estética** 🌪️",
+        "definition": "A _influência social e cultural_ que __incentiva ou coage__ indivíduos a se conformarem a _determinados padrões de beleza_. Pode vir de __mídias, família, amigos ou da sociedade em geral__, levando a sentimentos de _inadequação, baixa autoestima_ e à busca por __modificações corporais__, por vezes arriscadas."
       },
       {
         "id": "viesDePeso",
-        "name": "**Viés de Peso** (Weight Bias/Stigma) ⚖️",
-        "definition": "O _viés de peso_ (ou estigma de peso) envolve __atitudes negativas, estereótipos e discriminação__ direcionados a indivíduos com base em seu peso corporal, especialmente aqueles com __sobrepeso ou obesidade__. Esse viés pode ocorrer em _diversos contextos_, incluindo __cuidados de saúde, emprego, educação e interações sociais__. Ele pode levar à _internalização do estigma_, resultando em __vergonha, baixa autoestima, isolamento social e piores resultados de saúde física e mental__. É crucial combater o viés de peso para promover _equidade e respeito_."
+        "name": "**Viés de Peso** (Estigma) ⚖️",
+        "definition": "_Atitudes negativas, estereótipos e discriminação_ baseados no **peso corporal** de uma pessoa, especialmente contra indivíduos com __sobrepeso ou obesidade__. O _viés de peso_ pode ocorrer em __diversos contextos__ (saúde, trabalho, educação, relações interpessoais) e tem _impactos prejudiciais_ na saúde física e mental."
       },
       {
         "id": "haes",
-        "name": "**Saúde em Todos os Tamanhos** (HAES®) ❤️‍🩹",
-        "definition": "_Health At Every Size® (HAES®)_ é uma abordagem que promove a saúde e o bem-estar __independentemente do tamanho ou peso corporal__. Seus princípios incluem: _aceitação e respeito pela diversidade de corpos, apoio a práticas de saúde que melhoram o bem-estar humano e animal, e promoção de uma alimentação flexível e intuitiva baseada na fome, saciedade e prazer_. O HAES® __desafia o foco exclusivo na perda de peso__ como principal indicador de saúde e _critica a cultura da dieta e o estigma do peso_."
+        "name": "**Saúde em Todos os Tamanhos** (HAES®) ❤️",
+        "definition": "_Health At Every Size® (HAES®)_ é uma __abordagem e movimento social__ que promove a _saúde e o bem-estar_ independentemente do tamanho corporal. Enfatiza a **aceitação corporal**, _alimentação intuitiva_, __movimento prazeroso__ e o fim da _estigmatização baseada no peso_. Critica o foco excessivo na __perda de peso como único indicador de saúde__."
       }
     ]
   },
   "mitosVerdadesPage": {
     "page": {
-      "title": "🎯 **Mitos** e Verdades Desvendados",
-      "subtitle": "_Desmistifique_ crenças populares sobre perda de peso, dietas e medicamentos com base em __evidências científicas e análises críticas__."
+      "title": "🎯 **Mitos** e _Verdades_",
+      "subtitle": "Desmistificando **crenças populares** sobre _perda de peso_, dietas e __medicamentos__ com base em _evidências científicas_."
     },
     "alert": {
       "title": "💡 _Análise Crítica de Crenças Comuns_",
-      "description": "Esta seção visa __esclarecer informações frequentemente distorcidas__ sobre emagrecimento e o uso de medicamentos. _Conhecimento é poder_ para tomar decisões mais conscientes sobre sua saúde."
+      "description": "Esta seção aborda **mitos frequentes** relacionados ao emagrecimento e ao uso de medicamentos. As _explicações_ buscam oferecer uma __perspectiva baseada em evidências__, mas lembre-se: __cada caso é único__. _Consulte sempre profissionais de saúde_ para orientação individualizada."
     },
     "itemSectionTitle": "Desvendando Mitos Comuns",
-    "itemDisclaimer": "_Lembre-se: esta informação não substitui a consulta com um profissional de saúde qualificado._",
-    "noItems": "_Nenhum mito ou verdade encontrado. Estamos trabalhando para expandir esta seção!_",
+    "itemDisclaimer": "_Esta informação é educativa e __não substitui__ o aconselhamento de um profissional de saúde qualificado._",
+    "noItems": "_Nenhum mito ou verdade listado no momento. Estamos trabalhando para expandir esta seção!_",
     "items": [
       {
         "id": "mito1",
-        "myth": "**Mito**: _Medicamentos para emagrecer são a solução mágica e definitiva para perder peso._ ✨",
+        "myth": "**Mito**: _Medicamentos para emagrecer são a solução mágica e definitiva para a perda de peso._ ✨",
         "truth": "✅ **Verdade**: _Medicamentos podem ser ferramentas úteis_, mas __não são soluções mágicas nem definitivas__.",
-        "explanation": "Eles geralmente funcionam melhor quando combinados com __mudanças sustentáveis no estilo de vida__, como dieta equilibrada e atividade física. A perda de peso pode __estagnar ou ser revertida__ após a interrupção do uso se os hábitos não forem alterados. Além disso, _todos os medicamentos possuem potenciais efeitos colaterais e riscos_ que devem ser considerados com um profissional de saúde."
+        "explanation": "Eles geralmente funcionam melhor como **parte de um plano abrangente** que inclui _mudanças no estilo de vida_ (alimentação, exercícios) e __acompanhamento profissional__. A perda de peso pode ser recuperada após a interrupção do medicamento se os _hábitos não forem mantidos_. Além disso, __todos os medicamentos têm potenciais efeitos colaterais__."
       },
       {
         "id": "mito2",
-        "myth": "**Mito**: _Se um produto para emagrecer é 'natural' ou um suplemento, não tem riscos._ 🌿",
-        "truth": "✅ **Verdade**: _'Natural' não significa inofensivo_. Muitos produtos naturais e suplementos __podem ter efeitos colaterais significativos__ e interagir com outros medicamentos.",
-        "explanation": "A __falta de regulamentação rigorosa__ para suplementos pode levar a produtos com _ingredientes não declarados ou em doses perigosas_. É crucial __desconfiar de promessas milagrosas__ e sempre discutir o uso de qualquer suplemento com um médico ou nutricionista, especialmente se você tiver condições de saúde preexistentes."
+        "myth": "**Mito**: _Se um produto para emagrecer é 'natural' ou 'à base de ervas', ele é totalmente seguro e não tem riscos._ 🌿",
+        "truth": "✅ **Verdade**: _'Natural' não significa automaticamente 'seguro' ou 'sem efeitos colaterais'._",
+        "explanation": "Muitos produtos ditos **naturais podem interagir com outros medicamentos**, causar __reações alérgicas__ ou ter _efeitos tóxicos_ se usados incorretamente ou em excesso. A __falta de regulamentação rigorosa__ para alguns suplementos também é um _problema sério_. É crucial __pesquisar e consultar um profissional__ antes de usar qualquer produto, mesmo que rotulado como 'natural'."
       },
       {
         "id": "mito3",
-        "myth": "**Mito**: _Basta tomar o remédio para emagrecer; não preciso mudar mais nada na minha vida._ 🛋️",
-        "truth": "✅ **Verdade**: A _maioria dos tratamentos farmacológicos para obesidade_ são mais eficazes como parte de um __plano de tratamento abrangente__.",
-        "explanation": "Isso inclui __reeducação alimentar, prática regular de exercícios físicos e, muitas vezes, acompanhamento psicológico__. Medicamentos podem auxiliar no controle do apetite ou metabolismo, mas _não corrigem hábitos alimentares inadequados_ nem promovem saúde cardiovascular ou mental isoladamente. A __mudança de comportamento é fundamental__ para resultados duradouros."
+        "myth": "**Mito**: _Basta tomar o remédio para emagrecer; não preciso mudar mais nada na minha rotina._ 🛋️",
+        "truth": "✅ **Verdade**: _Mudanças no estilo de vida são quase sempre essenciais para resultados sustentáveis e saudáveis._",
+        "explanation": "Medicamentos podem **auxiliar na perda de peso inicial**, mas a _manutenção a longo prazo_ e a __melhora geral da saúde__ dependem de uma **alimentação equilibrada**, prática _regular de atividade física_ e, muitas vezes, __acompanhamento psicológico__. Confiar __apenas no medicamento__ é uma _abordagem limitada e potencialmente arriscada_."
       },
       {
         "id": "mito4",
-        "myth": "**Mito**: _É só uma questão de 'força de vontade' para não precisar de medicamentos para emagrecer._ 💪",
-        "truth": "✅ **Verdade**: A obesidade é uma _condição de saúde complexa e multifatorial_, influenciada por __fatores genéticos, metabólicos, hormonais, ambientais, socioeconômicos e psicológicos__.",
-        "explanation": "Reduzir a obesidade apenas à 'falta de força de vontade' é __simplista, estigmatizante e incorreto__. Em muitos casos, _medicamentos podem ser uma intervenção médica necessária e apropriada_, assim como são para outras condições crônicas como diabetes ou hipertensão. A decisão deve ser **médica**, não um julgamento moral."
+        "myth": "**Mito**: _Usar medicamentos para emagrecer é apenas uma questão de 'força de vontade' ou 'preguiça' de fazer dieta e exercício._ 💪",
+        "truth": "✅ **Verdade**: _A obesidade é uma condição complexa e multifatorial; não se resume à força de vontade._",
+        "explanation": "**Fatores genéticos, metabólicos, socioeconômicos, emocionais e ambientais** desempenham papéis significativos. Em _alguns casos_, sob __rigorosa indicação e acompanhamento médico__, medicamentos podem ser uma _ferramenta terapêutica válida_ para tratar a obesidade como uma **doença crônica**, especialmente quando há __riscos à saúde associados__."
       },
       {
         "id": "mito5",
         "myth": "**Mito**: _Problemas de imagem corporal e a pressão por medicamentos afetam apenas pessoas com sobrepeso ou obesidade._ 👤",
-        "truth": "✅ **Verdade**: A _insatisfação com a imagem corporal e a pressão estética_ podem afetar __pessoas de todos os tamanhos e pesos__.",
-        "explanation": "A __busca incessante por um 'corpo ideal'__ imposto pela mídia e cultura pode levar indivíduos magros a desenvolverem _transtornos alimentares, dismorfia corporal_ ou a buscarem medicamentos e procedimentos __desnecessários e arriscados__. O foco deve ser na _saúde integral e na autoaceitação_, não apenas no número da balança."
+        "truth": "✅ **Verdade**: _A insatisfação com a imagem corporal e a pressão estética podem afetar pessoas de todos os pesos e tamanhos._",
+        "explanation": "A **busca por um 'corpo ideal'** imposto pela mídia e sociedade pode levar _pessoas magras_ a desenvolverem __transtornos alimentares__, usar _substâncias perigosas_ ou se submeter a __procedimentos desnecessários__. A __saúde mental e a aceitação corporal__ são importantes para _todos_, independentemente do peso."
       },
       {
         "id": "mito6",
-        "myth": "**Mito**: _Não preciso de acompanhamento médico para tomar medicamentos para emagrecer, especialmente se um amigo(a) usou e deu certo._ 🧑‍🤝‍🧑",
-        "truth": "✅ **Verdade**: O __acompanhamento médico é indispensável__ ao considerar o uso de qualquer medicamento para perda de peso.",
-        "explanation": "Cada organismo reage de forma diferente aos fármacos. Um médico poderá avaliar seu __histórico de saúde, riscos, benefícios potenciais, interações medicamentosas__ e a real necessidade do tratamento. _Automedicar-se ou seguir conselhos de leigos_ pode trazer __sérios riscos à saúde__. O que é seguro e eficaz para uma pessoa pode ser __perigoso para outra__."
+        "myth": "**Mito**: _Posso comprar medicamentos para emagrecer online sem receita; se está à venda, é seguro._ 🌐",
+        "truth": "✅ **Verdade**: _Comprar medicamentos controlados sem receita é ilegal e extremamente perigoso._",
+        "explanation": "Muitos sites vendem **produtos falsificados, contaminados ou com doses incorretas**. Medicamentos que exigem __prescrição médica__ necessitam de uma _avaliação profissional_ para determinar se são adequados e seguros para __seu caso específico__. A __automedicação__ com esses produtos pode ter _consequências graves para a saúde_."
       },
       {
         "id": "mito7",
-        "myth": "**Mito**: _Filtros de redes sociais e edições de fotos são inofensivos e apenas uma 'brincadeira'._ 🤳",
-        "truth": "✅ **Verdade**: O uso excessivo e a _exposição constante a imagens corporalmente 'perfeitas'_ e editadas podem ter __impactos negativos na autoestima e na imagem corporal__, especialmente em jovens.",
-        "explanation": "A __comparação social__ com esses ideais muitas vezes inatingíveis pode levar à _insatisfação, ansiedade, busca por validação externa_ e, em casos extremos, contribuir para o desenvolvimento de __transtornos alimentares ou dismorfia corporal__. É importante ter _consciência da artificialidade_ de muitas dessas imagens."
+        "myth": "**Mito**: _Filtros de redes sociais e aplicativos de edição de fotos são inofensivos e apenas uma forma de diversão._ 🤳",
+        "truth": "✅ **Verdade**: _O uso excessivo e a comparação com imagens filtradas podem ter impactos negativos na autoestima e na percepção da realidade._",
+        "explanation": "A **exposição constante a imagens idealizadas e muitas vezes irreais** pode levar à _internalização de padrões inatingíveis_, __aumentar a insatisfação corporal__ e _distorcer a percepção_ sobre a aparência natural das pessoas. Embora possam ser divertidos, é importante ter __consciência crítica__ sobre seus _efeitos potenciais_."
       }
     ]
   },
   "corpoHistoriaCulturaPage": {
     "page": {
-      "title": "🏛️ O **Corpo** na _História e Cultura_",
+      "title": "🏛️ **O Corpo** na _História e Cultura_",
       "subtitle": "Explore como os _padrões de beleza_ e a **percepção do corpo** mudaram ao __longo do tempo__ e em diferentes **culturas**, revelando a _natureza construída_ dos ideais estéticos."
     },
     "alert": {
       "title": "💡 _Uma Viagem no Tempo_",
-      "description": "Esta seção oferece um _panorama de diferentes concepções de beleza_ ao longo da história. Entender essa __evolução cultural__ nos ajuda a questionar os padrões atuais e a valorizar a _diversidade de corpos_."
+      "description": "Esta seção oferece um _panorama_ de como diferentes **sociedades e épocas** valorizaram _aspectos distintos_ da aparência física. É um convite à __reflexão__ sobre a _relatividade dos padrões_ e a __riqueza da diversidade humana__."
     },
-    "pointSectionTitle": "📜 Marcos Históricos e Culturais",
-    "itemDisclaimer": "_Esta é uma interpretação simplificada para fins didáticos. Cada período possui complexidades e variações regionais._",
-    "noItems": "_Nenhum marco histórico ou cultural encontrado. Estamos trabalhando para expandir esta seção!_",
+    "pointSectionTitle": "🕰️ Marcos Históricos e Culturais",
+    "itemDisclaimer": "_Esta é uma interpretação simplificada de contextos complexos. Aprofunde-se nas fontes para mais detalhes._",
+    "noItems": "_Nenhum marco histórico ou cultural listado no momento. Estamos trabalhando para expandir esta seção!_",
     "points": [
       {
         "id": "preHistoria",
-        "lucideIconName": "Flower2"
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.preHistoria.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.preHistoria.description",
+        "lucideIconName": "ImageIcon"
       },
       {
         "id": "egitoAntigo",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.egitoAntigo.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.egitoAntigo.description",
         "lucideIconName": "Scroll"
       },
       {
         "id": "greciaAntiga",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.greciaAntiga.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.greciaAntiga.description",
         "lucideIconName": "Scale"
       },
       {
-        "id": "idadeMedia",
+        "id": "romaAntiga",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.romaAntiga.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.romaAntiga.description",
         "lucideIconName": "Castle"
       },
       {
+        "id": "idadeMedia",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.idadeMedia.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.idadeMedia.description",
+        "lucideIconName": "Shield"
+      },
+      {
         "id": "renascimento",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.renascimento.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.renascimento.description",
         "lucideIconName": "Palette"
       },
       {
-        "id": "seculoXIX",
-        "lucideIconName": "Factory"
-      },
-      {
-        "id": "seculoXXAnos20",
-        "lucideIconName": "Film"
-      },
-      {
-        "id": "seculoXXAnos50",
+        "id": "seculo17Barroco",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.seculo17Barroco.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.seculo17Barroco.description",
         "lucideIconName": "Gem"
       },
       {
-        "id": "seculoXXAnos90",
-        "lucideIconName": "Tv"
+        "id": "seculo19Vitoriano",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.seculo19Vitoriano.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.seculo19Vitoriano.description",
+        "lucideIconName": "Hourglass"
       },
       {
-        "id": "seculoXXI",
+        "id": "anos1920",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.anos1920.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.anos1920.description",
+        "lucideIconName": "Film"
+      },
+      {
+        "id": "anos1950",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.anos1950.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.anos1950.description",
+        "lucideIconName": "Users"
+      },
+      {
+        "id": "anos196070",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.anos196070.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.anos196070.description",
+        "lucideIconName": "Flower2"
+      },
+      {
+        "id": "anos1980Fitness",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.anos1980Fitness.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.anos1980Fitness.description",
+        "lucideIconName": "Dumbbell"
+      },
+      {
+        "id": "anos1990HeroinChic",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.anos1990HeroinChic.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.anos1990HeroinChic.description",
+        "lucideIconName": "Paintbrush"
+      },
+      {
+        "id": "seculo21Digital",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.seculo21Digital.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.seculo21Digital.description",
         "lucideIconName": "Smartphone"
+      },
+      {
+        "id": "futuroCorpo",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.futuroCorpo.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.futuroCorpo.description",
+        "lucideIconName": "Brain"
       }
     ],
     "pointsData": {
       "preHistoria": {
-        "title": "**Pré-História**: _A Vênus da Fertilidade_ 🌱",
-        "description": "Nas _sociedades caçadoras-coletoras_, estatuetas como a **Vênus de Willendorf** (c. 25.000 a.C.) sugerem a valorização de __corpos femininos volumosos__, com seios, quadris e abdômen proeminentes. Essas características eram provavelmente associadas à _fertilidade, maternidade e à capacidade de sobrevivência_ em tempos de escassez. __A gordura corporal era um sinal de saúde e prosperidade.__"
+        "title": "**Pré-História**: _Vênus e a Fertilidade_",
+        "description": "Nas **sociedades caçadoras-coletoras**, figuras femininas com _formas volumosas_ (como a Vênus de Willendorf) eram valorizadas, possivelmente como __símbolos de fertilidade, sobrevivência e abundância__ em tempos de escassez. A capacidade de _gerar e sustentar a vida_ era primordial."
       },
       "egitoAntigo": {
-        "title": "**Egito Antigo**: _Elegância e Simetria_ 🏺",
-        "description": "A arte egípcia (c. 3100 a.C. - 30 a.C.) retrata figuras _esguias, com ombros largos, cintura fina e quadris estreitos_, tanto para homens quanto para mulheres. A __simetria facial e corporal era altamente valorizada__. Maquiagem elaborada, como o _kohl nos olhos_, e perucas eram comuns. A juventude e a aparência saudável eram ideais, refletindo uma cultura que também se preocupava com a __vida após a morte e a preservação do corpo__."
+        "title": "**Egito Antigo**: _Elegância e Simetria_",
+        "description": "Os **egípcios valorizavam corpos esguios e simétricos**, tanto para homens quanto para mulheres. _Olhos delineados, perucas elaboradas e joias_ complementavam a estética. A __juventude e a vitalidade__ eram ideais representados na arte e nos hieróglifos."
       },
       "greciaAntiga": {
         "title": "**Grécia Antiga**: _A Beleza da Proporção e Harmonia_ 💪",
-        "description": "Na **Grécia Antiga** (c. 800 a.C. - 146 a.C.), o ideal de beleza, especialmente masculina, era centrado na _proporção, harmonia e no corpo atlético_. Esculturas como o **Doríforo de Policleto** buscavam o _'cânone'_ da perfeição matemática. Para as mulheres, um corpo mais curvilíneo e pálido era apreciado. A __nudez atlética masculina era celebrada__ nos Jogos Olímpicos, enquanto a _nudez feminina era mais restrita_. A beleza física era vista como um reflexo da __beleza interior e da virtude__."
+        "description": "Na **Grécia Antiga**, o ideal de beleza, especialmente o masculino, era centrado na _proporção atlética, músculos definidos e harmonia_ das formas (conceito de _symmetria_). Filósofos como __Platão e Aristóteles__ associavam a _beleza física à virtude e ao bem_. As esculturas clássicas exemplificam esse ideal."
+      },
+      "romaAntiga": {
+        "title": "**Roma Antiga**: _Força, Status e Influências Gregas_",
+        "description": "Os **romanos absorveram muitos ideais gregos**, mas também valorizavam a _robustez e a força_ como sinais de **poder e status militar**. As mulheres buscavam uma _pele clara e cabelos elaborados_. O __banho público__ era central na cultura corporal e social."
       },
       "idadeMedia": {
-        "title": "**Idade Média Europeia**: _O Corpo Espiritualizado e a Modéstia_ ⛪",
-        "description": "Durante a _Idade Média_ (c. século V - XV), a **ênfase cultural estava na espiritualidade e na religião cristã**. O corpo era frequentemente visto como _fonte de pecado e tentação_. A __modéstia e o recato eram virtudes__, e as roupas cobriam a maior parte do corpo. O ideal de beleza feminina incluía _pele pálida, cabelos loiros e testa alta_. Corpos muito magros podiam ser associados à __santidade e ao ascetismo__."
+        "title": "**Idade Média**: _O Corpo como Fonte de Pecado e Redenção_",
+        "description": "Com a **ascensão do Cristianismo**, a percepção do corpo mudou. Ele passou a ser visto como _fonte de pecado e tentação_, e a __modéstia e o ascetismo__ eram valorizados. A _beleza ideal feminina_ incluía __pele pálida, cabelos loiros e uma testa alta__, com o corpo frequentemente oculto por vestes longas."
       },
       "renascimento": {
-        "title": "**Renascimento**: _A Celebração das Curvas e da Humanidade_ 🎨",
-        "description": "No _Renascimento Europeu_ (séculos XIV - XVI), houve um **ressurgimento do interesse pela arte e filosofia clássicas**. A beleza feminina celebrada em pinturas como **'O Nascimento de Vênus' de Botticelli** incluía _corpos mais cheios, com curvas suaves, abdômen arredondado e pele clara_. A __humanidade e a beleza natural__ eram valorizadas, em contraste com a austeridade medieval. A _proporção e a harmonia_ ainda eram importantes, mas com uma interpretação mais naturalista."
+        "title": "**Renascimento**: _A Redescoberta e Celebração das Curvas_ 🎨",
+        "description": "O **Renascimento** trouxe uma _redescoberta dos ideais clássicos_, mas com uma nova apreciação pelas __formas mais cheias e curvilíneas__, especialmente no corpo feminino. Obras de artistas como _Ticiano e Botticelli_ celebravam a **sensualidade e a vitalidade** de corpos _arredondados e pele rosada_."
       },
-      "seculoXIX": {
-        "title": "**Século XIX (Era Vitoriana)**: _O Espartilho e a Fragilidade Idealizada_  corset",
-        "description": "Na _Era Vitoriana_ (1837-1901), o ideal de beleza feminina era caracterizado pela __cintura extremamente fina__, alcançada pelo uso de __espartilhos apertados__, que moldavam o corpo em uma silhueta de 'S'. A _aparência de fragilidade, delicadeza e palidez_ era desejável. Para os homens, uma _postura ereta, barba e uma aparência de respeitabilidade_ eram valorizadas. As __restrições impostas pelos espartilhos__ tinham sérias implicações para a saúde das mulheres."
+      "seculo17Barroco": {
+        "title": "**Século XVII (Barroco)**: _Opulência e Volume_",
+        "description": "A era **Barroca** valorizava a _opulência e o volume_. Corpos __mais robustos e com curvas generosas__ eram vistos como _sinal de riqueza e saúde_. As pinturas de _Rubens_ são um exemplo icônico dessa estética, com figuras femininas __voluptuosas e cheias de vida__."
       },
-      "seculoXXAnos20": {
-        "title": "**Século XX (Anos 20)**: _A 'Melindrosa' e a Juventude Andrógina_ 💃",
-        "description": "Os _'Loucos Anos 20'_ trouxeram uma __revolução nos costumes e na moda__. O ideal feminino tornou-se mais _andrógino e juvenil_: cabelos curtos (estilo 'bob'), __silhueta reta, sem curvas acentuadas__, e seios pequenos. As 'melindrosas' (_flappers_) desafiavam as normas tradicionais com _vestidos mais curtos, maquiagem ousada e um estilo de vida mais independente_. A __liberdade e a modernidade__ eram as palavras de ordem."
+      "seculo19Vitoriano": {
+        "title": "**Século XIX (Era Vitoriana)**: _O Espartilho e a Fragilidade Idealizada_",
+        "description": "A **Era Vitoriana** impôs um _ideal de fragilidade e delicadeza_ para as mulheres, simbolizado pelo __uso extremo do espartilho__ para afinar a cintura a proporções _drásticas e muitas vezes prejudiciais à saúde_. A __palidez e a aparência doentia__ podiam ser consideradas _atraentes_, refletindo uma _moralidade rígida_."
       },
-      "seculoXXAnos50": {
-        "title": "**Século XX (Anos 50)**: _As Curvas Voluptuosas e o Glamour de Hollywood_ 🎬",
-        "description": "Após a Segunda Guerra Mundial, os _anos 50_ viram o retorno de um ideal de beleza feminina mais __curvilíneo e voluptuoso__, personificado por estrelas de Hollywood como **Marilyn Monroe**. A _silhueta 'ampulheta'_ (seios fartos, cintura fina, quadris largos) era o padrão. O __glamour, a feminilidade exacerbada e uma aparência impecável__ eram altamente valorizados. Para os homens, a imagem do _'provedor'_ e uma aparência alinhada eram comuns."
+      "anos1920": {
+        "title": "**Anos 1920**: _A 'Melindrosa' e a Silhueta Andrógina_",
+        "description": "Os **loucos anos 20** trouxeram uma _revolução nos costumes e na moda_. A _silhueta feminina ideal_ tornou-se __mais andrógina, reta e esguia__, com __seios pequenos e quadris estreitos__. Cabelos curtos e uma _atitude mais independente_ marcaram a era das 'melindrosas'."
       },
-      "seculoXXAnos90": {
-        "title": "**Século XX (Anos 90)**: _O 'Heroin Chic' e a Magreza Extrema_ 🎸",
-        "description": "Os _anos 90_ foram marcados pelo surgimento do padrão estético conhecido como __'heroin chic'__. Esse ideal valorizava uma _magreza extrema, quase andrógina, com aparência pálida, olheiras e um ar de indiferença_. Modelos como **Kate Moss** personificaram esse visual. Houve uma __forte crítica__ a esse padrão por sua _associação com o uso de drogas e por promover uma imagem corporal potencialmente não saudável_."
+      "anos1950": {
+        "title": "**Anos 1950**: _Curvas Voluptuosas e o Glamour de Hollywood_",
+        "description": "Após a austeridade da guerra, os **anos 50** viram o retorno da valorização das _curvas femininas_, com a __figura da 'ampulheta'__ (cintura fina, seios e quadris fartos) popularizada por _ícones de Hollywood_ como Marilyn Monroe. A __feminilidade e o glamour__ estavam em alta."
       },
-      "seculoXXI": {
-        "title": "**Século XXI**: _Diversidade, Fitness e a Pressão das Redes Sociais_ 🤳",
-        "description": "O início do _século XXI_ trouxe um discurso crescente sobre __diversidade de corpos e positividade corporal__, mas, paradoxalmente, também viu a ascensão de _novas pressões estéticas_ impulsionadas pelas **redes sociais**. O ideal de 'corpo fitness' (magro, mas tonificado e musculoso), a busca por _procedimentos estéticos e a popularização de filtros_ coexistem com movimentos de aceitação. A __medicalização da aparência__ continua forte, com o uso de medicamentos para emagrecer sendo amplamente discutido e, por vezes, banalizado online. _A disputa pela narrativa do corpo ideal é mais intensa do que nunca._"
+      "anos196070": {
+        "title": "**Anos 1960 e 1970**: _A Magreza Extrema e a Contracultura_",
+        "description": "As décadas de **1960 e 1970** trouxeram uma _mudança radical_, com o ideal de __magreza extrema__ (como a modelo Twiggy) ganhando destaque. A _contracultura_ também influenciou a moda, com uma estética mais __natural e individualista__, mas a _pressão pela magreza_ se intensificou."
+      },
+      "anos1980Fitness": {
+        "title": "**Anos 1980**: _A Era do Fitness e o Corpo Atlético_",
+        "description": "Os **anos 80** foram marcados pela _explosão da cultura fitness_. O corpo ideal era __atlético, tonificado e bronzeado__, tanto para homens quanto para mulheres. _Aeróbica, academias e roupas de ginástica_ se tornaram símbolos da época, com uma __forte ênfase na performance física e na aparência saudável__."
+      },
+      "anos1990HeroinChic": {
+        "title": "**Anos 1990**: _O 'Heroin Chic' e a Magreza Andrógina_",
+        "description": "Os **anos 90** viram a ascensão do _'heroin chic'_, um padrão estético caracterizado por uma __magreza extrema, palidez, olheiras e uma aparência andrógina e um tanto niilista__. Esse ideal, __controverso e criticado por promover uma imagem não saudável__, marcou a moda e a cultura pop da década."
+      },
+      "seculo21Digital": {
+        "title": "**Século XXI**: _A Era Digital, Diversidade e Pressões Contraditórias_ 📱",
+        "description": "O **século XXI** é marcado por _pressões contraditórias_: por um lado, há um __movimento crescente por diversidade corporal e aceitação__ (_body positivity_). Por outro, as __redes sociais e filtros__ intensificam a busca por um _ideal de perfeição muitas vezes inatingível e editado_, alimentando a _comparação e a insatisfação_. A **medicalização da beleza** e o uso de tecnologias para modificar o corpo são temas centrais."
+      },
+      "futuroCorpo": {
+        "title": "**O Futuro do Corpo**: _Tecnologia, Ética e Autonomia_ 🔮",
+        "description": "O _futuro da percepção corporal_ será cada vez mais influenciado por **avanços tecnológicos** (IA, modificações genéticas, interfaces cérebro-máquina), __realidade virtual e aumentada__. Surgem _questões éticas profundas_ sobre __autonomia corporal, identidade e os limites da intervenção humana__. A busca por uma _relação mais saudável e autêntica_ com o corpo continua sendo um **desafio central**."
       }
     },
     "error": {
-      "invalidPointTitle": "Título Inválido",
-      "invalidPointDescription": "Descrição do ponto cultural inválida ou não encontrada."
+      "invalidPointTitle": "_Título do Ponto Inválido_",
+      "invalidPointDescription": "_Descrição do ponto de referência cultural não encontrada ou inválida._"
     }
   },
   "politicaDeUsoPage": {
     "page": {
-      "title": "**Política de Uso** e _Termos de Serviço_ 📜",
-      "subtitle": "Leia atentamente nossos __termos e condições__ antes de utilizar o site _Corpo em Disputa_."
+      "title": "📜 **Política** de _Uso_",
+      "subtitle": "Conheça os **termos e condições** para a _utilização_ deste site informativo."
     },
     "alert": {
-      "title": "ℹ️ _Informações Importantes_",
-      "description": "Ao acessar e utilizar o site **Corpo em Disputa**, você concorda em cumprir os termos estabelecidos nesta política. __Se não concordar com qualquer parte, não utilize nossos serviços.__"
+      "title": "⚠️ _Leia com Atenção_",
+      "description": "Ao _acessar e utilizar_ o site **Corpo em Disputa**, você __concorda em cumprir__ os termos descritos nesta política. Caso _não concorde_, por favor, __não utilize o site__."
     },
     "sections": {
       "acceptance": {
-        "title": "1. _Aceitação dos Termos_",
-        "content": "Bem-vindo(a) ao **Corpo em Disputa**! Ao navegar e utilizar este site, você __concorda integralmente__ com os presentes Termos de Uso e nossa Política de Privacidade. Estes termos regem a sua relação com o nosso conteúdo e serviços. _Caso discorde de qualquer ponto, pedimos que não prossiga com a utilização._"
+        "title": "1. Aceitação dos Termos",
+        "content": "O acesso e uso do site **Corpo em Disputa** implicam na _aceitação integral_ destes Termos de Uso e da nossa Política de Privacidade. Se você __não concorda__ com qualquer parte destes termos, __não deverá utilizar o site__. Reservamo-nos o direito de _modificar_ estes termos a qualquer momento."
       },
       "contentUse": {
-        "title": "2. _Uso do Conteúdo_",
-        "content": "Todo o conteúdo publicado no **Corpo em Disputa**, incluindo textos, imagens (exceto quando indicado o contrário), logotipos e design, é de __propriedade intelectual do projeto ou licenciado para uso__ e protegido pelas leis de direitos autorais. O conteúdo é oferecido para _fins informativos e educacionais_. **Não é permitida a reprodução, distribuição ou modificação** do material sem autorização prévia e expressa, __exceto para uso pessoal e não comercial__, desde que citada a fonte."
+        "title": "2. Uso do Conteúdo",
+        "content": "Todo o conteúdo publicado neste site, incluindo textos, gráficos, logos, ícones, imagens, e compilações de dados, é de __propriedade do Corpo em Disputa__ ou de seus parceiros e é protegido pelas leis de _direitos autorais_. O conteúdo é fornecido para __fins informativos e educacionais__ e _não deve ser interpretado como aconselhamento médico_. Você pode utilizar o conteúdo para _fins pessoais e não comerciais_, desde que __mantenha todos os avisos de direitos autorais__ e outras notificações de propriedade."
       },
       "liability": {
-        "title": "3. __Limitação de Responsabilidade__",
-        "content": "As informações contidas no **Corpo em Disputa** são fornecidas com o intuito de _promover o debate crítico e a educação em saúde_, mas __NÃO substituem o aconselhamento médico, diagnóstico ou tratamento profissional__. As decisões sobre sua saúde devem ser tomadas em conjunto com profissionais qualificados. _Não nos responsabilizamos pelo uso inadequado das informações aqui apresentadas_ nem por quaisquer consequências diretas ou indiretas de ações baseadas neste conteúdo. __Procure sempre um médico ou outro profissional de saúde qualificado__ para esclarecer quaisquer dúvidas que possa ter sobre uma condição médica."
+        "title": "3. Limitação de Responsabilidade",
+        "content": "O **Corpo em Disputa** se esforça para manter as informações _atualizadas e precisas_, mas __não garante a exatidão, aplicabilidade ou integridade__ de todo o conteúdo. O uso das informações aqui contidas é de __sua inteira responsabilidade__. O site __não se responsabiliza por quaisquer danos__ diretos ou indiretos decorrentes do uso ou da incapacidade de usar as informações aqui apresentadas. _Nenhuma informação substitui a consulta com um profissional de saúde qualificado_."
       },
       "externalLinks": {
-        "title": "4. _Links para Sites de Terceiros_",
-        "content": "Nosso site pode conter _links para sites e recursos de terceiros_ (ex: artigos científicos, portais de notícias, órgãos oficiais). Esses links são fornecidos __apenas para sua conveniência e informação__. **Não temos controle sobre o conteúdo, precisão ou políticas de privacidade** desses sites externos e _não endossamos nem nos responsabilizamos por eles_. A navegação para sites de terceiros é de sua __inteira responsabilidade__."
+        "title": "4. Links Externos",
+        "content": "Nosso site pode conter _links para sites de terceiros_ que não são operados por nós. Esses links são fornecidos apenas para __sua conveniência e informação__. Não temos controle sobre o conteúdo desses sites e __não nos responsabilizamos por suas políticas de privacidade ou práticas__. A inclusão de qualquer link _não implica endosso_ do material ou qualquer associação com seus operadores."
       },
       "modifications": {
-        "title": "5. _Modificações da Política e do Conteúdo_",
-        "content": "Reservamo-nos o direito de __modificar ou atualizar estes Termos de Uso e o conteúdo do site a qualquer momento__, sem aviso prévio. _É sua responsabilidade revisar esta política periodicamente_. O uso continuado do site após quaisquer alterações implica na sua **aceitação dos novos termos e do conteúdo atualizado**."
+        "title": "5. Modificações nos Termos e no Site",
+        "content": "Reservamo-nos o direito de __modificar, suspender ou descontinuar_ qualquer aspecto do site **Corpo em Disputa** a qualquer momento, incluindo a _disponibilidade de qualquer funcionalidade, banco de dados ou conteúdo_, sem aviso prévio ou responsabilidade. Também podemos _alterar estes Termos de Uso_ periodicamente. Seu __uso continuado do site__ após tais modificações constitui _aceitação dos novos termos_."
       },
       "contact": {
-        "title": "6. _Contato para Dúvidas_",
-        "content": "Se você tiver _qualquer dúvida ou preocupação_ sobre esta Política de Uso, por favor, entre em contato conosco através dos canais indicados no rodapé do site. __Seu feedback é importante para nós__."
+        "title": "6. Contato",
+        "content": "Se você tiver _dúvidas ou preocupações_ sobre estes Termos de Uso, entre em contato conosco através dos __canais apropriados__ que possam ser disponibilizados no site. (Nota: _Funcionalidade de contato direto não implementada neste protótipo_)."
       }
     }
+  },
+  "lang": {
+    "pt": "Português",
+    "en": "Inglês"
   }
 }

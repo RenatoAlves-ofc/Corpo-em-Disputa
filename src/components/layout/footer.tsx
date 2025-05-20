@@ -18,7 +18,7 @@ import { useLanguage } from "@/contexts/language-context";
 import { DelayedLink } from "@/components/shared/delayed-link";
 import { cn } from "@/lib/utils";
 
-// Helper function to safely get and format translated string with markup
+// Refined helper function
 const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any, replacements?: Record<string, string>): string => {
   if (typeof textKey !== 'string' || !textKey) {
     // console.warn(`[Footer] getFormattedHtml called with invalid key: ${textKey}`);
@@ -26,17 +26,16 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
   }
   const rawText = tFunction(textKey, replacements);
 
-  // If tFunction returns the key itself (translation not found), don't apply markdown
-  // UNLESS the key itself was meant to have placeholders (very unlikely for a fallback key).
-  if (rawText === textKey && !Object.keys(replacements || {}).some(p => textKey.includes(`{{${p}}}`))) {
-      return rawText;
-  }
-  
   if (typeof rawText === 'string') {
-    return rawText
-      .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
-      .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
-      .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
+    // Only apply markdown formatting if a translation was found (rawText is different from textKey)
+    if (rawText !== textKey) { 
+      return rawText
+        .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
+        .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
+    }
+    // If rawText is the same as textKey (translation failed or no markdown in translation), return it as is.
+    return rawText;
   }
   // console.warn(`[Footer] Translation for key '${textKey}' was NOT a string. Received:`, rawText, `Type: ${typeof rawText}. Falling back to the key itself.`);
   return textKey; // Fallback to the original key if rawText is not a string
@@ -44,11 +43,11 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
 
 
 export default function Footer() {
-  const { t, language, isLoadingTranslations } = useLanguage(); // Adicionado isLoadingTranslations
+  const { t, language, isLoadingTranslations } = useLanguage();
   const { toast } = useToast();
   const [currentUrl, setCurrentUrl] = useState('');
   const [currentYear, setCurrentYear] = useState('');
-  const [siteTitle, setSiteTitle] = useState('');
+  const [siteTitle, setSiteTitle] = useState<string | null>(null); // Initialize as null
   
   const [isSharePopoverOpen, setIsSharePopoverOpen] = useState(false);
   const [isQrCodePopoverOpen, setIsQrCodePopoverOpen] = useState(false); 
@@ -57,25 +56,30 @@ export default function Footer() {
 
   useEffect(() => {
     setIsClient(true);
-    if (typeof window !== "undefined") {
-      setCurrentUrl(window.location.href);
-    }
-    setCurrentYear(new Date().getFullYear().toString());
+    setCurrentUrl(window.location.href);
+    const year = new Date().getFullYear().toString();
+    // console.log("[Footer] Setting currentYear:", year);
+    setCurrentYear(year);
   }, []);
 
   useEffect(() => {
-    if (isClient && !isLoadingTranslations) { // Adicionado !isLoadingTranslations
+    if (isClient && !isLoadingTranslations) {
       const translatedSiteTitle = t('siteTitle');
+      // console.log("[Footer] Attempting to set siteTitle. isLoadingTranslations:", isLoadingTranslations, "Translated siteTitle:", translatedSiteTitle);
       if (translatedSiteTitle && translatedSiteTitle !== 'siteTitle') {
         setSiteTitle(translatedSiteTitle);
       } else {
-        setSiteTitle("Corpo em Disputa"); // Default/fallback site title
+        // console.log("[Footer] Fallback: siteTitle key not found or same as key. Using default.");
+        setSiteTitle("Corpo em Disputa"); 
       }
+    } else if (isLoadingTranslations) {
+        // console.log("[Footer] Translations loading, resetting siteTitle to null");
+        setSiteTitle(null); // Reset if translations are loading again
     }
-  }, [isClient, t, language, isLoadingTranslations]);  // Adicionado isLoadingTranslations
+  }, [isClient, t, language, isLoadingTranslations]);
   
   const handleCopyLink = async () => {
-    if (!currentUrl || isLoadingTranslations) return; // Adicionado isLoadingTranslations
+    if (!currentUrl || isLoadingTranslations) return;
     try {
       await navigator.clipboard.writeText(currentUrl);
       toast({
@@ -93,7 +97,7 @@ export default function Footer() {
   };
 
   const handlePrimaryShareAction = async () => {
-    if (!currentUrl || !isClient || isLoadingTranslations) return; // Adicionado isLoadingTranslations
+    if (!currentUrl || !isClient || isLoadingTranslations) return;
 
     const shareData = {
       title: document.title, 
@@ -113,7 +117,7 @@ export default function Footer() {
             variant: "default"
           });
         } else if (err.name === 'NotAllowedError') {
-          console.warn("Permissão para Web Share API negada. Recorrendo à cópia do link.", err);
+          // console.warn("Permissão para Web Share API negada. Recorrendo à cópia do link.", err);
           toast({
             title: t('footer.toast.shareUnavailableTitle'),
             description: t('footer.toast.shareUnavailableDescription'), 
@@ -121,7 +125,7 @@ export default function Footer() {
           });
           await handleCopyLink(); 
         } else {
-          console.error("Erro inesperado ao usar Web Share API. Recorrendo à cópia do link.", err);
+          // console.error("Erro inesperado ao usar Web Share API. Recorrendo à cópia do link.", err);
           toast({
             title: t('footer.toast.shareErrorTitle'),
             description: t('footer.toast.shareErrorDescription'),
@@ -135,6 +139,8 @@ export default function Footer() {
     }
   };
   
+  // // console.log("[Footer] Rendering. isClient:", isClient, "isLoadingTranslations:", isLoadingTranslations, "currentYear:", currentYear, "siteTitle:", siteTitle);
+
   return (
     <footer className="border-t py-8 bg-background text-muted-foreground">
       <div className="container mx-auto px-4">
@@ -147,15 +153,19 @@ export default function Footer() {
                 <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine1', t, { year: currentYear, siteName: siteTitle }) }} />
                 <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine2', t) }} />
               </>
-            ) : null}
+            ) : (
+              null // Render nothing for this section if translations are not ready
+            )}
           </div>
 
           {/* Center Column */}
           <div className="flex flex-col items-center space-y-2 md:items-center">
             {isClient && !isLoadingTranslations ? (
               <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.contentUpdated', t) }} />
-            ) : null}
-            {isClient && !isLoadingTranslations && (
+            ) : (
+              null // Render nothing
+            )}
+            {isClient && !isLoadingTranslations ? (
               <Popover open={isSharePopoverOpen} onOpenChange={setIsSharePopoverOpen}>
                 <PopoverTrigger asChild>
                   <Button variant="outline" size="sm" className="hover-scale-103">
@@ -194,11 +204,11 @@ export default function Footer() {
                             <button 
                               onClick={() => { setIsQrDialogOpen(true); setIsQrCodePopoverOpen(false); setIsSharePopoverOpen(false); }} 
                               className="cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring rounded-md overflow-hidden"
-                              aria-label={t('footer.qrAltExpand')}
+                              aria-label={getFormattedHtml('footer.qrAltExpand', t)}
                             >
                               <Image
                                 src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(currentUrl)}&format=png`}
-                                alt={t('footer.qrAltForPage', { url: currentUrl })}
+                                alt={getFormattedHtml('footer.qrAltForPage', t, { url: currentUrl })}
                                 width={150}
                                 height={150}
                                 data-ai-hint="qr code"
@@ -216,6 +226,8 @@ export default function Footer() {
                   </div>
                 </PopoverContent>
               </Popover>
+            ) : (
+              null // Render nothing
             )}
           </div>
 
@@ -232,7 +244,9 @@ export default function Footer() {
                   <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.policyLink', t) }} />
                 </DelayedLink>
               </>
-            ) : null}
+            ) : (
+             null // Render nothing
+            )}
           </div>
         </div>
       </div>
@@ -251,7 +265,7 @@ export default function Footer() {
             <div className="flex justify-center py-2">
                 <Image
                   src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(currentUrl)}&format=png`}
-                  alt={t('footer.qrAltExpandedForPage', { url: currentUrl })}
+                  alt={getFormattedHtml('footer.qrAltExpandedForPage', t, { url: currentUrl })}
                   width={250}
                   height={250}
                   data-ai-hint="qr code"

@@ -36,7 +36,7 @@ export default function Footer() {
   const { t, language } = useLanguage();
   const { toast } = useToast();
   const [currentUrl, setCurrentUrl] = useState('');
-  const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
+  const [currentYear, setCurrentYear] = useState('');
   
   const [isSharePopoverOpen, setIsSharePopoverOpen] = useState(false);
   const [isQrCodePopoverOpen, setIsQrCodePopoverOpen] = useState(false); 
@@ -48,9 +48,7 @@ export default function Footer() {
     if (typeof window !== "undefined") {
       setCurrentUrl(window.location.href);
     }
-    // currentYear is fine to be initialized above for SSR, 
-    // but if it caused issues, it could be moved here too.
-    // For now, the diff doesn't point to currentYear directly as the mismatch source.
+    setCurrentYear(new Date().getFullYear().toString());
   }, []);
   
   const handleCopyLink = async () => {
@@ -114,8 +112,6 @@ export default function Footer() {
     }
   };
   
-  const siteTitle = isClient ? t('siteTitle') : "Corpo em Disputa";
-
   return (
     <footer className="border-t py-8 bg-background text-muted-foreground">
       <div className="container mx-auto px-4">
@@ -125,19 +121,19 @@ export default function Footer() {
           <div className="text-center md:text-left space-y-1">
             {isClient ? (
               <>
-                <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine1', t, { year: currentYear.toString(), siteName: siteTitle }) }} />
+                <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine1', t, { year: currentYear, siteName: t('siteTitle') }) }} />
                 <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine2', t) }} />
               </>
             ) : (
               <>
-                <p></p>
+                <p></p> 
                 <p></p>
               </>
             )}
           </div>
 
           {/* Center Column */}
-          <div className="flex flex-col items-center space-y-2">
+          <div className="flex flex-col items-center space-y-2 md:items-center">
             {isClient ? (
               <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.contentUpdated', t) }} />
             ) : (
@@ -257,3 +253,4 @@ export default function Footer() {
     </footer>
   );
 }
+

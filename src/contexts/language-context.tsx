@@ -22,17 +22,17 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 async function loadTranslations(language: Language): Promise<Translations> {
   try {
     const fetchPath = `/locales/${language}/home.json?v=${new Date().getTime()}`;
-    // console.log(`LanguageContext: Attempting to load ${fetchPath}`);
+    // console.log(`[LanguageContext] Attempting to load ${fetchPath}`);
     const response = await fetch(fetchPath);
     if (!response.ok) {
-      console.error(`LanguageContext: Failed to load translations for ${language} from ${fetchPath}: ${response.statusText}`);
+      console.error(`[LanguageContext] Failed to load translations for ${language} from ${fetchPath}: ${response.statusText}`);
       return {};
     }
     const loadedData = await response.json();
-    // console.log(`LanguageContext: Successfully loaded translations for ${language}`, loadedData);
+    // console.log(`[LanguageContext] Successfully loaded translations for ${language}:`, JSON.stringify(loadedData).substring(0,200));
     return loadedData;
   } catch (error) {
-    console.error(`LanguageContext: Error loading translations for ${language}:`, error);
+    console.error(`[LanguageContext] Error loading translations for ${language}:`, error);
     return {};
   }
 }
@@ -57,7 +57,6 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
     // console.log(`[LanguageContext] t() called with key: "${key}", current language: "${language}"`);
     // console.log("[LanguageContext] Current translations object keys:", Object.keys(translations));
 
-
     if (typeof key !== 'string' || !key) {
       // console.warn(`[LanguageContext] t() called with invalid key (not a string or empty): Received - ${typeof key} - "${key}". Returning empty string.`);
       return '';
@@ -77,33 +76,29 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
       }
     }
     
-    if (!found) {
-      // console.warn(`[LanguageContext] Translation key NOT FOUND: "${key}" for language "${language}". Returning key as fallback.`);
-      if (replacements) {
-          return Object.entries(replacements).reduce((acc, [placeholder, value]) => {
-              return acc.replace(new RegExp(`{{${placeholder}}}`, 'g'), value);
-          }, key);
-      }
-      return key;
-    }
-
-    if (typeof result === 'string') {
-        if (replacements) {
-            return Object.entries(replacements).reduce((acc, [placeholder, value]) => {
-                return acc.replace(new RegExp(`{{${placeholder}}}`, 'g'), value);
-            }, result);
+    if (found) { // If the key path was successfully traversed
+        if (typeof result === 'string') { // And the final result is a string
+            if (replacements) {
+                return Object.entries(replacements).reduce((acc, [placeholder, value]) => {
+                    // Ensure value is a string before replacing, otherwise use an empty string or a default
+                    const replacementValue = typeof value === 'string' ? value : '';
+                    return acc.replace(new RegExp(`{{${placeholder}}}`, 'g'), replacementValue);
+                }, result); // Apply replacements to the *translated string*
+            }
+            return result; // Return the translated string
         }
-        return result;
+        // If the result is an array or object (e.g., for list of terms), return it directly
+        if (Array.isArray(result) || (typeof result === 'object' && result !== null)) {
+            // console.log(`[LanguageContext] Returning non-string for key "${key}":`, result);
+            return result;
+        }
     }
 
-    // If the result is an array or object (e.g., for list of terms), return it directly
-    if (Array.isArray(result) || (typeof result === 'object' && result !== null)) {
-        // console.log(`[LanguageContext] Returning non-string for key "${key}":`, result);
-        return result;
-    }
+    // If key not found, or result is not string/array/object after traversal
+    // console.warn(`[LanguageContext] Translation key NOT FOUND or resolved to unexpected type: "${key}" for language "${language}". Type: ${typeof result}. Value: ${result}. Returning key as fallback.`);
+    // DO NOT apply replacements to the key itself if it's a fallback.
+    return key; 
 
-    // console.warn(`[LanguageContext] Translation key resolved to unexpected type or undefined: "${key}" for language "${language}". Type: ${typeof result}. Value: ${result}. Returning key as fallback.`);
-    return key;
   }, [translations, language]); 
 
   const contextValue = useMemo(() => ({
@@ -127,3 +122,4 @@ export const useLanguage = (): LanguageContextType => {
   }
   return context;
 };
+

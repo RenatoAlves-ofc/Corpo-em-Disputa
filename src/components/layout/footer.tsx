@@ -19,24 +19,24 @@ import { DelayedLink } from "@/components/shared/delayed-link";
 import { cn } from "@/lib/utils";
 
 // Helper function to safely get and format translated string with markup (for non-toast content)
-const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any): string => {
-  const rawText = tFunction(textKey);
+const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any, replacements?: Record<string, string>): string => {
+  const rawText = tFunction(textKey, replacements); // Pass replacements here
   if (typeof rawText === 'string') {
     return rawText
       .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
       .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
       .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
   }
-  // console.warn(`[Footer] Translation for key '${textKey}' was NOT a string. Received:`, rawText, `Type: ${typeof rawText}. Falling back to the key itself.`);
+  console.warn(`[Footer] Translation for key '${textKey}' was NOT a string. Received:`, rawText, `Type: ${typeof rawText}. Falling back to the key itself.`);
   return typeof textKey === 'string' ? textKey : '';
 };
 
 
 export default function Footer() {
   const { t, language } = useLanguage();
-  const currentYear = new Date().getFullYear();
   const { toast } = useToast();
   const [currentUrl, setCurrentUrl] = useState('');
+  const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
   
   const [isSharePopoverOpen, setIsSharePopoverOpen] = useState(false);
   const [isQrCodePopoverOpen, setIsQrCodePopoverOpen] = useState(false); 
@@ -48,6 +48,7 @@ export default function Footer() {
     if (typeof window !== "undefined") {
       setCurrentUrl(window.location.href);
     }
+    setCurrentYear(new Date().getFullYear());
   }, []);
   
   const handleCopyLink = async () => {
@@ -92,7 +93,7 @@ export default function Footer() {
           console.warn("Permissão para Web Share API negada. Recorrendo à cópia do link.", err);
           toast({
             title: t('footer.toast.shareUnavailableTitle'),
-            description: t('footer.toast.shareUnavailableDescription'),
+            description: t('footer.toast.shareUnavailableDescription'), // Ensure this key exists or provide a default
             variant: "default", 
           });
           await handleCopyLink(); 
@@ -120,19 +121,19 @@ export default function Footer() {
           
           {/* Left Column */}
           <div className="text-center md:text-left space-y-1">
-             <p dangerouslySetInnerHTML={{ __html: t('footer.copyrightText', { year: currentYear.toString(), siteName: siteTitle }) }} />
-             <p dangerouslySetInnerHTML={{ __html: t('footer.allRightsReserved') }} />
+             <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine1', t, { year: currentYear.toString(), siteName: siteTitle }) }} />
+             <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine2', t) }} />
           </div>
 
           {/* Center Column */}
           <div className="flex flex-col items-center space-y-2">
-            <p dangerouslySetInnerHTML={{ __html: t('footer.contentUpdated2025') }} />
+            <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.contentUpdated', t) }} />
             {isClient && (
               <Popover open={isSharePopoverOpen} onOpenChange={setIsSharePopoverOpen}>
                 <PopoverTrigger asChild>
                   <Button variant="outline" size="sm" className="hover-scale-103">
                     <Share2 className="mr-2 h-4 w-4" />
-                    <span dangerouslySetInnerHTML={{ __html: t('footer.shareButton') }} />
+                    <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.shareButton', t) }} />
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-2" align="center" sideOffset={5}>
@@ -147,20 +148,20 @@ export default function Footer() {
                       className="justify-start px-2 py-1.5"
                     >
                       <LinkIcon className="mr-2 h-4 w-4" />
-                      <span dangerouslySetInnerHTML={{ __html: t('footer.shareLinkButton') }} />
+                      <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.shareLinkButton', t) }} />
                     </Button>
 
                     <Popover open={isQrCodePopoverOpen} onOpenChange={setIsQrCodePopoverOpen}>
                       <PopoverTrigger asChild>
                          <Button variant="ghost" size="sm" className="justify-start px-2 py-1.5 w-full">
                           <QrCode className="mr-2 h-4 w-4" />
-                          <span dangerouslySetInnerHTML={{ __html: t('footer.generateQRButton') }} />
+                          <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.generateQRButton', t) }} />
                         </Button>
                       </PopoverTrigger>
                       <PopoverContent className="w-auto p-3" align="center" side="left" sideOffset={5}>
                          <div className="flex flex-col items-center gap-2">
                           <p className="text-xs text-muted-foreground">
-                            <span dangerouslySetInnerHTML={{ __html: t('footer.qrScanOrClick') }} />
+                            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.qrScanOrClick', t) }} />
                           </p>
                           {currentUrl ? (
                             <button 
@@ -179,7 +180,7 @@ export default function Footer() {
                             </button>
                           ) : (
                             <p className="text-sm p-4">
-                              <span dangerouslySetInnerHTML={{ __html: t('footer.qrGenerating') }} />
+                              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.qrGenerating', t) }} />
                             </p>
                           )}
                         </div>
@@ -195,11 +196,11 @@ export default function Footer() {
           <div className="flex flex-col items-center md:items-end space-y-2">
             <DelayedLink href="/referencias" className="inline-flex items-center text-primary hover:underline hover-scale-103 transition-transform">
               <BookText size={14} className="mr-1.5" />
-              <span dangerouslySetInnerHTML={{ __html: t('footer.sourcesLink') }} />
+              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.sourcesLink', t) }} />
             </DelayedLink>
             <DelayedLink href="/politica-de-uso" className="inline-flex items-center text-muted-foreground hover:text-primary hover:underline hover-scale-103 transition-transform">
               <FileTextIcon size={14} className="mr-1.5" />
-              <span dangerouslySetInnerHTML={{ __html: t('footer.policyLink') }} />
+              <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.policyLink', t) }} />
             </DelayedLink>
           </div>
         </div>
@@ -210,10 +211,10 @@ export default function Footer() {
           <DialogContent className="sm:max-w-xs p-4" hideCloseButton={true}>
             <DialogHeader className="mb-2">
               <DialogTitle className="text-center">
-                <span dangerouslySetInnerHTML={{ __html: t('footer.qrDialogTitle') }} />
+                <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.qrDialogTitle', t) }} />
               </DialogTitle>
               <DialogDescription className="text-center">
-                <span dangerouslySetInnerHTML={{ __html: t('footer.qrDialogDescription') }} />
+                <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.qrDialogDescription', t) }} />
               </DialogDescription>
             </DialogHeader>
             <div className="flex justify-center py-2">
@@ -232,5 +233,3 @@ export default function Footer() {
     </footer>
   );
 }
-
-    

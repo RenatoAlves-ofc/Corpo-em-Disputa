@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 import { SectionContainer } from "@/components/shared/section-container";
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -58,8 +58,8 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
       .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
       .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
   }
-  // console.warn(`[CorpoHistoriaCulturaClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
-  return typeof rawText === 'string' ? rawText.replace(/<[^>]*>/g, '') : '';
+  // console.warn(`[CorpoHistoriaCulturaClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText, ". Falling back to the key itself.");
+  return textKey; // Fallback to the original key if rawText is not a string
 };
 
 
@@ -70,17 +70,19 @@ export default function CorpoHistoriaCulturaClientContent() {
     document.documentElement.lang = language;
   }, [language]);
 
-  const pointsMetadataFromT: any[] = Array.isArray(t('corpoHistoriaCulturaPage.points')) 
-    ? t('corpoHistoriaCulturaPage.points') 
-    : [];
-  
-  const culturalPoints: CulturalPoint[] = pointsMetadataFromT.map((pointMeta: any) => ({
-    id: pointMeta.id, // e.g. "greciaAntiga"
-    // Construct the full key path to the title and description strings within "pointsData"
-    titleKey: `corpoHistoriaCulturaPage.pointsData.${pointMeta.id}.title`, 
-    descriptionKey: `corpoHistoriaCulturaPage.pointsData.${pointMeta.id}.description`,
-    lucideIconName: pointMeta.lucideIconName || "Landmark",
-  }));
+  const culturalPoints: CulturalPoint[] = useMemo(() => {
+    const pointsMetadataFromT: any[] = Array.isArray(t('corpoHistoriaCulturaPage.points')) 
+      ? t('corpoHistoriaCulturaPage.points') 
+      : [];
+    
+    return pointsMetadataFromT.map((pointMeta: any) => ({
+      id: pointMeta.id, // e.g. "greciaAntiga"
+      // Construct the full key path to the title and description strings within "pointsData"
+      titleKey: `corpoHistoriaCulturaPage.pointsData.${pointMeta.id}.title`, 
+      descriptionKey: `corpoHistoriaCulturaPage.pointsData.${pointMeta.id}.description`,
+      lucideIconName: pointMeta.lucideIconName || "Landmark",
+    }));
+  }, [t]); // Depend on `t` function, which changes when translations load
 
 
   const pageAlertTitleKey = 'corpoHistoriaCulturaPage.alert.title';
@@ -179,3 +181,4 @@ export default function CorpoHistoriaCulturaClientContent() {
     </SectionContainer>
   );
 }
+

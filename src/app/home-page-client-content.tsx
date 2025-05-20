@@ -2,7 +2,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, FlaskConical, MonitorSmartphone, BarChart3, BookOpenCheck, CheckCircle, FileText } from "lucide-react"; 
+import { ArrowRight, FlaskConical, MonitorSmartphone, BarChart3, BookOpenCheck, CheckCircle, FileText, HandHeart } from "lucide-react"; 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { SectionContainer } from "@/components/shared/section-container";
@@ -21,6 +21,19 @@ interface FeatureConfig {
   aiHint: string;
   bgColorClass?: string; 
 }
+
+// Helper function to safely get and format translated string with markup
+const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any): string => {
+  const rawText = tFunction(textKey);
+  if (typeof rawText === 'string') {
+    return rawText
+      .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/_(.*?)_/g, '<em>$1</em>');
+  }
+  // console.warn(`[HomePageClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
+  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : ''; 
+};
 
 const featureConfigs: FeatureConfig[] = [
   {
@@ -48,20 +61,12 @@ const featureConfigs: FeatureConfig[] = [
     bgColorClass: "bg-block-pink dark:bg-block-pink"
   },
   {
-    icon: <BookOpenCheck className="w-12 h-12 mb-4 text-primary" />, 
-    titleKey: "homePage.features.references.title", 
-    descriptionKey: "homePage.features.references.description", 
-    href: "/referencias",
-    aiHint: "books library knowledge",
-    bgColorClass: "bg-block-blue dark:bg-block-blue"
-  },
-  {
     icon: <FileText className="w-12 h-12 mb-4 text-primary" />,
     titleKey: "homePage.features.glossary.title",
     descriptionKey: "homePage.features.glossary.description",
     href: "/glossario",
     aiHint: "dictionary definition",
-    bgColorClass: "bg-block-pink dark:bg-block-pink"
+    bgColorClass: "bg-block-blue dark:bg-block-blue"
   },
   {
     icon: <CheckCircle className="w-12 h-12 mb-4 text-primary" />,
@@ -69,32 +74,17 @@ const featureConfigs: FeatureConfig[] = [
     descriptionKey: "homePage.features.myths.description",
     href: "/mitos-e-verdades",
     aiHint: "truth versus myth",
-    bgColorClass: "bg-block-blue dark:bg-block-blue"
+    bgColorClass: "bg-block-pink dark:bg-block-pink"
   },
   {
-    icon: <BookOpenCheck className="w-12 h-12 mb-4 text-primary" />, // Re-using icon, consider a different one
+    icon: <BookOpenCheck className="w-12 h-12 mb-4 text-primary" />, 
     titleKey: "homePage.features.historyCulture.title",
     descriptionKey: "homePage.features.historyCulture.description",
     href: "/corpo-historia-cultura",
     aiHint: "historical artifacts",
-    bgColorClass: "bg-block-pink dark:bg-block-pink"
+    bgColorClass: "bg-block-blue dark:bg-block-blue"
   }
 ];
-
-// Helper function to safely get and format translated string with markup
-const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any): string => {
-  const rawText = tFunction(textKey);
-  if (typeof rawText === 'string') {
-    return rawText
-      .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
-      .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
-      .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
-  }
-  console.warn(`[HomePageClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
-  // Fallback to the key itself if it's a string, otherwise an empty string.
-  // This helps identify missing/malformed translations during development.
-  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : ''; // Sanitize key just in case
-};
 
 
 export default function HomePageClientContent() {
@@ -108,21 +98,18 @@ export default function HomePageClientContent() {
   const [currentHighlightIndex, setCurrentHighlightIndex] = useState(0);
 
   const tourSections = React.useMemo(() => {
-    const mainFeatures = featureConfigs.filter(f => f.href !== "/referencias"); // Exclude references from main tour
+    const mainFeatures = featureConfigs; 
     return [
       ...mainFeatures.map(feature => ({
         title: t(feature.titleKey),
         icon: feature.icon,
-        description: t(feature.descriptionKey)
+        descriptionKey: feature.descriptionKey // Pass the key for dynamic translation
       })),
-      // Manually add other key pages if not in featureConfigs or if they need custom tour entries
-      // Example:
-      // { title: t('navigation.references'), icon: <BookOpenCheck/>, description: t('referenciasPage.page.subtitle')},
     ].map(feature => ({
       ...feature,
       icon: React.isValidElement(feature.icon) ? feature.icon : <FlaskConical/> 
     }));
-  }, [t, language]);
+  }, [t, language]); // featureConfigs is stable
 
   const handleStartTour = () => {
     setCurrentHighlightIndex(0);
@@ -163,7 +150,7 @@ export default function HomePageClientContent() {
                 {tourSections[currentHighlightIndex].title}
               </h3>
                <p className="text-md sm:text-lg text-muted-foreground mt-4 leading-relaxed"
-                  dangerouslySetInnerHTML={{ __html: getFormattedHtml(featureConfigs[currentHighlightIndex]?.descriptionKey || '', t) }}
+                  dangerouslySetInnerHTML={{ __html: getFormattedHtml(tourSections[currentHighlightIndex].descriptionKey, t) }}
                />
             </motion.div>
           )}
@@ -209,7 +196,7 @@ export default function HomePageClientContent() {
             {t('homePage.sectionsTitle')}
           </h2>
         </AnimatedScrollWrapper>
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2"> 
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"> 
           {featureConfigs.map((feature, index) => (
             <AnimatedScrollWrapper
               key={feature.href}
@@ -221,8 +208,8 @@ export default function HomePageClientContent() {
                 feature.bgColorClass || 'bg-card' 
                 )}>
                 <CardHeader className="items-center text-center p-6">
-                  {feature.icon}
-                  <CardTitle className="text-2xl mt-2">{t(feature.titleKey)}</CardTitle>
+                  {React.cloneElement(feature.icon, { className: "w-12 h-12 mb-4 text-primary group-hover:scale-105 transition-transform"})}
+                  <CardTitle className="text-2xl mt-2 group-hover:text-primary transition-colors">{t(feature.titleKey)}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex-grow text-center p-6 pt-0">
                   <CardDescription className="leading-relaxed text-base">
@@ -245,8 +232,8 @@ export default function HomePageClientContent() {
       <SectionContainer className="bg-card dark:bg-background">
          <AnimatedScrollWrapper animation="fade-in">
         <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            {t('homePage.commitment.title')}
+          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl flex items-center justify-center">
+             <HandHeart className="w-10 h-10 mr-3 text-primary"/> {t('homePage.commitment.title')}
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground"
              dangerouslySetInnerHTML={{ __html: getFormattedHtml('homePage.commitment.text', t) }}

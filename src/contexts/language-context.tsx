@@ -29,7 +29,7 @@ async function loadTranslations(language: Language): Promise<Translations> {
       return {};
     }
     const loadedData = await response.json();
-    // console.log(`LanguageContext: Successfully loaded translations for ${language}`);
+    // console.log(`LanguageContext: Successfully loaded translations for ${language}`, loadedData);
     return loadedData;
   } catch (error) {
     console.error(`LanguageContext: Error loading translations for ${language}:`, error);
@@ -50,13 +50,17 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   }, [language]);
 
   // useEffect(() => {
-  //   console.log("LanguageProvider: Translations state updated:", translations);
+  //   console.log("[LanguageProvider] Translations state updated:", JSON.stringify(translations).substring(0, 500));
   // }, [translations]);
 
   const t = useCallback((key: string, replacements?: Record<string, string>): any => {
+    // console.log(`[LanguageContext] t() called with key: "${key}", current language: "${language}"`);
+    // console.log("[LanguageContext] Current translations object keys:", Object.keys(translations));
+
+
     if (typeof key !== 'string' || !key) {
-      // console.warn(`[LanguageContext] t function called with invalid key: ${key}. Returning empty string.`);
-      return ''; // Return an empty string for undefined, null, or empty keys
+      // console.warn(`[LanguageContext] t() called with invalid key (not a string or empty): Received - ${typeof key} - "${key}". Returning empty string.`);
+      return '';
     }
 
     const keys = key.split('.');
@@ -64,16 +68,17 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
     let found = true;
 
     for (const k of keys) {
-      if (result && typeof result === 'object' && k in result) {
+      if (result && typeof result === 'object' && Object.prototype.hasOwnProperty.call(result, k)) {
         result = result[k];
       } else {
+        // console.warn(`[LanguageContext] Key segment NOT FOUND: "${k}" in key path "${key}" for language "${language}". Current traversal object keys: ${result && typeof result === 'object' ? Object.keys(result) : 'Not an object or null'}`);
         found = false;
         break;
       }
     }
     
     if (!found) {
-      // console.warn(`Translation key not found: "${key}" for language "${language}".`);
+      // console.warn(`[LanguageContext] Translation key NOT FOUND: "${key}" for language "${language}". Returning key as fallback.`);
       if (replacements) {
           return Object.entries(replacements).reduce((acc, [placeholder, value]) => {
               return acc.replace(new RegExp(`{{${placeholder}}}`, 'g'), value);
@@ -91,11 +96,13 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
         return result;
     }
 
+    // If the result is an array or object (e.g., for list of terms), return it directly
     if (Array.isArray(result) || (typeof result === 'object' && result !== null)) {
+        // console.log(`[LanguageContext] Returning non-string for key "${key}":`, result);
         return result;
     }
 
-    // console.warn(`Translation key resolved to unexpected type or undefined: "${key}" for language "${language}". Returning key as fallback.`);
+    // console.warn(`[LanguageContext] Translation key resolved to unexpected type or undefined: "${key}" for language "${language}". Type: ${typeof result}. Value: ${result}. Returning key as fallback.`);
     return key;
   }, [translations, language]); 
 
@@ -104,7 +111,7 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
     setLanguage,
     translations,
     t
-  }), [language, translations, t]);
+  }), [language, setLanguage, translations, t]);
 
   return (
     <LanguageContext.Provider value={contextValue}>

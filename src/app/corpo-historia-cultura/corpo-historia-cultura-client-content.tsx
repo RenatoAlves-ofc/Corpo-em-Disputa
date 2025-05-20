@@ -29,7 +29,8 @@ import {
   Tv,
   Users,
   Bot,
-  BookOpen
+  BookOpen,
+  Image as ImageIcon // Renamed to avoid conflict with Next/Image
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -42,7 +43,7 @@ interface CulturalPoint {
 
 const iconMap: { [key: string]: LucideIcon } = {
   Scale, Shield, Scroll, Palette, Gem, Film, Flower2, Dumbbell, Smartphone, Brain, Landmark,
-  Hourglass, Castle, Paintbrush, Factory, Tv, Users, Bot, BookOpen
+  Hourglass, Castle, Paintbrush, Factory, Tv, Users, Bot, BookOpen, ImageIcon
 };
 
 // Helper function to safely get and format translated string with markup
@@ -51,14 +52,14 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
     // console.warn(`[CorpoHistoriaCulturaClientContent] getFormattedHtml called with invalid key: ${textKey}`);
     return '';
   }
-  const rawText = tFunction(textKey);
+  const rawText = tFunction(textKey); // tFunction is 't' from useLanguage
   if (typeof rawText === 'string') {
     return rawText
       .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
       .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
       .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
   }
-  // console.warn(`[CorpoHistoriaCulturaClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText, ". Falling back to the key itself.");
+  // console.warn(`[CorpoHistoriaCulturaClientContent] Translation for key '${textKey}' was NOT a string. Received:`, rawText, `Type: ${typeof rawText}. Falling back to the key itself.`);
   return textKey; // Fallback to the original key if rawText is not a string
 };
 
@@ -71,24 +72,44 @@ export default function CorpoHistoriaCulturaClientContent() {
   }, [language]);
 
   const culturalPoints: CulturalPoint[] = useMemo(() => {
+    // console.log("[CorpoHistoriaCulturaClientContent] Recalculating culturalPoints. Language:", language);
     const pointsMetadataFromT: any[] = Array.isArray(t('corpoHistoriaCulturaPage.points')) 
       ? t('corpoHistoriaCulturaPage.points') 
       : [];
     
-    return pointsMetadataFromT.map((pointMeta: any) => ({
-      id: pointMeta.id, // e.g. "greciaAntiga"
-      // Construct the full key path to the title and description strings within "pointsData"
-      titleKey: `corpoHistoriaCulturaPage.pointsData.${pointMeta.id}.title`, 
-      descriptionKey: `corpoHistoriaCulturaPage.pointsData.${pointMeta.id}.description`,
-      lucideIconName: pointMeta.lucideIconName || "Landmark",
-    }));
-  }, [t]); // Depend on `t` function, which changes when translations load
+    // console.log("[CorpoHistoriaCulturaClientContent] pointsMetadataFromT:", JSON.stringify(pointsMetadataFromT));
+    
+    return pointsMetadataFromT.map((pointMeta: any, index: number) => {
+      if (!pointMeta || typeof pointMeta.id !== 'string') {
+        // console.error(`[CorpoHistoriaCulturaClientContent] Invalid pointMeta or missing id at index ${index}:`, pointMeta);
+        return { 
+          id: `error_point_${index}`, 
+          titleKey: 'corpoHistoriaCulturaPage.error.invalidPointTitle', 
+          descriptionKey: 'corpoHistoriaCulturaPage.error.invalidPointDescription', 
+          lucideIconName: "AlertTriangle" 
+        };
+      }
+      const constructedTitleKey = `corpoHistoriaCulturaPage.pointsData.${pointMeta.id}.title`;
+      const constructedDescriptionKey = `corpoHistoriaCulturaPage.pointsData.${pointMeta.id}.description`;
+      
+      // console.log(`[CorpoHistoriaCulturaClientContent] Point ${pointMeta.id} - Constructed titleKey: ${constructedTitleKey}, Constructed descriptionKey: ${constructedDescriptionKey}`);
+
+      return {
+        id: pointMeta.id,
+        titleKey: constructedTitleKey, 
+        descriptionKey: constructedDescriptionKey,
+        lucideIconName: pointMeta.lucideIconName || "Landmark",
+      };
+    });
+  }, [t, language]); // Added language to dependencies as t depends on it
 
 
   const pageAlertTitleKey = 'corpoHistoriaCulturaPage.alert.title';
   const pageAlertDescriptionKey = 'corpoHistoriaCulturaPage.alert.description';
   const itemDisclaimerKey = 'corpoHistoriaCulturaPage.itemDisclaimer';
 
+
+  // console.log("[CorpoHistoriaCulturaClientContent] Rendering with culturalPoints:", JSON.stringify(culturalPoints.map(p => p.id)));
 
   return (
     <SectionContainer>
@@ -128,6 +149,10 @@ export default function CorpoHistoriaCulturaClientContent() {
             {culturalPoints.map((point, index) => {
               const IconComponent = iconMap[point.lucideIconName] || iconMap.Landmark || BookOpen;
               const isContentOnTheLeft = index % 2 === 0; 
+
+              // Specific log for the content being rendered
+              // console.log(`[CorpoHistoriaCulturaClientContent] Rendering point: ${point.id}, titleKey: ${point.titleKey}, resolved title by getFormattedHtml: ${getFormattedHtml(point.titleKey, t)}`);
+
 
               return (
                 <AnimatedScrollWrapper key={point.id} delay={index * 0.15} className="mb-10 md:mb-12">

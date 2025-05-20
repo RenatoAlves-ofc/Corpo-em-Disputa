@@ -13,8 +13,8 @@ import { cn } from "@/lib/utils";
 
 interface GlossaryTerm {
   id: string;
-  name: string;
-  definitionKey: string; // Key for translation
+  name: string; // This will be directly from t(term.nameKey)
+  definitionKey: string; // Key for translation of definition
   bgColorClass?: string;
 }
 
@@ -42,8 +42,8 @@ export default function GlossarioClientContent() {
   const termsFromT = t('glossarioPage.terms');
   const glossaryTerms: GlossaryTerm[] = (Array.isArray(termsFromT) ? termsFromT : []).map((term: any, index: number) => ({
     id: term.id,
-    name: t(term.nameKey || term.id), // Use nameKey if available
-    definitionKey: term.definitionKey,
+    name: t(term.nameKey || `glossarioPage.termNames.${term.id}`), // Use nameKey if available, else construct
+    definitionKey: term.definitionKey || `glossarioPage.termDefinitions.${term.id}`, // Use definitionKey, else construct
     bgColorClass: index % 2 === 0 ? "bg-block-pink dark:bg-block-pink" : "bg-block-blue dark:bg-block-blue"
   }));
 
@@ -55,7 +55,7 @@ export default function GlossarioClientContent() {
     <SectionContainer>
       <PageHeader
         title={<><BookOpenText className="inline-block h-10 w-10 mr-3 text-primary" />{t('glossarioPage.page.title')} 📚</>}
-        subtitle={t('glossarioPage.page.subtitle')}
+        subtitle={<span dangerouslySetInnerHTML={{ __html: getFormattedHtml('glossarioPage.page.subtitle', t) }} />}
       />
       {t(pageAlertTitleKey) && (
          <AnimatedScrollWrapper>
@@ -76,7 +76,7 @@ export default function GlossarioClientContent() {
                {t('glossarioPage.termSectionTitle')}
             </h2>
           </AnimatedScrollWrapper>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
             {glossaryTerms.map((item, index) => (
               <AnimatedScrollWrapper key={item.id} delay={index * 0.1}>
                 <Card className={cn(
@@ -85,7 +85,7 @@ export default function GlossarioClientContent() {
                   )}>
                   <CardHeader className="p-6">
                     <CardTitle className="text-xl font-bold text-primary flex items-center">
-                        <CheckCircle size={20} className="mr-2 text-green-600" /> {item.name}
+                        <CheckCircle size={20} className="mr-2.5 text-green-600 dark:text-green-500 shrink-0" /> {item.name}
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="flex-grow p-6 pt-0">
@@ -108,3 +108,5 @@ export default function GlossarioClientContent() {
     </SectionContainer>
   );
 }
+
+    

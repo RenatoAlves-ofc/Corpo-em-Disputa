@@ -11,84 +11,85 @@ body {
 
 @layer base {
   :root {
-    /* Light Mode - Soft Lavender Palette */
-    --background: 255 0% 98%; /* Almost white with a hint of lavender #FAF9FE */
-    --foreground: 250 10% 25%; /* Darker cool gray for text #3A3A40 */
+    /* Light Mode - Refined Palette */
+    --background: 240 6% 97%; /* Very light cool gray #F7F7F8 */
+    --foreground: 240 10% 15%; /* Dark cool gray for text #212124 */
     
-    --card: 255 0% 100%; /* White */
-    --card-foreground: 250 10% 20%; /* Darker gray for card text #2D2D33 */
+    --card: 0 0% 100%; /* White */
+    --card-foreground: 240 10% 15%; /* Dark cool gray for card text */
 
-    --popover: 255 0% 100%;
-    --popover-foreground: 250 10% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 15%;
     
-    --primary: 260 70% 68%; /* Soft Lavender (slightly more saturated) #B1A2E0 */
-    --primary-foreground: 255 0% 100%; /* White text on primary */
+    --primary: 250 65% 60%; /* Lavender #857ACB */
+    --primary-foreground: 0 0% 100%; /* White */
     
-    --secondary: 260 70% 96%; /* Very light lavender for secondary elements #F3F0FC */
-    --secondary-foreground: 260 40% 35%; /* Darker lavender for text on secondary #504A78 */
+    --secondary: 250 60% 96%; /* Very light lavender #F2F0FA */
+    --secondary-foreground: 250 50% 40%; /* Darker lavender #5C528A */
     
-    --muted: 250 20% 95%; /* Light cool gray for muted backgrounds #F0F0F2 */
-    --muted-foreground: 250 10% 45%; /* #696971 Darkened muted text */
+    --muted: 240 5% 94%; /* Light cool gray for muted backgrounds #EDEDEF */
+    --muted-foreground: 240 7% 45%; /* Medium-dark gray #6A6A6E */
     
-    --accent: 330 75% 70%; /* Pale Violet-Red (slightly brighter for accent) #E895B0 */
-    --accent-foreground: 255 0% 100%; /* White text on accent */
+    --accent: 335 70% 62%; /* Rosy Pink #E06B91 */
+    --accent-foreground: 0 0% 100%; /* White */
     
-    --destructive: 0 70% 60%; /* Softer Red #DB5C5C */
+    --destructive: 0 75% 55%; /* Stronger Red #C93333 */
     --destructive-foreground: 0 0% 100%;
     
-    --border: 250 15% 88%; /* Light cool gray border #DCDCE0 */
-    --input: 250 20% 97%; /* Very light cool gray input bg #F5F5F7 */
-    --ring: 260 70% 68%; /* Matches primary */
+    --border: 240 5% 88%; /* Light cool gray border #DCDDE0 */
+    --input: 240 5% 98%; /* Very light cool gray input bg #F9F9FA */
+    --ring: 250 65% 60%; /* Matches primary */
     
-    --chart-1: 260 70% 70%; 
-    --chart-2: 330 70% 75%; 
+    --chart-1: 250 65% 65%; 
+    --chart-2: 335 70% 67%; 
     --chart-3: 220 60% 70%; 
     --chart-4: 270 60% 75%; 
     --chart-5: 300 55% 65%;
 
     --radius: 0.5rem;
 
-    /* Custom block backgrounds */
+    /* Custom block backgrounds (kept from previous) */
     --background-block-pink: 336 100% 98%; /* Light Pink #FFF2F8 */
     --background-block-blue: 210 60% 97%; /* Light Blue #F0F4F8 */
   }
 
   .dark {
-    --background: 250 10% 10%; /* Dark Blue/Gray #17171A */
-    --foreground: 250 10% 90%; /* Light Gray/Off-white text #E0E0E3 */
+    /* Dark Mode - Refined Palette */
+    --background: 240 8% 12%; /* Dark cool gray #1C1C21 */
+    --foreground: 240 5% 95%; /* Light gray/Off-white text #F0F0F2 */
     
-    --card: 250 8% 14%; /* Slightly lighter dark for cards #1F1F24 */
-    --card-foreground: 250 10% 90%;
+    --card: 240 7% 16%; /* Slightly lighter dark for cards #242429 */
+    --card-foreground: 240 5% 95%;
     
-    --popover: 250 8% 14%;
-    --popover-foreground: 250 10% 90%;
+    --popover: 240 7% 16%;
+    --popover-foreground: 240 5% 95%;
     
-    --primary: 260 65% 75%; /* Lighter Lavender for dark mode #C6BBEB */
-    --primary-foreground: 250 10% 15%; /* Dark text on primary for contrast #212124 */
+    --primary: 250 70% 72%; /* Lighter, vibrant Lavender #B3A7E6 */
+    --primary-foreground: 250 50% 15%; /* Dark purple text on primary #231E2D */
     
-    --secondary: 260 30% 25%; /* Dark, desaturated Lavender #3A354B */
-    --secondary-foreground: 260 60% 85%; /* Lighter lavender text #CFCAE6 */
+    --secondary: 250 30% 22%; /* Dark, desaturated Lavender #2F2B3A */
+    --secondary-foreground: 250 60% 88%; /* Lighter lavender text #D6D2E8 */
     
-    --muted: 250 5% 18%; /* Darker muted bg #2B2B2C */
-    --muted-foreground: 250 10% 65%; /* #9EA0A3 Lighter muted text */
+    --muted: 240 5% 20%; /* Darker muted bg #303033 */
+    --muted-foreground: 240 5% 65%; /* Medium-light gray #A2A2A6 */
     
-    --accent: 330 70% 78%; /* Lighter Pale Violet-Red for accents in dark mode #F0B8C9 */
-    --accent-foreground: 330 50% 20%; /* Dark text on accent #4D2B3A */
+    --accent: 335 75% 75%; /* Lighter Rosy Pink #F0A8C0 */
+    --accent-foreground: 335 50% 15%; /* Dark pink text on accent #3D1A28 */
     
-    --destructive: 0 60% 65%; /* Slightly less intense Red for dark #E08585 */
+    --destructive: 0 65% 60%; /* Softer Red for dark #E07070 */
     --destructive-foreground: 0 0% 100%;
     
-    --border: 250 5% 30%; /* Dark gray border #4A4A4D */
-    --input: 250 5% 22%; /* Dark gray input #363638 */
-    --ring: 260 65% 75%; /* Matches primary for dark mode */
+    --border: 240 5% 28%; /* Dark gray border #424247 */
+    --input: 240 5% 18%; /* Dark gray input #2B2B2E */
+    --ring: 250 70% 72%; /* Matches primary for dark mode */
     
-    --chart-1: 260 60% 70%;
-    --chart-2: 330 60% 75%;
-    --chart-3: 220 50% 70%;
-    --chart-4: 270 50% 75%;
+    --chart-1: 250 70% 75%;
+    --chart-2: 335 75% 80%;
+    --chart-3: 220 50% 70%; 
+    --chart-4: 270 50% 75%; 
     --chart-5: 300 45% 65%;
 
-    /* Custom block backgrounds for dark mode */
+    /* Custom block backgrounds for dark mode (kept from previous) */
     --background-block-pink: 336 30% 18%; /* Darker pinkish tone #3D2933 */
     --background-block-blue: 210 25% 20%; /* Darker blueish tone #2D323B */
   }

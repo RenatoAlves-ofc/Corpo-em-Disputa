@@ -20,6 +20,9 @@ import { cn } from "@/lib/utils";
 
 // Helper function to safely get and format translated string with markup
 const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any, replacements?: Record<string, string>): string => {
+  if (typeof textKey !== 'string' || !textKey) {
+    return '';
+  }
   const rawText = tFunction(textKey, replacements);
   if (typeof rawText === 'string') {
     return rawText
@@ -37,6 +40,7 @@ export default function Footer() {
   const { toast } = useToast();
   const [currentUrl, setCurrentUrl] = useState('');
   const [currentYear, setCurrentYear] = useState('');
+  const [siteTitle, setSiteTitle] = useState('');
   
   const [isSharePopoverOpen, setIsSharePopoverOpen] = useState(false);
   const [isQrCodePopoverOpen, setIsQrCodePopoverOpen] = useState(false); 
@@ -49,7 +53,9 @@ export default function Footer() {
       setCurrentUrl(window.location.href);
     }
     setCurrentYear(new Date().getFullYear().toString());
-  }, []);
+    // Defer setting siteTitle until client-side to ensure 't' function is stable
+    setSiteTitle(t('siteTitle')); 
+  }, [t]); // Add t to dependencies so siteTitle updates if t changes
   
   const handleCopyLink = async () => {
     if (!currentUrl) return;
@@ -119,9 +125,9 @@ export default function Footer() {
           
           {/* Left Column */}
           <div className="text-center md:text-left space-y-1">
-            {isClient ? (
+            {isClient && currentYear && siteTitle ? (
               <>
-                <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine1', t, { year: currentYear, siteName: t('siteTitle') }) }} />
+                <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine1', t, { year: currentYear, siteName: siteTitle }) }} />
                 <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine2', t) }} />
               </>
             ) : (
@@ -218,6 +224,7 @@ export default function Footer() {
               </>
             ) : (
               <>
+                 {/* Render empty spans or simple text for SSR/pre-hydration to match client initial render if needed */}
                 <span className="inline-flex items-center text-primary"><BookText size={14} className="mr-1.5" /></span>
                 <span className="inline-flex items-center text-muted-foreground"><FileTextIcon size={14} className="mr-1.5" /></span>
               </>
@@ -254,3 +261,4 @@ export default function Footer() {
   );
 }
 
+    

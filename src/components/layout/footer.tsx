@@ -49,11 +49,13 @@ export default function Footer() {
 
   useEffect(() => {
     setIsClient(true);
+    // Ensure window specific code runs only on client
     if (typeof window !== "undefined") {
       setCurrentUrl(window.location.href);
     }
     setCurrentYear(new Date().getFullYear().toString());
     // Defer setting siteTitle until client-side to ensure 't' function is stable
+    // and translations are likely loaded.
     setSiteTitle(t('siteTitle')); 
   }, [t]); // Add t to dependencies so siteTitle updates if t changes
   
@@ -79,7 +81,7 @@ export default function Footer() {
     if (!currentUrl || !isClient) return;
 
     const shareData = {
-      title: document.title,
+      title: document.title, // document.title should be fine here as it's a client-side action
       text: t('footer.shareTextPlaceholder'),
       url: currentUrl,
     };
@@ -114,6 +116,7 @@ export default function Footer() {
         }
       }
     } else {
+      // Fallback if Web Share API is not supported
       await handleCopyLink();
     }
   };
@@ -125,26 +128,19 @@ export default function Footer() {
           
           {/* Left Column */}
           <div className="text-center md:text-left space-y-1">
-            {isClient && currentYear && siteTitle ? (
+             {isClient && currentYear && siteTitle ? (
               <>
                 <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine1', t, { year: currentYear, siteName: siteTitle }) }} />
                 <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine2', t) }} />
               </>
-            ) : (
-              <>
-                <p></p> 
-                <p></p>
-              </>
-            )}
+            ) : null}
           </div>
 
           {/* Center Column */}
           <div className="flex flex-col items-center space-y-2 md:items-center">
             {isClient ? (
               <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.contentUpdated', t) }} />
-            ) : (
-              <p></p>
-            )}
+            ) : null}
             {isClient && (
               <Popover open={isSharePopoverOpen} onOpenChange={setIsSharePopoverOpen}>
                 <PopoverTrigger asChild>
@@ -222,13 +218,7 @@ export default function Footer() {
                   <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.policyLink', t) }} />
                 </DelayedLink>
               </>
-            ) : (
-              <>
-                 {/* Render empty spans or simple text for SSR/pre-hydration to match client initial render if needed */}
-                <span className="inline-flex items-center text-primary"><BookText size={14} className="mr-1.5" /></span>
-                <span className="inline-flex items-center text-muted-foreground"><FileTextIcon size={14} className="mr-1.5" /></span>
-              </>
-            )}
+            ) : null}
           </div>
         </div>
       </div>
@@ -260,5 +250,3 @@ export default function Footer() {
     </footer>
   );
 }
-
-    

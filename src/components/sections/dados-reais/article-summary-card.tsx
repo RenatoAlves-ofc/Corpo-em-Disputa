@@ -2,7 +2,6 @@
 "use client";
 
 import React, { useState, useTransition, useEffect } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { summarizeArticle, type SummarizeArticleInput } from '@/ai/flows/summarize-article';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,7 +18,6 @@ interface Article {
   year: number;
   link: string;
   content: string;
-  aiHint?: string;
 }
 
 interface ArticleSummaryCardProps {
@@ -49,8 +47,7 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
   const { toast } = useToast();
 
   useEffect(() => {
-    // If a summary exists and the language changes, re-summarize
-    if (summary && language) {
+    if (summary && language) { // Only re-summarize if a summary already exists
       setIsLoading(true);
       setError(null);
       startTransition(async () => {
@@ -62,28 +59,35 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
           const result = await summarizeArticle(input);
           setSummary(result.summary);
            toast({
-            title: t('dadosReais.articleCard.toastSummaryGeneratedTitle'),
-            description: t('dadosReais.articleCard.toastSummaryUpdatedDescription'),
+            title: getFormattedHtml('dadosReais.articleCard.toastSummaryGeneratedTitle', t),
+            description: getFormattedHtml('dadosReais.articleCard.toastSummaryUpdatedDescription', t),
           });
         } catch (e) {
           console.error("Error re-summarizing article:", e);
-          setError(t('dadosReais.articleCard.summaryError')); // This key needs to be simple text for the error state
-          setSummary(null);
+          setError(t('dadosReais.articleCard.summaryError')); 
+          setSummary(null); // Clear summary on error during re-summarization
            toast({
-            title: t('dadosReais.articleCard.toastSummaryErrorTitle'),
-            description: t('dadosReais.articleCard.toastSummaryErrorDescription'),
+            title: getFormattedHtml('dadosReais.articleCard.toastSummaryErrorTitle', t),
+            description: getFormattedHtml('dadosReais.articleCard.toastSummaryErrorDescription', t),
             variant: "destructive",
           });
         } finally {
           setIsLoading(false);
         }
       });
-    } else if (language && error && !summary) { 
-      setError(null);
-    } else if (language && !summary && !error) { 
-      setSummary(null);
+    } else if (!summary && language && !isLoading) { // If no summary and language changes, reset error.
+        setError(null);
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [language]); // Only re-run if language changes. article.content is stable.
+
+  // Effect to clear summary when language changes, if user hasn't clicked summarize yet.
+  useEffect(() => {
+    setSummary(null);
+    setError(null);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [language]);
+
 
   const handleSummarize = () => {
     setIsLoading(true);
@@ -96,17 +100,18 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
           language: language
         };
         const result = await summarizeArticle(input);
+        console.log("AI Summary for", article.titleKey, ":", result.summary); 
         setSummary(result.summary);
         toast({
-          title: t('dadosReais.articleCard.toastSummaryGeneratedTitle'),
-          description: t('dadosReais.articleCard.toastSummaryGeneratedDescription'),
+          title: getFormattedHtml('dadosReais.articleCard.toastSummaryGeneratedTitle', t),
+          description: getFormattedHtml('dadosReais.articleCard.toastSummaryGeneratedDescription', t),
         });
       } catch (e) {
         console.error("Error summarizing article:", e);
         setError(t('dadosReais.articleCard.summaryError'));
         toast({
-          title: t('dadosReais.articleCard.toastSummaryErrorTitle'),
-          description: t('dadosReais.articleCard.toastSummaryErrorDescription'),
+          title: getFormattedHtml('dadosReais.articleCard.toastSummaryErrorTitle', t),
+          description: getFormattedHtml('dadosReais.articleCard.toastSummaryErrorDescription', t),
           variant: "destructive",
         });
       } finally {
@@ -117,22 +122,11 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
   
   const translatedTitle = getFormattedHtml(article.titleKey, t);
   const translatedSource = getFormattedHtml(article.sourceKey, t);
-  const imageAltText = t('dadosReais.articleCard.imageAlt', { title: t(article.titleKey) });
 
 
   return (
     <Card className="h-full flex flex-col overflow-hidden hover:shadow-xl transition-shadow duration-300 group-hover-scale-102 shadow-md bg-card">
       <CardHeader className="p-6">
-        <div className="relative w-full h-40 mb-4 rounded-md overflow-hidden bg-muted">
-          <Image
-            src={`https://placehold.co/600x400.png?text=${t(article.titleKey).substring(0,20)}...`}
-            alt={imageAltText}
-            fill
-            objectFit="cover"
-            className="group-hover-scale-102 transition-transform"
-            data-ai-hint={article.aiHint || "data document"}
-          />
-        </div>
         <Link href={article.link} target="_blank" rel="noopener noreferrer" className="hover:underline group">
           <CardTitle className="text-xl font-bold flex items-center group-hover:text-primary transition-colors">
              <FileText size={20} className="mr-2 text-primary shrink-0" /> <span dangerouslySetInnerHTML={{ __html: translatedTitle }} /> <ExternalLink size={16} className="ml-2 text-muted-foreground group-hover:text-primary transition-colors" />
@@ -159,7 +153,7 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
             <p className="text-sm text-foreground leading-relaxed">{summary}</p>
           </div>
         )}
-         {(isLoading || isPending) && summary && (
+         {(isLoading || isPending) && summary && ( // Show existing summary with updating text if re-summarizing
           <div className="mt-4 p-4 bg-secondary dark:bg-muted/50 rounded-md opacity-70 shadow">
             <h4 className="font-semibold text-md mb-1 text-primary flex items-center">
               <Sparkles size={18} className="mr-2" />
@@ -169,7 +163,7 @@ export function ArticleSummaryCard({ article }: ArticleSummaryCardProps) {
             <p className="text-sm text-foreground leading-relaxed">{summary}</p>
           </div>
         )}
-        {error && ( // Error message should be plain text
+        {error && ( 
           <div className="mt-4 p-3 bg-destructive/10 text-destructive rounded-md flex items-center gap-2">
             <AlertTriangle size={18} className="shrink-0" /> <p className="text-sm">{t(error)}</p>
           </div>

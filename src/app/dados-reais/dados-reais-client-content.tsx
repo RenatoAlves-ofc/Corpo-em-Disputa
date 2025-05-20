@@ -18,7 +18,6 @@ interface SampleArticle {
   year: number;
   link: string;
   content: string;
-  aiHint: string;
 }
 
 const sampleArticlesData: SampleArticle[] = [
@@ -29,7 +28,6 @@ const sampleArticlesData: SampleArticle[] = [
     year: 2023,
     link: "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
     content: "A obesidade global quase triplicou desde 1975. Em 2022, mais de 1 bilhão de pessoas viviam com obesidade – 650 milhões de adultos, 340 milhões de adolescentes e 39 milhões de crianças. Este número continua a crescer. A OMS estima que até 2025, aproximadamente 167 milhões de pessoas – adultos e crianças – se tornarão menos saudáveis porque estão acima do peso ou obesas. O sobrepeso e a obesidade são definidos como acumulação anormal ou excessiva de gordura que apresenta risco à saúde. Um índice de massa corporal (IMC) acima de 25 é considerado sobrepeso, e acima de 30 é obesidade. A questão é complexa, com muitos fatores contribuintes, incluindo mudanças nos padrões alimentares e de atividade física, fatores genéticos e socioeconômicos.",
-    aiHint: "world map health"
   },
   {
     id: "2",
@@ -38,7 +36,6 @@ const sampleArticlesData: SampleArticle[] = [
     year: 2022,
     link: "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(21)00213-0/fulltext",
     content: "Um estudo publicado no The Lancet em 2022 demonstrou a eficácia da semaglutida no tratamento da obesidade. Pacientes que receberam semaglutida subcutânea semanalmente, juntamente com intervenção no estilo de vida, alcançaram uma redução média de peso corporal de 14,9% em 68 semanas, em comparação com 2,4% no grupo placebo. Os efeitos colaterais mais comuns foram gastrointestinais, geralmente transitórios e de gravidade leve a moderada. O estudo STEP 1 (Semaglutide Treatment Effect in People with Obesity) envolveu 1961 adultos com IMC de 30 ou mais, sem diabetes.",
-    aiHint: "scientific graph"
   },
   {
     id: "3",
@@ -47,7 +44,6 @@ const sampleArticlesData: SampleArticle[] = [
     year: 2024,
     link: "https://www.gov.br/anvisa/pt-br",
     content: "A ANVISA continua monitorando ativamente a segurança e eficácia dos medicamentos para perda de peso disponíveis no Brasil. Em 2024, novas diretrizes foram emitidas para a prescrição de certos agonistas do GLP-1, enfatizando a necessidade de acompanhamento médico rigoroso e a notificação de eventos adversos. A agência também reforçou a fiscalização sobre a venda irregular e a publicidade enganosa desses produtos, especialmente em canais online. A importação de medicamentos não registrados no Brasil para fins de emagrecimento permanece proibida, visando proteger a saúde pública.",
-    aiHint: "government building"
   },
    {
     id: "4",
@@ -56,7 +52,6 @@ const sampleArticlesData: SampleArticle[] = [
     year: 2023,
     link: "https://www.ncbi.nlm.nih.gov/pmc/",
     content: "Uma meta-análise de estudos publicados até 2023, disponível no PubMed Central, revelou uma correlação significativa entre o uso de mídias sociais e a insatisfação com a imagem corporal, especialmente entre adolescentes e jovens adultos. A exposição frequente a imagens idealizadas e a comparação social foram identificadas como principais fatores de risco. Alguns estudos também apontam para uma ligação entre o uso intenso de mídias sociais e a maior propensão a considerar intervenções para perda de peso, incluindo o uso de medicamentos, sem a devida orientação profissional. A necessidade de literacia digital em saúde é cada vez mais premente.",
-    aiHint: "teenager phone"
   }
 ];
 
@@ -80,10 +75,8 @@ export default function DadosReaisClientContent() {
     document.documentElement.lang = language;
   }, [language]);
 
-  // Pass keys to ArticleSummaryCard for it to handle translations
   const articlesForCard = sampleArticlesData.map(article => ({
     ...article,
-    // title and source are no longer needed here, as keys are passed
   }));
 
   return (
@@ -106,7 +99,7 @@ export default function DadosReaisClientContent() {
       </AnimatedScrollWrapper>
 
       <div className="grid md:grid-cols-2 gap-8">
-        {articlesForCard.map((article, index) => ( // Use articlesForCard
+        {articlesForCard.map((article, index) => ( 
           <AnimatedScrollWrapper key={article.id} delay={index * 0.1}>
             <ArticleSummaryCard article={article} />
           </AnimatedScrollWrapper>

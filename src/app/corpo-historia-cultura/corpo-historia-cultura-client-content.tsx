@@ -35,8 +35,8 @@ import type { LucideIcon } from "lucide-react";
 
 interface CulturalPoint {
   id: string;
-  titleKey: string;
-  descriptionKey: string;
+  titleKey: string; 
+  descriptionKey: string; 
   lucideIconName: string;
 }
 
@@ -47,6 +47,10 @@ const iconMap: { [key: string]: LucideIcon } = {
 
 // Helper function to safely get and format translated string with markup
 const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any): string => {
+  if (typeof textKey !== 'string' || !textKey) { 
+    // console.warn(`[CorpoHistoriaCulturaClientContent] getFormattedHtml called with invalid key: ${textKey}`);
+    return '';
+  }
   const rawText = tFunction(textKey);
   if (typeof rawText === 'string') {
     return rawText
@@ -54,8 +58,8 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
       .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
       .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
   }
-  console.warn(`[CorpoHistoriaCulturaClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
-  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : '';
+  // console.warn(`[CorpoHistoriaCulturaClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
+  return typeof rawText === 'string' ? rawText.replace(/<[^>]*>/g, '') : '';
 };
 
 
@@ -66,13 +70,18 @@ export default function CorpoHistoriaCulturaClientContent() {
     document.documentElement.lang = language;
   }, [language]);
 
-  const pointsFromT = Array.isArray(t('corpoHistoriaCulturaPage.points')) ? t('corpoHistoriaCulturaPage.points') : [];
-  const culturalPoints: CulturalPoint[] = pointsFromT.map((point: any) => ({
-    id: point.id,
-    titleKey: point.titleKey,
-    descriptionKey: point.descriptionKey,
-    lucideIconName: point.lucideIconName || "Landmark",
+  const pointsMetadataFromT: any[] = Array.isArray(t('corpoHistoriaCulturaPage.points')) 
+    ? t('corpoHistoriaCulturaPage.points') 
+    : [];
+  
+  const culturalPoints: CulturalPoint[] = pointsMetadataFromT.map((pointMeta: any) => ({
+    id: pointMeta.id, // e.g. "greciaAntiga"
+    // Construct the full key path to the title and description strings within "pointsData"
+    titleKey: `corpoHistoriaCulturaPage.pointsData.${pointMeta.id}.title`, 
+    descriptionKey: `corpoHistoriaCulturaPage.pointsData.${pointMeta.id}.description`,
+    lucideIconName: pointMeta.lucideIconName || "Landmark",
   }));
+
 
   const pageAlertTitleKey = 'corpoHistoriaCulturaPage.alert.title';
   const pageAlertDescriptionKey = 'corpoHistoriaCulturaPage.alert.description';
@@ -85,7 +94,7 @@ export default function CorpoHistoriaCulturaClientContent() {
         title={<><BookOpen className="inline-block h-10 w-10 mr-3 text-primary" /> <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('corpoHistoriaCulturaPage.page.title', t) }} /> ✨</>}
         subtitle={<span dangerouslySetInnerHTML={{ __html: getFormattedHtml('corpoHistoriaCulturaPage.page.subtitle', t) }} />}
       />
-      {t(pageAlertTitleKey) && (
+      {getFormattedHtml(pageAlertTitleKey, t) && (
          <AnimatedScrollWrapper>
             <Alert className="mb-10 bg-secondary dark:bg-card border-primary/30 shadow-md">
             <Info className="h-5 w-5 text-primary" />
@@ -116,17 +125,17 @@ export default function CorpoHistoriaCulturaClientContent() {
 
             {culturalPoints.map((point, index) => {
               const IconComponent = iconMap[point.lucideIconName] || iconMap.Landmark || BookOpen;
-              const isContentOnTheLeft = index % 2 === 0;
+              const isContentOnTheLeft = index % 2 === 0; 
 
               return (
                 <AnimatedScrollWrapper key={point.id} delay={index * 0.15} className="mb-10 md:mb-12">
                   <div className={cn(
                     "relative flex items-start group",
-                    isContentOnTheLeft ? "flex-row-reverse" : "flex-row"
+                    isContentOnTheLeft ? "flex-row-reverse" : "flex-row" 
                   )}>
                     <div className={cn(
                       "w-[calc(50%-2.5rem)] sm:w-[calc(50%-3rem)] md:w-[calc(50%-4rem)]",
-                      isContentOnTheLeft ? "mr-auto pr-4 sm:pr-6 md:pr-8" : "ml-auto pl-4 sm:pl-6 md:pl-8"
+                      isContentOnTheLeft ? "mr-auto pr-4 sm:pr-6 md:pr-8" : "ml-auto pl-4 sm:pl-6 md:pl-8" 
                     )}>
                       <Card className="h-full flex flex-col overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 group-hover:scale-102 bg-card p-1">
                         <CardHeader className="p-4 md:p-5">
@@ -159,7 +168,7 @@ export default function CorpoHistoriaCulturaClientContent() {
           </div>
         </>
       ) : (
-        !t(pageAlertTitleKey) && (
+        !getFormattedHtml(pageAlertTitleKey, t) && ( 
           <AnimatedScrollWrapper>
             <p className="text-muted-foreground text-center py-10">
               <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('corpoHistoriaCulturaPage.noItems', t) }} />

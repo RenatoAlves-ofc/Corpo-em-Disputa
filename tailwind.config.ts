@@ -20,8 +20,8 @@ const config = {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)"], // Changed to Inter
-        serif: ["var(--font-lora)"], // Added Lora as serif
+        sans: ["var(--font-inter)"], 
+        serif: ["var(--font-lora)"], 
         mono: ["var(--font-geist-mono)"],
       },
       colors: {
@@ -67,6 +67,11 @@ const config = {
         },
         'block-pink': 'hsl(var(--background-block-pink))',
         'block-blue': 'hsl(var(--background-block-blue))',
+        // Accent colors for reference categories
+        'accent-scientific': 'hsl(var(--accent-scientific))', // Example: Blue
+        'accent-legal': 'hsl(var(--accent-legal))',       // Example: Green
+        'accent-sociocultural': 'hsl(var(--accent-sociocultural))', // Example: Purple
+        'accent-media': 'hsl(var(--accent-media))',         // Example: Gray
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -103,3 +108,5 @@ const config = {
 } satisfies Config;
 
 export default config;
+
+    

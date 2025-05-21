@@ -7,17 +7,17 @@ import { SectionContainer } from "@/components/shared/section-container";
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"; // Added this line
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { 
   ExternalLink, Pill, Tv, Brain, Scale, BarChart3, MessageSquareText, BookOpenCheck, 
   Building, FileText, Users, ShieldAlert, CheckCircle, Library, FlaskConical, Scroll, 
-  Gavel, Landmark, Users2, MessageCircle, Newspaper, Film, Info, FileArchive, BookMarked, MessageCircleQuestion, ListChecks, HeartHandshake
+  Gavel, Landmark, Users2, MessageCircle, Newspaper, Film, Info, FileArchive, BookMarked, MessageCircleQuestion, ListChecks, HeartHandshake, Download
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { AnimatedScrollWrapper } from "@/components/animated/animated-scroll-wrapper";
 import { useLanguage } from "@/contexts/language-context";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button"; // Added Button for "Ver resumo" placeholder
+import { Button } from "@/components/ui/button";
 
 interface ReferenceItemDetail {
   id: string;
@@ -29,6 +29,9 @@ interface ReferenceItemDetail {
   itemIcon: JSX.Element;
   year?: string | number; 
   publisher?: string;
+  linkTextKey?: string;
+  categoryIcon?: JSX.Element; // For specific items like RDC
+  quote?: string; // For sociocultural references
 }
 
 interface ReferenceCategoryDetail {
@@ -37,25 +40,18 @@ interface ReferenceCategoryDetail {
   icon: JSX.Element;
   accentColorClass: string;
   items: ReferenceItemDetail[];
-  description?: string; // Optional description for the category
+  description?: string; 
 }
 
-// Specific icons for main categories
 const categoryIconMap: { [key: string]: LucideIcon } = {
   FlaskConical,     // scientific
   Gavel,            // legal
   Landmark,         // sociocultural
   Newspaper,        // mediaticas
-  FileArchive,      // Placeholder for 'documentos'
-  BookMarked,       // Placeholder for 'livros'
-  MessageCircleQuestion, // Placeholder for 'opinião'
-  ListChecks,       // Placeholder for 'protocolos'
-  HeartHandshake,   // Placeholder for 'institucional' (like CFM, AMB)
   Library,          // default for page title
   BookOpenCheck,    // default fallback for category icon
 };
 
-// General icons for items within categories or types
 const itemGeneralIconMap: { [key: string]: LucideIcon } = {
   FileText,         // default item icon
   Scroll,           // for documents, articles
@@ -65,36 +61,35 @@ const itemGeneralIconMap: { [key: string]: LucideIcon } = {
   ShieldAlert,      // for warnings, legal alerts
   CheckCircle,      // for verified facts, guidelines
   Tv,               // for media content (reportagens)
-  Brain,            // for psychological/philosophical content
-  Scale,            // for legal/ethical balance (can also be Gavel)
+  Brain,            // for psychological/philosophical content (sociocultural)
+  Scale,            // for legal/ethical balance (can also be Gavel for legal category)
   BarChart3,        // for data/statistics
   MessageSquareText,// for opinions, reports
-  Film,             // for documentaries
-  BookOpenCheck,    // for books/publications
+  Film,             // for documentaries (media)
+  BookOpenCheck,    // for books/publications (sociocultural)
   Info,             // generic info
   ExternalLink,     // for external links
+  Gavel,            // for laws/resolutions (legal items)
+  Library,          // for books in sociocultural
+  Newspaper,        // for news articles (media)
 };
 
 
-// Helper function to safely get and format translated string with markup
 const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string | number>) => any, replacementsArg?: Record<string, string | number>): string => {
   if (typeof textKey !== 'string' || !textKey) {
-    // console.warn(`[ReferenciasClientContent] getFormattedHtml called with invalid key: ${textKey}`);
     return '';
   }
   const rawText = tFunction(textKey, replacementsArg);
 
   if (typeof rawText === 'string') {
-    // Only apply markdown if a translation was found and it's not a fallback key itself
-    if (rawText !== textKey || !textKey.startsWith('referenciasPage.') ) { // Added check to avoid formatting keys
+    if (rawText !== textKey || !textKey.startsWith('referenciasPage.')) { 
         return rawText
         .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
         .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
         .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
     }
-    return rawText; // Return rawText (which is the key) if no translation found for this specific namespace
+    return rawText; 
   }
-  // console.warn(`[ReferenciasClientContent] Translation for key '${textKey}' was NOT a string. Received:`, rawText, `Type: ${typeof rawText}. Fallback to key.`);
   return textKey; 
 };
 
@@ -107,40 +102,29 @@ export default function ReferenciasClientContent() {
   }, [language]);
 
   const categories: ReferenceCategoryDetail[] = useMemo(() => {
-    // console.log('[ReferenciasClientContent] useMemo for categories triggered. isLoadingTranslations:', isLoadingTranslations, 'Language:', language);
     if (isLoadingTranslations) {
-      // console.log('[ReferenciasClientContent] Still loading translations, returning empty categories.');
       return [];
     }
 
     const catsData = t('referenciasPage.categories');
-    // console.log('[ReferenciasClientContent] Data from t("referenciasPage.categories"):', JSON.stringify(catsData, null, 2));
-
     if (!Array.isArray(catsData)) {
       console.warn('[ReferenciasClientContent] t("referenciasPage.categories") did not return an array. Received type:', typeof catsData, 'Value:', catsData);
       return [];
     }
     
-    if (catsData.length === 0 && !isLoadingTranslations) {
-        // console.warn('[ReferenciasClientContent] "referenciasPage.categories" is an empty array in translations.');
-    }
-
     return catsData.map((catDef: any) => {
       const CategoryIconComponent = categoryIconMap[catDef.iconName] || BookOpenCheck;
       const itemsData = Array.isArray(catDef.items) ? catDef.items : [];
       
-      if (!Array.isArray(catDef.items)) {
-        // console.warn(`[ReferenciasClientContent] Category "${catDef.id}" items is not an array. Received:`, catDef.items);
-      }
-
       return {
         id: catDef.id,
-        title: getFormattedHtml(`referenciasPage.categoryTitles.${catDef.id}`, t) || catDef.title, // Fallback to catDef.title if key not found
+        title: getFormattedHtml(`referenciasPage.categoryTitles.${catDef.id}`, t) || catDef.titleKey,
         icon: <CategoryIconComponent size={28} className={cn("mr-3", catDef.accentColorClass || "text-primary")} />,
         accentColorClass: catDef.accentColorClass || "text-primary",
         description: catDef.descriptionKey ? getFormattedHtml(catDef.descriptionKey, t) : undefined,
         items: itemsData.map((itemDef: any) => {
           const ItemIconComponent = itemGeneralIconMap[itemDef.itemIconName] || FileText;
+          const CategorySpecificItemIcon = itemGeneralIconMap[itemDef.categoryIconName] || null;
           return {
             id: itemDef.id,
             author: getFormattedHtml(itemDef.authorKey, t),
@@ -149,8 +133,11 @@ export default function ReferenciasClientContent() {
             description: getFormattedHtml(itemDef.descriptionKey, t),
             type: getFormattedHtml(itemDef.typeKey, t) || (typeof itemDef.type === 'string' ? itemDef.type : ''),
             itemIcon: <ItemIconComponent size={18} className="mr-2.5 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />,
+            categoryIcon: CategorySpecificItemIcon ? <CategorySpecificItemIcon size={18} className="mr-1.5 text-muted-foreground group-hover:text-primary transition-colors shrink-0" /> : undefined,
             year: itemDef.year,
-            publisher: itemDef.publisherKey ? getFormattedHtml(itemDef.publisherKey, t) : undefined
+            publisher: itemDef.publisherKey ? getFormattedHtml(itemDef.publisherKey, t) : undefined,
+            linkTextKey: itemDef.linkTextKey ? getFormattedHtml(itemDef.linkTextKey, t) : getFormattedHtml('referenciasPage.linkTexts.readMore', t),
+            quote: itemDef.quoteKey ? getFormattedHtml(itemDef.quoteKey, t) : undefined,
           };
         })
       };
@@ -163,18 +150,16 @@ export default function ReferenciasClientContent() {
   const disclaimerTitle = getFormattedHtml('referenciasPage.disclaimer.title', t);
   const disclaimerText = getFormattedHtml('referenciasPage.disclaimer.text', t);
 
-  const placeholderFilter = getFormattedHtml('referenciasPage.interactiveFeatures.filterPlaceholder', t);
-  const placeholderExport = getFormattedHtml('referenciasPage.interactiveFeatures.exportPlaceholder', t);
-  const placeholderTip = getFormattedHtml('referenciasPage.interactiveFeatures.tipPlaceholder', t);
+  const filterPlaceholder = getFormattedHtml('referenciasPage.interactiveFeatures.filterPlaceholder', t);
+  const exportPlaceholder = getFormattedHtml('referenciasPage.interactiveFeatures.exportPlaceholder', t);
+  const tipTitle = getFormattedHtml('referenciasPage.interactiveFeatures.tipPlaceholder', t);
   const tipContent = getFormattedHtml('referenciasPage.interactiveFeatures.tipContentExample', t);
 
-
-  // console.log('[ReferenciasClientContent] Render. isLoading:', isLoadingTranslations, 'Categories count:', categories.length);
 
   return (
     <SectionContainer>
       <PageHeader
-        title={<><Library className="inline-block h-10 w-10 mr-3 text-primary" /> <span dangerouslySetInnerHTML={{ __html: pageTitle }} /> 📚</>}
+        title={<><Library className="inline-block h-10 w-10 mr-3 text-primary" /> <span dangerouslySetInnerHTML={{ __html: pageTitle }} /></>}
         subtitle={pageSubtitle ? <span dangerouslySetInnerHTML={{ __html: pageSubtitle }} /> : undefined}
       />
 
@@ -193,13 +178,15 @@ export default function ReferenciasClientContent() {
                 <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('referenciasPage.interactiveFeatures.title', t) }} />
             </CardTitle>
           </CardHeader>
-          <CardContent className="text-sm text-muted-foreground text-center space-y-2">
-            <p dangerouslySetInnerHTML={{ __html: placeholderFilter }} />
-            <p dangerouslySetInnerHTML={{ __html: placeholderExport }} />
-            <div className="pt-2">
-              <p className="font-semibold text-foreground" dangerouslySetInnerHTML={{ __html: placeholderTip }} />
-              <blockquote className="mt-1 italic" dangerouslySetInnerHTML={{ __html: tipContent }} />
-            </div>
+          <CardContent className="text-sm text-muted-foreground text-center space-y-3">
+            <p className="flex items-center justify-center gap-2"> <CheckCircle size={16} className="text-primary" /> <span dangerouslySetInnerHTML={{ __html: filterPlaceholder }} /></p>
+            <p className="flex items-center justify-center gap-2"> <Download size={16} className="text-primary" /> <span dangerouslySetInnerHTML={{ __html: exportPlaceholder }} /></p>
+            {tipTitle && tipContent && (
+              <div className="pt-3 mt-3 border-t border-border/50">
+                <h4 className="font-semibold text-foreground mb-1" dangerouslySetInnerHTML={{ __html: tipTitle }} />
+                <div className="text-xs italic" dangerouslySetInnerHTML={{ __html: tipContent }} />
+              </div>
+            )}
           </CardContent>
         </Card>
       </AnimatedScrollWrapper>
@@ -222,13 +209,13 @@ export default function ReferenciasClientContent() {
       {!isLoadingTranslations && categories.length > 0 && (
         <div className="space-y-12">
           {categories.map((category, categoryIndex) => (
-            <AnimatedScrollWrapper key={category.id} delay={0.3 + categoryIndex * 0.15}>
+            <AnimatedScrollWrapper key={category.id} delay={0.3 + categoryIndex * 0.1}>
               <section aria-labelledby={`category-title-${category.id}`} className={cn(
-                  "p-6 md:p-8 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300",
+                  "p-6 md:p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300",
                   categoryIndex % 2 === 0 ? "bg-block-pink dark:bg-block-pink" : "bg-block-blue dark:bg-block-blue"
                 )}>
-                <div className="flex items-center mb-6">
-                  {category.icon}
+                <div className="flex items-center mb-4 pb-4 border-b border-border/50">
+                  {React.cloneElement(category.icon, { className: cn("mr-3 w-8 h-8", category.accentColorClass)})}
                   <h3 id={`category-title-${category.id}`} className={cn("text-2xl font-bold", category.accentColorClass)} dangerouslySetInnerHTML={{ __html: category.title }} />
                 </div>
                 {category.description && (
@@ -238,37 +225,47 @@ export default function ReferenciasClientContent() {
                   <ul className="space-y-6">
                     {category.items.map((item, itemIndex) => (
                         <AnimatedScrollWrapper key={item.id} animation="fade-in" delay={(itemIndex * 0.05)}>
-                        <li className="pb-6 border-b border-border/30 last:border-b-0 group">
+                        <li className="pb-4 border-b border-border/20 last:border-b-0 group bg-card/50 dark:bg-card/30 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
                             <article>
-                            <h4 className="text-lg font-semibold text-foreground mb-1 flex items-start">
-                                {item.itemIcon}
-                                <Link
-                                href={item.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hover:underline hover:text-primary transition-colors"
-                                aria-describedby={`item-desc-${item.id}`}
-                                >
-                                <span dangerouslySetInnerHTML={{ __html: item.title }} /> <ExternalLink size={15} className="inline-block ml-1 opacity-70 group-hover:opacity-100 transition-opacity" />
-                                </Link>
-                            </h4>
+                            <div className="flex items-start mb-1.5">
+                                {item.categoryIcon || item.itemIcon}
+                                <h4 className="text-lg font-semibold text-foreground">
+                                    <span dangerouslySetInnerHTML={{ __html: item.title }} />
+                                </h4>
+                            </div>
+                            
                             {(item.author || item.year || item.publisher) && (
-                                <p className="text-sm text-muted-foreground mb-1.5">
-                                {item.author && <span dangerouslySetInnerHTML={{ __html: item.author }} />}
+                                <p className="text-sm text-muted-foreground mb-1.5 ml-7">
+                                <span dangerouslySetInnerHTML={{ __html: item.author }} />
                                 {item.author && (item.year || item.publisher) ? ". " : ""}
                                 {item.year && <span>({item.year})</span>}
                                 {item.year && item.publisher ? ". " : ""}
                                 {item.publisher && <span dangerouslySetInnerHTML={{ __html: item.publisher }} />}
                                 </p>
                             )}
-                            <CardDescription id={`item-desc-${item.id}`} className="text-sm text-foreground/80 leading-relaxed mb-2" dangerouslySetInnerHTML={{ __html: item.description }} />
-                            <div className="flex items-center justify-between mt-3">
-                                <Badge variant="secondary" className={cn(category.accentColorClass, "bg-opacity-20 border-opacity-40", category.accentColorClass?.replace('text-', 'border-'))}>
+
+                            {item.quote && (
+                               <blockquote className="ml-7 my-2 pl-3 border-l-2 border-primary/70 italic text-sm text-foreground/80" dangerouslySetInnerHTML={{ __html: item.quote}} />
+                            )}
+                            
+                            <div className="text-sm text-foreground/80 leading-relaxed mb-3 ml-7 space-y-1" dangerouslySetInnerHTML={{ __html: item.description }} />
+                            
+                            <div className="flex items-center justify-between mt-3 ml-7">
+                                <Badge variant="outline" className={cn("border-opacity-60 text-xs", category.accentColorClass?.replace('text-', 'border-'), category.accentColorClass?.replace('text-', 'text-'))}>
                                     <span dangerouslySetInnerHTML={{ __html: item.type }} />
                                 </Badge>
-                                <Button variant="link" size="sm" className={cn("p-0 h-auto text-xs", category.accentColorClass)} disabled>
-                                    <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('referenciasPage.interactiveFeatures.viewSummaryPlaceholder', t) }} />
-                                </Button>
+                                <div className="space-x-2">
+                                    {category.id === "scientific" && (
+                                        <Button variant="ghost" size="sm" className={cn("p-0 h-auto text-xs hover:underline", category.accentColorClass)} disabled>
+                                           <Download size={14} className="mr-1" /> ⏬ <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('referenciasPage.interactiveFeatures.viewSummaryPlaceholder', t) }} />
+                                        </Button>
+                                    )}
+                                    <Button asChild variant="link" size="sm" className={cn("p-0 h-auto text-xs", category.accentColorClass)}>
+                                        <Link href={item.link} target="_blank" rel="noopener noreferrer">
+                                            <span dangerouslySetInnerHTML={{ __html: item.linkTextKey }} /> <ExternalLink size={13} className="ml-1" />
+                                        </Link>
+                                    </Button>
+                                </div>
                             </div>
                             </article>
                         </li>
@@ -289,8 +286,8 @@ export default function ReferenciasClientContent() {
       )}
 
       {disclaimerText && (
-        <AnimatedScrollWrapper className="mt-16" delay={0.5 + (categories.length || 0) * 0.15}>
-          <Alert className="bg-card shadow-md border-primary/30">
+        <AnimatedScrollWrapper className="mt-16" delay={0.5 + (categories.length || 0) * 0.1}>
+          <Alert className="bg-card shadow-lg border-primary/30">
             <Info className="h-5 w-5 text-primary" />
             {disclaimerTitle && <AlertTitle className="font-semibold text-primary" dangerouslySetInnerHTML={{ __html: disclaimerTitle }} />}
             <AlertDescription className="text-foreground/80" dangerouslySetInnerHTML={{ __html: disclaimerText }} />
@@ -300,3 +297,5 @@ export default function ReferenciasClientContent() {
     </SectionContainer>
   );
 }
+
+    

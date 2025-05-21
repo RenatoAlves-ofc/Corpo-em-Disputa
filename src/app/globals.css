@@ -4,94 +4,106 @@
 @tailwind utilities;
 
 body {
-  font-family: var(--font-lora), serif; /* Changed to Lora */
+  font-family: var(--font-inter), sans-serif; /* Using Inter as primary sans-serif */
   transition: background-color 0.4s ease, color 0.4s ease;
   line-height: 1.7;
 }
 
 @layer base {
   :root {
-    /* Light Mode - Refined Palette */
-    --background: 240 6% 97%; /* Very light cool gray #F7F7F8 */
-    --foreground: 240 10% 15%; /* Dark cool gray for text #212124 */
+    /* Light Mode - Soft & Modern Palette */
+    --background: 240 10% 98%; /* Off-white, almost #F9FAFB */
+    --foreground: 240 8% 25%;  /* Dark gray for text #3A3D40 */
     
     --card: 0 0% 100%; /* White */
-    --card-foreground: 240 10% 15%; /* Dark cool gray for card text */
+    --card-foreground: 240 8% 25%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 15%;
+    --popover-foreground: 240 8% 25%;
     
-    --primary: 250 65% 60%; /* Lavender #857ACB */
+    --primary: 330 80% 65%; /* Soft Pink #F595B8 - was 250 65% 60% (lavender) */
     --primary-foreground: 0 0% 100%; /* White */
     
-    --secondary: 250 60% 96%; /* Very light lavender #F2F0FA */
-    --secondary-foreground: 250 50% 40%; /* Darker lavender #5C528A */
+    --secondary: 330 70% 96%; /* Very light pink #FDF2F8 */
+    --secondary-foreground: 330 60% 45%; /* Darker pink #D45D8C */
     
-    --muted: 240 5% 94%; /* Light cool gray for muted backgrounds #EDEDEF */
-    --muted-foreground: 240 7% 45%; /* Medium-dark gray #6A6A6E */
+    --muted: 220 20% 95%;  /* Light Gray-Blue #EDF0F2 */
+    --muted-foreground: 220 10% 45%; /* Medium-dark gray-blue #656A73 */
     
-    --accent: 335 70% 62%; /* Rosy Pink #E06B91 */
+    --accent: 210 70% 60%; /* Soft Pastel Blue #79A6D9 - was 335 70% 62% (rosy pink) */
     --accent-foreground: 0 0% 100%; /* White */
     
-    --destructive: 0 75% 55%; /* Stronger Red #C93333 */
+    --destructive: 0 70% 60%; /* Calmer Red #E07070 */
     --destructive-foreground: 0 0% 100%;
     
-    --border: 240 5% 88%; /* Light cool gray border #DCDDE0 */
-    --input: 240 5% 98%; /* Very light cool gray input bg #F9F9FA */
-    --ring: 250 65% 60%; /* Matches primary */
+    --border: 220 15% 90%; /* Light gray-blue border #DEE1E5 */
+    --input: 220 25% 97%; /* Very light gray-blue input bg #F3F4F7 */
+    --ring: 330 80% 65%; /* Matches primary */
     
-    --chart-1: 250 65% 65%; 
-    --chart-2: 335 70% 67%; 
-    --chart-3: 220 60% 70%; 
-    --chart-4: 270 60% 75%; 
-    --chart-5: 300 55% 65%;
+    --chart-1: 330 75% 70%; 
+    --chart-2: 210 70% 65%; 
+    --chart-3: 260 60% 70%; 
+    --chart-4: 30 80% 65%; 
+    --chart-5: 160 50% 60%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem; /* Slightly more rounded */
 
-    /* Custom block backgrounds (kept from previous) */
-    --background-block-pink: 336 100% 98%; /* Light Pink #FFF2F8 */
-    --background-block-blue: 210 60% 97%; /* Light Blue #F0F4F8 */
+    /* Custom block backgrounds */
+    --background-block-pink: 330 100% 98%; /* Light Pink #FFF2F8 - existing */
+    --background-block-blue: 210 100% 98%; /* Light Blue #F0F7FF - existing, made lighter */
+
+    /* Accent colors for reference categories */
+    --accent-scientific: 205 70% 50%; /* Brighter Blue for scientific */
+    --accent-legal: 145 60% 40%;      /* Darker Green for legal */
+    --accent-sociocultural: 270 60% 60%; /* Medium Purple for sociocultural */
+    --accent-media: 220 10% 50%;         /* Neutral Gray for media */
   }
 
   .dark {
-    /* Dark Mode - Refined Palette */
-    --background: 240 8% 12%; /* Dark cool gray #1C1C21 */
-    --foreground: 240 5% 95%; /* Light gray/Off-white text #F0F0F2 */
+    /* Dark Mode - Soft & Modern Palette */
+    --background: 240 10% 10%; /* Very dark cool gray #17171A */
+    --foreground: 240 5% 90%;  /* Light gray/Off-white text #E3E3E5 */
     
-    --card: 240 7% 16%; /* Slightly lighter dark for cards #242429 */
-    --card-foreground: 240 5% 95%;
+    --card: 240 8% 14%; /* Slightly lighter dark for cards #1F1F24 */
+    --card-foreground: 240 5% 90%;
     
-    --popover: 240 7% 16%;
-    --popover-foreground: 240 5% 95%;
+    --popover: 240 8% 14%;
+    --popover-foreground: 240 5% 90%;
     
-    --primary: 250 70% 72%; /* Lighter, vibrant Lavender #B3A7E6 */
-    --primary-foreground: 250 50% 15%; /* Dark purple text on primary #231E2D */
+    --primary: 330 75% 70%; /* Lighter Soft Pink #F2A8C6 */
+    --primary-foreground: 330 50% 15%; /* Dark pink text on primary */
     
-    --secondary: 250 30% 22%; /* Dark, desaturated Lavender #2F2B3A */
-    --secondary-foreground: 250 60% 88%; /* Lighter lavender text #D6D2E8 */
+    --secondary: 330 30% 20%; /* Dark, desaturated Pink #3D2933 */
+    --secondary-foreground: 330 60% 85%; /* Lighter pink text #D9B8C7 */
     
-    --muted: 240 5% 20%; /* Darker muted bg #303033 */
-    --muted-foreground: 240 5% 65%; /* Medium-light gray #A2A2A6 */
+    --muted: 220 15% 20%; /* Darker gray-blue #2C3036 */
+    --muted-foreground: 220 10% 65%; /* Medium-light gray-blue #9AA0A9 */
     
-    --accent: 335 75% 75%; /* Lighter Rosy Pink #F0A8C0 */
-    --accent-foreground: 335 50% 15%; /* Dark pink text on accent #3D1A28 */
+    --accent: 210 65% 68%; /* Lighter Pastel Blue #9BBFDA */
+    --accent-foreground: 210 50% 15%; /* Dark blue text on accent */
     
-    --destructive: 0 65% 60%; /* Softer Red for dark #E07070 */
+    --destructive: 0 60% 65%; /* Softer Red for dark #E68C8C */
     --destructive-foreground: 0 0% 100%;
     
-    --border: 240 5% 28%; /* Dark gray border #424247 */
-    --input: 240 5% 18%; /* Dark gray input #2B2B2E */
-    --ring: 250 70% 72%; /* Matches primary for dark mode */
+    --border: 220 10% 25%; /* Dark gray-blue border #363A40 */
+    --input: 220 10% 18%; /* Darker gray-blue input #282B30 */
+    --ring: 330 75% 70%; /* Matches primary for dark mode */
     
-    --chart-1: 250 70% 75%;
-    --chart-2: 335 75% 80%;
-    --chart-3: 220 50% 70%; 
-    --chart-4: 270 50% 75%; 
-    --chart-5: 300 45% 65%;
+    --chart-1: 330 70% 75%;
+    --chart-2: 210 65% 72%;
+    --chart-3: 260 50% 70%; 
+    --chart-4: 30 70% 70%; 
+    --chart-5: 160 45% 65%;
 
-    /* Custom block backgrounds for dark mode (kept from previous) */
-    --background-block-pink: 336 30% 18%; /* Darker pinkish tone #3D2933 */
-    --background-block-blue: 210 25% 20%; /* Darker blueish tone #2D323B */
+    /* Custom block backgrounds for dark mode */
+    --background-block-pink: 330 30% 16%; /* Darker pinkish tone #36252D - existing */
+    --background-block-blue: 210 30% 16%; /* Darker blueish tone #252C36 - existing, made darker */
+
+    /* Accent colors for reference categories - Dark Mode */
+    --accent-scientific: 205 60% 60%; /* Lighter Blue */
+    --accent-legal: 145 50% 50%;      /* Brighter Green */
+    --accent-sociocultural: 270 55% 70%; /* Lighter Purple */
+    --accent-media: 220 10% 60%;         /* Lighter Neutral Gray */
   }
 }
 
@@ -116,23 +128,23 @@ body {
   }
   /* For important concepts italic */
   .concept-italic {
-    @apply italic text-primary dark:text-primary-foreground/80;
+    @apply italic text-primary dark:text-primary; /* Use primary color for italic concepts */
   }
   /* General Text Highlighting */
   strong, b {
-    @apply font-bold text-foreground/90; /* Ensure good contrast */
+    @apply font-bold text-foreground; 
   }
   em, i {
-    @apply italic text-foreground/80; /* Slightly less emphasis than bold */
+    @apply italic text-foreground/90; 
   }
-  u {
-    @apply underline decoration-primary decoration-1 underline-offset-2;
+  u { /* Standard underline, less emphasis than critical */
+    @apply underline decoration-primary/70 decoration-1 underline-offset-2;
   }
   mark {
     @apply bg-primary/20 text-primary-foreground px-1 rounded;
   }
   blockquote {
-    @apply border-l-4 border-primary pl-4 italic text-muted-foreground my-4;
+    @apply border-l-4 border-primary pl-4 italic text-muted-foreground my-4 py-2 bg-secondary/30 rounded-r-md shadow-sm;
   }
 }
 
@@ -200,3 +212,20 @@ body {
 .bg-block-blue {
   background-color: hsl(var(--background-block-blue));
 }
+
+/* Text accent colors for reference categories */
+.text-accent-scientific { color: hsl(var(--accent-scientific)); }
+.border-accent-scientific { border-color: hsl(var(--accent-scientific)); }
+.text-accent-legal { color: hsl(var(--accent-legal)); }
+.border-accent-legal { border-color: hsl(var(--accent-legal)); }
+.text-accent-sociocultural { color: hsl(var(--accent-sociocultural)); }
+.border-accent-sociocultural { border-color: hsl(var(--accent-sociocultural)); }
+.text-accent-media { color: hsl(var(--accent-media)); }
+.border-accent-media { border-color: hsl(var(--accent-media)); }
+
+.dark .text-accent-scientific { color: hsl(var(--accent-scientific)) !important; } /* Ensure dark mode overrides */
+.dark .text-accent-legal { color: hsl(var(--accent-legal)) !important; }
+.dark .text-accent-sociocultural { color: hsl(var(--accent-sociocultural)) !important; }
+.dark .text-accent-media { color: hsl(var(--accent-media)) !important; }
+
+    

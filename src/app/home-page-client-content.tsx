@@ -2,7 +2,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, FlaskConical, MonitorSmartphone, BarChart3, BookOpenCheck, CheckCircle, FileText, HandHeart } from "lucide-react";
+import { ArrowRight, FlaskConical, MonitorSmartphone, BarChart3, BookOpenCheck, CheckCircle, FileText, HandHeart, Users, MessageCircleQuestion, Scale, Library } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { SectionContainer } from "@/components/shared/section-container";
@@ -22,29 +22,23 @@ interface FeatureConfig {
   bgColorClass?: string;
 }
 
-// Helper function to safely get and format translated string with markup
-const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any): string => {
-  const rawText = tFunction(textKey);
-
-  // DEBUGGING for the specific key from user example
-  if (textKey === 'homePage.hero.subtitle') {
-    // console.log("[DEBUG] homePage.hero.subtitle - rawText from t():", JSON.stringify(rawText));
+const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any, replacementsArg?: Record<string, string>): string => {
+  if (typeof textKey !== 'string' || !textKey) {
+    return '';
   }
+  const rawText = tFunction(textKey, replacementsArg);
 
   if (typeof rawText === 'string') {
-    let processedText = rawText
-      .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
-      .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
-      .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
-
-    // DEBUGGING for the specific key from user example
-    if (textKey === 'homePage.hero.subtitle') {
-      // console.log("[DEBUG] homePage.hero.subtitle - processedText:", JSON.stringify(processedText));
+     if (rawText !== textKey && !rawText.startsWith('navigation.') && !rawText.startsWith('footer.')) {
+      return rawText
+        .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
+        .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
     }
-    return processedText;
+    return rawText;
   }
-  console.warn(`[HomePageClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
-  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : '';
+  console.warn(`[HomePageClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText, `Type: ${typeof rawText}. Falling back to key itself.`);
+  return String(textKey);
 };
 
 
@@ -69,7 +63,7 @@ const featureConfigs: FeatureConfig[] = [
     icon: <BarChart3 className="w-12 h-12 mb-4 text-primary" />,
     titleKey: "homePage.features.data.title",
     descriptionKey: "homePage.features.data.description",
-    href: "/dados-reais",
+    href: "/dados-reais", // Updated from /impactos-sociais
     aiHint: "data charts statistics",
     bgColorClass: "bg-block-pink dark:bg-block-pink"
   },
@@ -82,7 +76,7 @@ const featureConfigs: FeatureConfig[] = [
     bgColorClass: "bg-block-blue dark:bg-block-blue"
   },
   {
-    icon: <CheckCircle className="w-12 h-12 mb-4 text-primary" />,
+    icon: <MessageCircleQuestion className="w-12 h-12 mb-4 text-primary" />, // Changed from CheckCircle
     titleKey: "homePage.features.myths.title",
     descriptionKey: "homePage.features.myths.description",
     href: "/mitos-e-verdades",
@@ -90,12 +84,20 @@ const featureConfigs: FeatureConfig[] = [
     bgColorClass: "bg-block-pink dark:bg-block-pink"
   },
   {
-    icon: <BookOpenCheck className="w-12 h-12 mb-4 text-primary" />,
+    icon: <Scale className="w-12 h-12 mb-4 text-primary" />, // Changed from BookOpenCheck
     titleKey: "homePage.features.historyCulture.title",
     descriptionKey: "homePage.features.historyCulture.description",
     href: "/corpo-historia-cultura",
     aiHint: "historical artifacts",
     bgColorClass: "bg-block-blue dark:bg-block-blue"
+  },
+   { // Added "Fontes e Referências" card as per user prompt to make it more visible
+    icon: <Library className="w-12 h-12 mb-4 text-primary" />,
+    titleKey: "homePage.features.references.title",
+    descriptionKey: "homePage.features.references.description",
+    href: "/referencias",
+    aiHint: "books library knowledge",
+    bgColorClass: "bg-block-pink dark:bg-block-pink"
   }
 ];
 
@@ -111,7 +113,7 @@ export default function HomePageClientContent() {
   const [currentHighlightIndex, setCurrentHighlightIndex] = useState(0);
 
   const tourSections = React.useMemo(() => {
-    const mainFeatures = featureConfigs;
+    const mainFeatures = featureConfigs.filter(f => f.href !== "/referencias"); // Exclude references from tour for brevity
     return [
       ...mainFeatures.map(feature => ({
         titleKey: feature.titleKey,
@@ -219,7 +221,7 @@ export default function HomePageClientContent() {
               delay={0.1 * index}
             >
               <Card className={cn(
-                "h-full flex flex-col hover:shadow-xl transition-shadow duration-300 group-hover-scale-102 shadow-md",
+                "h-full flex flex-col hover:shadow-xl transition-shadow duration-300 group-hover-scale-102 shadow-md rounded-2xl", // Added rounded-2xl
                 feature.bgColorClass || 'bg-card'
                 )}>
                 <CardHeader className="items-center text-center p-6">
@@ -269,3 +271,4 @@ export default function HomePageClientContent() {
     </>
   );
 }
+

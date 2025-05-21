@@ -2,36 +2,32 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Menu, Languages, Sun, Moon, UserCircle } from "lucide-react"; // Removed Leaf, ZoomIn, ZoomOut
+import { Menu, Languages, Sun, Moon, UserCircle } from "lucide-react";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import React, { useState, useEffect } from "react";
-// import { Slider } from "@/components/ui/slider"; // Zoom controller removed for now
-// import { Input } from "@/components/ui/input"; // Zoom controller removed for now
 import { useToast } from "@/hooks/use-toast";
-import { useLanguage } from "@/contexts/language-context"; 
+import { useLanguage } from "@/contexts/language-context";
 import { DelayedLink } from "@/components/shared/delayed-link";
 
 const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any, replacementsArg?: Record<string, string>): string => {
   if (typeof textKey !== 'string' || !textKey) {
-    // console.warn(`[MainNav getFormattedHtml] called with invalid key: ${textKey}`);
     return '';
   }
   const rawText = tFunction(textKey, replacementsArg);
 
   if (typeof rawText === 'string') {
-    if (rawText !== textKey) { // Only format if translation was found
+    if (rawText !== textKey && !rawText.startsWith('navigation.') && !rawText.startsWith('footer.')) { // Only format if translation was found and it's not a fallback key itself
       return rawText
         .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
         .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
         .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
     }
-    return rawText; // Return the key itself if translation failed
+    return rawText;
   }
-  // console.warn(`[MainNav getFormattedHtml] Translation for key '${textKey}' was NOT a string. Received:`, rawText, `Type: ${typeof rawText}. Falling back to the key itself.`);
-  return String(textKey); 
+  return String(textKey);
 };
 
 
@@ -40,28 +36,26 @@ type NavItemConfig = {
   labelKey: string;
 };
 
-// Updated nav items based on the major redesign prompt
 const navItemConfigs: NavItemConfig[] = [
+  { href: "/", labelKey: "navigation.home" },
   { href: "/medicamentos", labelKey: "navigation.medications" },
   { href: "/midia-e-estetica", labelKey: "navigation.mediaAndAesthetics" },
-  { href: "/impactos-sociais", labelKey: "navigation.socialImpacts" }, // New page
-  { href: "/referencias", labelKey: "navigation.references" },
+  { href: "/dados-reais", labelKey: "navigation.data" },
+  { href: "/mitos-e-verdades", labelKey: "navigation.myths" },
+  { href: "/corpo-historia-cultura", labelKey: "navigation.historyCulture" },
 ];
-
-// ZoomController removed for now to simplify, can be re-added if needed
-// function ZoomController() { ... }
 
 function ThemeToggleButtonRedesigned() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-  const { t, isLoadingTranslations } = useLanguage(); // Added isLoadingTranslations
+  const { t, isLoadingTranslations } = useLanguage();
 
   useEffect(() => setMounted(true), []);
 
-  if (!mounted) {
+  if (!mounted || isLoadingTranslations) {
     return (
       <Button variant="ghost" size="icon" disabled className="h-9 w-9">
-        <Sun className="h-5 w-5" />
+        <Sun className="h-5 w-5 opacity-50" />
       </Button>
     );
   }
@@ -69,9 +63,7 @@ function ThemeToggleButtonRedesigned() {
   const isDarkMode = theme === "dark";
   const toggleTheme = () => setTheme(isDarkMode ? "light" : "dark");
   
-  const ariaLabel = !isLoadingTranslations 
-    ? (isDarkMode ? t('themeToggleButton.switchToLight') : t('themeToggleButton.switchToDark'))
-    : (isDarkMode ? "Mudar para tema claro" : "Mudar para tema escuro");
+  const ariaLabel = isDarkMode ? t('themeToggleButton.switchToLight') : t('themeToggleButton.switchToDark');
   
   return (
     <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={ariaLabel} title={ariaLabel} className="h-9 w-9">
@@ -85,7 +77,7 @@ export default function MainNav() {
   const pathname = usePathname();
   const [isSheetOpen, setIsSheetOpen] = React.useState(false);
   const { toast } = useToast();
-  const { language, setLanguage, t, isLoadingTranslations } = useLanguage(); 
+  const { language, setLanguage, t, isLoadingTranslations } = useLanguage();
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -96,7 +88,7 @@ export default function MainNav() {
   const toggleLanguageHandler = () => {
     const newLang = language === 'pt' ? 'en' : 'pt';
     setLanguage(newLang);
-    if (isClient && !isLoadingTranslations) { 
+    if (isClient && !isLoadingTranslations) {
         toast({
             title: t('toast.languageChangedTitle'),
             description: t('toast.languageChangedDescription', { lang: t(`lang.${newLang}`) }),
@@ -118,7 +110,7 @@ export default function MainNav() {
       {isClient && !isLoadingTranslations ? (
         <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(labelKey, t) }} />
       ) : (
-        <span>{labelKey.split('.').pop()}...</span> // Basic fallback
+        <span>{labelKey.split('.').pop()?.replace(/([A-Z])/g, ' $1').trim() || "..."}</span>
       )}
     </DelayedLink>
   );
@@ -128,33 +120,26 @@ export default function MainNav() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center justify-between"> {/* justify-between to push nav links and icons to right */}
+      <div className="container flex h-16 items-center">
         
-        {/* Left: User Icon + Site Title */}
-        <DelayedLink href="/" className="flex items-center gap-2 group" onClick={() => setIsSheetOpen(false)}>
+        <DelayedLink href="/" className="flex items-center gap-2 group mr-6" onClick={() => setIsSheetOpen(false)}>
           <UserCircle className="h-7 w-7 text-primary transition-transform group-hover:opacity-80" />
           <span className="font-bold text-xl text-foreground" dangerouslySetInnerHTML={{ __html: siteTitleHtml }} />
         </DelayedLink>
 
-        {/* Center/Right: Navigation Links (Desktop) */}
         <nav className="hidden md:flex items-center space-x-4 lg:space-x-6">
           {navItemConfigs.map((item) => (
             <NavLink key={item.href} href={item.href} labelKey={item.labelKey} />
           ))}
         </nav>
         
-        {/* Far Right: Utility Icons (Desktop & Mobile Trigger) */}
-        <div className="flex items-center gap-1 md:gap-2"> {/* Removed ml-auto from here to keep it with nav links */}
-          {/* ZoomController removed for now */}
-          {/* <div className="hidden md:flex">
-            <ZoomController />
-          </div> */}
+        <div className="flex items-center gap-1 md:gap-2 ml-auto">
           <Button 
             variant="ghost" 
             size="icon" 
             onClick={toggleLanguageHandler} 
             aria-label={isClient && !isLoadingTranslations ? (language === 'pt' ? t('navigation.changeToEnglish') : t('navigation.changeToPortuguese')) : "Change language"}
-            className="hidden md:inline-flex h-9 w-9" 
+            className="h-9 w-9" 
             title={isClient && !isLoadingTranslations ? (language === 'pt' ? t('navigation.changeToEnglish') : t('navigation.changeToPortuguese')) : "Change language"}
           >
             <Languages className="h-5 w-5" />
@@ -174,31 +159,21 @@ export default function MainNav() {
                   <span className="font-bold text-xl" dangerouslySetInnerHTML={{ __html: siteTitleHtml }} />
                 </DelayedLink>
                 <nav className="flex flex-col space-y-3">
-                   {/* Adding Home link for mobile explicitly as it's not in navItemConfigs */}
-                  <DelayedLink
-                    href="/"
-                    className={cn(
-                      "relative text-sm font-medium transition-colors hover:text-primary",
-                      pathname === "/" ? "text-primary" : "text-muted-foreground"
-                    )}
-                    onClick={() => setIsSheetOpen(false)}
-                    aria-current={pathname === "/" ? "page" : undefined}
-                  >
-                    <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('navigation.home', t) }} />
-                  </DelayedLink>
                   {navItemConfigs.map((item) => (
                     <NavLink key={item.href} href={item.href} labelKey={item.labelKey} />
                   ))}
                 </nav>
-                 {/* ZoomController removed from sheet for now */}
-                 {/* <div className="pt-4 border-t border-border">
-                   <ZoomController />
-                 </div> */}
                  <div className="pt-4 mt-2 border-t border-border">
+                    {/* Language toggle already present in the div above this for desktop,
+                        so the sheet version is implicitly handled by the main button logic if needed,
+                        or this separate button can be styled for mobile sheet.
+                        The main language toggle button is outside the md:hidden block, so it will be visible in mobile.
+                        If a dedicated button inside the sheet is desired:
                     <Button variant="outline" onClick={toggleLanguageHandler} className="w-full">
                       <Languages className="mr-2 h-5 w-5" />
-                      <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(language === 'pt' ? 'navigation.changeToEnglish' : 'navigation.changeToPortuguese', t) }} />
+                      <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(language === 'pt' ? 'navigation.changeToEnglishSheet' : 'navigation.changeToPortugueseSheet', t) }} />
                     </Button>
+                    */}
                   </div>
               </div>
             </SheetContent>

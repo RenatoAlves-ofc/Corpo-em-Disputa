@@ -17,10 +17,14 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
   }
   const rawText = tFunction(textKey);
   if (typeof rawText === 'string') {
-    return rawText
-      .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
-      .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
-      .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
+    // Only apply markdown if a translation was found and it's not a fallback key itself
+     if (rawText !== textKey || !textKey.startsWith('navigation.') && !textKey.startsWith('footer.') && !textKey.startsWith('toast.')) {
+      return rawText
+        .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
+        .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
+    }
+    return rawText; 
   }
   return textKey; // Fallback to the original key if rawText is not a string
 };
@@ -38,7 +42,8 @@ export default function PoliticaDeUsoClientContent() {
     { id: "liability", titleKey: "politicaDeUsoPage.sections.liability.title", contentKey: "politicaDeUsoPage.sections.liability.content" },
     { id: "externalLinks", titleKey: "politicaDeUsoPage.sections.externalLinks.title", contentKey: "politicaDeUsoPage.sections.externalLinks.content" },
     { id: "modifications", titleKey: "politicaDeUsoPage.sections.modifications.title", contentKey: "politicaDeUsoPage.sections.modifications.content" },
-    { id: "contact", titleKey: "politicaDeUsoPage.sections.contact.title", contentKey: "politicaDeUsoPage.sections.contact.content" },
+    // Removed contact section:
+    // { id: "contact", titleKey: "politicaDeUsoPage.sections.contact.title", contentKey: "politicaDeUsoPage.sections.contact.content" },
   ];
 
   return (

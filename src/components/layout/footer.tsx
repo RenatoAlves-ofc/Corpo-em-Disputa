@@ -12,13 +12,12 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { Share2, BookText, QrCode, Link as LinkIcon, FileText as FileTextIcon } from "lucide-react";
+import { Share2, QrCode, Link as LinkIcon, BookText, FileText as FileTextIcon } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/language-context";
 import { DelayedLink } from "@/components/shared/delayed-link";
 import { cn } from "@/lib/utils";
 
-// Refined helper function
 const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any, replacements?: Record<string, string>): string => {
   if (typeof textKey !== 'string' || !textKey) {
     // console.warn(`[Footer] getFormattedHtml called with invalid key: ${textKey}`);
@@ -34,11 +33,11 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
         .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
         .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
     }
-    // If rawText is the same as textKey (translation failed or no markdown in translation), return it as is.
+    // If rawText is the same as textKey (translation failed), return it as is without markdown.
     return rawText;
   }
   // console.warn(`[Footer] Translation for key '${textKey}' was NOT a string. Received:`, rawText, `Type: ${typeof rawText}. Falling back to the key itself.`);
-  return textKey; // Fallback to the original key if rawText is not a string
+  return String(textKey); 
 };
 
 
@@ -46,8 +45,8 @@ export default function Footer() {
   const { t, language, isLoadingTranslations } = useLanguage();
   const { toast } = useToast();
   const [currentUrl, setCurrentUrl] = useState('');
-  const [currentYear, setCurrentYear] = useState('');
-  const [siteTitle, setSiteTitle] = useState<string | null>(null); // Initialize as null
+  const [currentYear, setCurrentYear] = useState<string | null>(null);
+  const [siteTitle, setSiteTitle] = useState<string | null>(null);
   
   const [isSharePopoverOpen, setIsSharePopoverOpen] = useState(false);
   const [isQrCodePopoverOpen, setIsQrCodePopoverOpen] = useState(false); 
@@ -58,28 +57,24 @@ export default function Footer() {
     setIsClient(true);
     setCurrentUrl(window.location.href);
     const year = new Date().getFullYear().toString();
-    // console.log("[Footer] Setting currentYear:", year);
     setCurrentYear(year);
   }, []);
 
   useEffect(() => {
     if (isClient && !isLoadingTranslations) {
-      const translatedSiteTitle = t('siteTitle');
-      // console.log("[Footer] Attempting to set siteTitle. isLoadingTranslations:", isLoadingTranslations, "Translated siteTitle:", translatedSiteTitle);
-      if (translatedSiteTitle && translatedSiteTitle !== 'siteTitle') {
-        setSiteTitle(translatedSiteTitle);
-      } else {
-        // console.log("[Footer] Fallback: siteTitle key not found or same as key. Using default.");
-        setSiteTitle("Corpo em Disputa"); 
-      }
-    } else if (isLoadingTranslations) {
-        // console.log("[Footer] Translations loading, resetting siteTitle to null");
-        setSiteTitle(null); // Reset if translations are loading again
+        const translatedSiteTitle = t('siteTitle');
+        if (translatedSiteTitle && translatedSiteTitle !== 'siteTitle') {
+            setSiteTitle(translatedSiteTitle);
+        } else {
+            setSiteTitle("Corpo em Disputa"); 
+        }
+    } else { // Covers isLoadingTranslations or !isClient
+        setSiteTitle(null); 
     }
   }, [isClient, t, language, isLoadingTranslations]);
   
   const handleCopyLink = async () => {
-    if (!currentUrl || isLoadingTranslations) return;
+    if (!currentUrl) return; // No need to check isLoadingTranslations here, t() will fallback if needed
     try {
       await navigator.clipboard.writeText(currentUrl);
       toast({
@@ -97,11 +92,11 @@ export default function Footer() {
   };
 
   const handlePrimaryShareAction = async () => {
-    if (!currentUrl || !isClient || isLoadingTranslations) return;
+    if (!currentUrl || !isClient) return;
 
     const shareData = {
       title: document.title, 
-      text: t('footer.shareTextPlaceholder'),
+      text: t('footer.shareTextPlaceholder'), // t() will fallback if needed
       url: currentUrl,
     };
 
@@ -117,7 +112,6 @@ export default function Footer() {
             variant: "default"
           });
         } else if (err.name === 'NotAllowedError') {
-          // console.warn("Permissão para Web Share API negada. Recorrendo à cópia do link.", err);
           toast({
             title: t('footer.toast.shareUnavailableTitle'),
             description: t('footer.toast.shareUnavailableDescription'), 
@@ -125,7 +119,6 @@ export default function Footer() {
           });
           await handleCopyLink(); 
         } else {
-          // console.error("Erro inesperado ao usar Web Share API. Recorrendo à cópia do link.", err);
           toast({
             title: t('footer.toast.shareErrorTitle'),
             description: t('footer.toast.shareErrorDescription'),
@@ -139,7 +132,7 @@ export default function Footer() {
     }
   };
   
-  // // console.log("[Footer] Rendering. isClient:", isClient, "isLoadingTranslations:", isLoadingTranslations, "currentYear:", currentYear, "siteTitle:", siteTitle);
+  const canRenderFooterText = isClient && !isLoadingTranslations && currentYear && siteTitle;
 
   return (
     <footer className="border-t py-8 bg-background text-muted-foreground">
@@ -148,24 +141,27 @@ export default function Footer() {
           
           {/* Left Column */}
           <div className="text-center md:text-left space-y-1">
-             {isClient && !isLoadingTranslations && currentYear && siteTitle ? (
+             {canRenderFooterText ? (
               <>
                 <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine1', t, { year: currentYear, siteName: siteTitle }) }} />
                 <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.copyrightLine2', t) }} />
               </>
             ) : (
-              null // Render nothing for this section if translations are not ready
+              <>
+                <p>&nbsp;</p> 
+                <p>&nbsp;</p>
+              </>
             )}
           </div>
 
           {/* Center Column */}
           <div className="flex flex-col items-center space-y-2 md:items-center">
-            {isClient && !isLoadingTranslations ? (
+            {canRenderFooterText ? (
               <p dangerouslySetInnerHTML={{ __html: getFormattedHtml('footer.contentUpdated', t) }} />
             ) : (
-              null // Render nothing
+              <p>&nbsp;</p>
             )}
-            {isClient && !isLoadingTranslations ? (
+            {isClient ? ( 
               <Popover open={isSharePopoverOpen} onOpenChange={setIsSharePopoverOpen}>
                 <PopoverTrigger asChild>
                   <Button variant="outline" size="sm" className="hover-scale-103">
@@ -227,13 +223,16 @@ export default function Footer() {
                 </PopoverContent>
               </Popover>
             ) : (
-              null // Render nothing
+              <Button variant="outline" size="sm" className="hover-scale-103" disabled>
+                <Share2 className="mr-2 h-4 w-4" />
+                <span>...</span>
+              </Button>
             )}
           </div>
 
           {/* Right Column */}
           <div className="flex flex-col items-center md:items-end space-y-2">
-            {isClient && !isLoadingTranslations ? (
+            {canRenderFooterText ? ( 
               <>
                 <DelayedLink href="/referencias" className="inline-flex items-center text-primary hover:underline hover-scale-103 transition-transform">
                   <BookText size={14} className="mr-1.5" />
@@ -245,13 +244,16 @@ export default function Footer() {
                 </DelayedLink>
               </>
             ) : (
-             null // Render nothing
+             <>
+                <span className="inline-flex items-center text-primary"><BookText size={14} className="mr-1.5" /> ...</span>
+                <span className="inline-flex items-center text-muted-foreground "><FileTextIcon size={14} className="mr-1.5" /> ...</span>
+             </>
             )}
           </div>
         </div>
       </div>
 
-      {isClient && !isLoadingTranslations && currentUrl && (
+      {isClient && currentUrl && ( // No need to check isLoadingTranslations for QR dialog texts, t() will fallback
         <Dialog open={isQrDialogOpen} onOpenChange={setIsQrDialogOpen}>
           <DialogContent className="sm:max-w-xs p-4" hideCloseButton={true}>
             <DialogHeader className="mb-2">
@@ -278,3 +280,4 @@ export default function Footer() {
     </footer>
   );
 }
+

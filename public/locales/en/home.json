@@ -1,21 +1,9 @@
+
 {
   "siteTitle": "**Body in Dispute**",
-  "navigation": {
-    "home": "Home",
-    "medications": "Medications",
-    "mediaAndAesthetics": "Media & Aesthetics",
-    "data": "Data",
-    "myths": "Myths",
-    "historyCulture": "History & Culture",
-    "glossary": "Glossary",
-    "references": "References",
-    "socialImpacts": "Social Impacts",
-    "openMenu": "Open menu",
-    "changeToEnglish": "Change to English",
-    "changeToPortuguese": "Change to Portuguese",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "zoomLevel": "Zoom level"
+  "lang": {
+    "pt": "Portuguese",
+    "en": "English"
   },
   "themeToggleButton": {
     "switchToLight": "Switch to light theme",
@@ -23,11 +11,55 @@
   },
   "toast": {
     "languageChangedTitle": "Language Changed",
-    "languageChangedDescription": "The navigation language has been changed to {{lang}}."
+    "languageChangedDescription": "The interface language has been changed to {{lang}}.",
+    "linkCopiedTitle": "Link Copied!",
+    "linkCopiedDescription": "The page link has been copied to the clipboard.",
+    "copyErrorTitle": "Error Copying",
+    "copyErrorDescription": "Could not copy the link. Please try again.",
+    "shareCancelledTitle": "Sharing Cancelled",
+    "shareCancelledDescription": "You cancelled the sharing action.",
+    "shareUnavailableTitle": "Sharing Unavailable",
+    "shareUnavailableDescription": "Native sharing is not available. The link will be copied instead.",
+    "shareErrorTitle": "Error Sharing",
+    "shareErrorDescription": "An error occurred while trying to share. The link will be copied as an alternative.",
+    "summaryErrorTitle": "Summarization Error",
+    "summaryErrorDescription": "Could not generate the summary. Please try again later.",
+    "summaryGeneratedTitle": "AI-Generated Summary",
+    "summaryGeneratedDescription": "The article summary was successfully generated!",
+    "summaryUpdatedDescription": "The article summary has been updated to the current language!",
+    "imageGenerationErrorTitle": "Error Generating Image",
+    "imageGenerationErrorDescription": "Could not generate the image for {{medicationName}}.",
+    "imageGeneratedTitle": "AI-Generated Image",
+    "imageGeneratedDescription": "Image for {{medicationName}} generated successfully!"
   },
-  "lang": {
-    "pt": "Portuguese",
-    "en": "English"
+  "navigation": {
+    "home": "Home",
+    "medications": "Medications",
+    "mediaAndAesthetics": "Media",
+    "data": "Data",
+    "myths": "Myths",
+    "historyCulture": "History",
+    "references": "References",
+    "openMenu": "Open menu",
+    "changeToEnglish": "Switch to English",
+    "changeToPortuguese": "Switch to Portuguese"
+  },
+  "footer": {
+    "copyrightLine1": "© {{year}} {{siteName}}",
+    "copyrightLine2": "All rights reserved.",
+    "contentUpdated": "Content updated in 2025.",
+    "sourcesLink": "Sources and References",
+    "policyLink": "Terms of Use",
+    "shareButton": "Share",
+    "shareLinkButton": "Share Link",
+    "generateQRButton": "Generate QR Code",
+    "qrScanOrClick": "Scan or click to enlarge.",
+    "qrAltExpand": "Enlarge QR Code",
+    "qrAltForPage": "QR Code for: {{url}}",
+    "qrGenerating": "Generating QR Code...",
+    "qrDialogTitle": "Page QR Code",
+    "qrDialogDescription": "Scan to access this page on another device.",
+    "qrAltExpandedForPage": "Enlarged QR Code for: {{url}}"
   },
   "homePage": {
     "hero": {
@@ -35,787 +67,718 @@
       "subtitle": "A critical look at weight-loss drugs, media, and aesthetic standards.",
       "ctaButton": "Let's Explore"
     },
-    "sectionsTitle": "Explore Our Sections",
+    "sectionsTitle": "Browse Sections",
     "featureButton": "Learn More",
     "features": {
       "medications": {
-        "title": "🧪 Medications Under Scrutiny",
-        "description": "Explore the _types, risks, and regulations_ of the most commonly used weight-loss drugs, such as **semaglutide**, **sibutramine**, and others. Understand their __side effects__ and __Anvisa's (Brazilian Health Regulatory Agency)__ legislation."
+        "title": "🧪 **Medications** _Under Scrutiny_",
+        "description": "Explore the __types, risks, and regulations__ of the main drugs used for weight loss."
       },
       "media": {
-        "title": "📺 Media and Aesthetic Standards",
-        "description": "Discover how the **media** and **social networks** shape body perception and promote __often unattainable standards__, influencing the search for quick fixes."
+        "title": "📺 **Media** and _Aesthetic Standards_",
+        "description": "Understand the __influence of media__ and social networks on body perception and the pursuit of medication."
       },
       "data": {
-        "title": "📊 Data and Evidence",
-        "description": "Analyze **scientific studies**, _recent statistics_, and data from health agencies on the use of weight-loss drugs and their __real impacts on public health__."
+        "title": "📊 **Data** and _Evidence_",
+        "description": "See what __scientific research__ and the latest numbers say about the topic."
       },
       "glossary": {
-        "title": "📚 Critical Body Glossary",
-        "description": "Unravel **key terms and concepts** about _body, health, medicalization_, and the __aesthetic standards__ discussed in our society."
+        "title": "📚 **Critical Body** _Glossary_",
+        "description": "Uncover __key terms and concepts__ about body, health, medicalization, and aesthetic standards."
       },
       "myths": {
-        "title": "🎯 Myths and Truths",
-        "description": "We debunk **popular beliefs** and _miraculous promises_ about __weight loss, diets, and medications__ based on scientific evidence."
+        "title": "🎯 **Myths** and _Truths_",
+        "description": "Debunking __popular beliefs__ about weight loss, diets, and medications based on evidence."
       },
       "historyCulture": {
-        "title": "🏛️ The Body in History and Culture",
-        "description": "Explore how _beauty standards_ and **body perception** have changed __over time__ and across different **cultures**, revealing the _constructed nature_ of aesthetic ideals."
+        "title": "🏛️ **Body** in _History and Culture_",
+        "description": "Explore how __beauty standards__ and body perception have changed over time."
       },
       "references": {
-        "title": "🔍 Sources and References",
-        "description": "Consult the **scientific, legal, and socio-cultural bases** that _support our content_ and deepen your knowledge."
-      },
-      "socialImpacts": {
-        "title": "🌍 Social and Psychological Impacts",
-        "description": "Analyze the **social and psychological consequences** of the _cult of the body_ and _aesthetic pressure_, including _self-esteem, eating disorders_, and the search for _acceptance_."
+        "title": "🔍 **Sources** and _References_",
+        "description": "Consult the bases that support our content and __deepen your knowledge__."
       }
     },
     "commitment": {
-      "title": "Our Commitment",
-      "text": "This space is dedicated to _critical reflection_ on the **medicalization of the body** and **contemporary aesthetic standards**. Our goal is to provide **evidence-based information**, _promote conscious debate_, and __stimulate questioning__, especially among young people. We believe in the importance of _holistic health_ and _respect for body diversity_.",
-      "imageAlt": "Diverse hands holding symbols of health and well-being in a circle, representing unity and care."
+      "title": "Our Commitment ✨",
+      "text": "This space is dedicated to _critical reflection_ and __responsible information__ about the complex universe involving the body, health, and social pressures. Our goal is to **empower you** with knowledge to make conscious decisions.",
+      "imageAlt": "Conceptual illustration representing diversity, health, and well-being"
     },
     "tour": {
-      "returningToHome": "Exploration complete! Returning to homepage..."
-    }
-  },
-  "footer": {
-    "copyrightLine1": "© {{year}} {{siteName}}",
-    "copyrightLine2": "All rights reserved.",
-    "contentUpdated": "Content updated in 2025",
-    "sourcesLink": "Sources & References",
-    "policyLink": "Terms of Use",
-    "shareButton": "Share",
-    "shareLinkButton": "Share Link",
-    "generateQRButton": "Generate QR Code",
-    "qrScanOrClick": "Scan or click to enlarge",
-    "qrAltExpand": "Enlarge QR Code",
-    "qrAltForPage": "QR Code for {{url}}",
-    "qrAltExpandedForPage": "Enlarged QR Code for {{url}}",
-    "qrDialogTitle": "Share via QR Code",
-    "qrDialogDescription": "Scan this code to access the page.",
-    "qrGenerating": "Generating QR Code...",
-    "toast": {
-      "linkCopiedTitle": "Link Copied!",
-      "linkCopiedDescription": "The page link has been copied to the clipboard.",
-      "copyErrorTitle": "Copy Error",
-      "copyErrorDescription": "Could not copy the link. Please try again.",
-      "shareCancelledTitle": "Sharing Cancelled",
-      "shareCancelledDescription": "You cancelled the sharing action.",
-      "shareUnavailableTitle": "Sharing Unavailable",
-      "shareUnavailableDescription": "Native sharing is not available. The link will be copied instead.",
-      "shareErrorTitle": "Sharing Error",
-      "shareErrorDescription": "An error occurred while trying to share. The link will be copied instead."
+      "returningToHome": "Exploration complete! Returning to the homepage..."
     }
   },
   "medicamentosPage": {
     "page": {
-      "title": "🧪 Medications Under Scrutiny",
-      "subtitle": "Explore the _types, risks, and regulations_ of the main medications used for weight loss in Brazil and worldwide."
+      "title": "🧪 **Medications** _Under Scrutiny_",
+      "subtitle": "Explore the __types, risks, efficacy, and regulations__ of the main drugs used for weight loss."
     },
     "medicationCard": {
-      "imageAlt": "Illustrative image of {{medicationName}}",
-      "substancesTitle": "🔬 Main Substances",
-      "effectsTitle": "⚠️ Common Side Effects",
-      "regulationsTitle": "⚖️ Regulation and Status",
-      "footerNote": "__Important:__ This information _does not replace medical consultation_. Always seek professional guidance.",
-      "generatingImage": "Generating image with AI...",
-      "generatingImageError": "Error generating image. Using placeholder.",
-      "generatingImageSuccess": "Image generated with AI!"
-    },
-    "medications": {
-      "semaglutida": {
-        "name": "**Semaglutide** (Ozempic®, Wegovy®, Rybelsus®)",
-        "description": "A _GLP-1 receptor agonist_ initially used for **type 2 diabetes**, which also promotes __significant weight loss__. Requires caution due to _gastrointestinal side effects_ and __high cost__.",
-        "substances": ["Semaglutide"],
-        "effects": ["Nausea, vomiting, diarrhea, constipation", "Risk of pancreatitis and thyroid tumors (in animal studies)", "Fatigue, dizziness"],
-        "regulations": ["Approved by **ANVISA** and **FDA** for diabetes and/or obesity, depending on formulation and dose.", "__Sale under mandatory medical prescription.__"]
-      },
-      "liraglutida": {
-        "name": "**Liraglutide** (Saxenda®, Victoza®)",
-        "description": "Another _GLP-1 receptor agonist_, similar to semaglutide, but usually with **daily application**. Used for **type 2 diabetes** and __weight management in adults with obesity or overweight__ with comorbidities.",
-        "substances": ["Liraglutide"],
-        "effects": ["Gastrointestinal disorders (nausea, diarrhea)", "Headache, hypoglycemia (especially with other diabetes medications)", "Risk of pancreatitis"],
-        "regulations": ["Approved by **ANVISA** and **FDA** for specific indications.", "__Requires controlled medical prescription.__"]
-      },
-      "sibutramina": {
-        "name": "**Sibutramine**",
-        "description": "A _serotonin-norepinephrine reuptake inhibitor_ that acts on **appetite control**. Its use is __controversial and restricted__ due to significant _cardiovascular risks_.",
-        "substances": ["Sibutramine Hydrochloride Monohydrate"],
-        "effects": ["Increased blood pressure and heart rate", "Insomnia, dry mouth, constipation", "__Increased risk of heart attack and stroke in patients with cardiac history.__"],
-        "regulations": ["**Restricted use in Brazil** (black box warning, with term of responsibility).", "__Banned in several countries__ (Europe, USA) due to cardiovascular risks."]
-      },
-      "anfepramona": {
-        "name": "**Amfepramone** (Diethylpropion)",
-        "description": "A _central nervous system stimulant_ (amphetamine-like) used to **suppress appetite**. It has a __high potential for dependence__ and _cardiovascular and psychiatric risks_.",
-        "substances": ["Amfepramone Hydrochloride"],
-        "effects": ["Tachycardia, hypertension, insomnia, anxiety", "Psychosis, depression, chemical dependency", "_Severe side effects and potential for abuse_"],
-        "regulations": ["**Banned by ANVISA** in Brazil for a period, then released under __extremely strict rules__, but its use is _discouraged_ by most medical societies.", "__Banned in many countries.__"]
-      }
-    },
-    "importantConsiderations": {
-      "title": "Important Considerations Before Use",
-      "quote": "_“No medication is risk-free. The decision to use a drug for weight loss should be carefully weighed with a qualified healthcare professional.”_",
-      "paragraph1": "_Self-medication_ with weight loss substances is __extremely dangerous__. Many of these drugs interact with other health conditions or medications, and their side effects can be severe.",
-      "paragraph2": "**Regular medical follow-up** is _essential_ during any weight loss treatment involving medication. This includes monitoring for adverse effects, dose adjustments, and efficacy assessment.",
-      "paragraph3": "It is crucial to understand that medications are, at best, _an auxiliary tool_ within a multifactorial approach that should include **lifestyle changes**, such as a _balanced diet_ and _regular physical activity_, as well as __psychological support__ when necessary."
+      "imageAlt": "Illustration of {{medicationName}}",
+      "substancesTitle": "💊 _Main Substances_",
+      "effectsTitle": "⚠️ __Effects and Risks__",
+      "regulationsTitle": "📜 _Regulation and Alerts_",
+      "footerNote": "_The information presented is a summary and __does not replace medical consultation__. Always seek a healthcare professional._",
+      "imageGenerating": "Generating image for {{medicationName}}...",
+      "imageFailed": "Failed to generate image for {{medicationName}}."
     },
     "keywords": {
       "banned": "Banned",
       "restricted": "Restricted"
+    },
+    "medications": {
+      "semaglutida": {
+        "name": "**Semaglutide** (Ozempic®, Wegovy®, Rybelsus®)",
+        "description": "_GLP-1 analog_ initially for type 2 diabetes, which gained popularity for its __significant effect on weight loss__. Acts on satiety and glycemic control.",
+        "substances": [
+          "**Active Ingredient:** Semaglutide."
+        ],
+        "effects": [
+          "_Common Effects:_ Nausea, vomiting, diarrhea, constipation, abdominal pain.",
+          "__Potential Risks:__ Pancreatitis, thyroid C-cell tumors (observed in rodent studies), diabetic retinopathy (in type 2 diabetes patients)."
+        ],
+        "regulations": [
+          "Approved by **ANVISA** and **FDA** for diabetes and/or obesity, depending on formulation and dosage.",
+          "__Sale under mandatory medical prescription.__"
+        ]
+      },
+      "liraglutida": {
+        "name": "**Liraglutide** (Saxenda®, Victoza®)",
+        "description": "Another _GLP-1 analog_, also used for type 2 diabetes and, in higher doses, for __chronic weight management__. Similar to semaglutide in mechanism and side effect profile.",
+        "substances": [
+          "**Active Ingredient:** Liraglutide."
+        ],
+        "effects": [
+          "_Common Effects:_ Nausea, vomiting, diarrhea, constipation, hypoglycemia (mainly if used with other antidiabetics).",
+          "__Potential Risks:__ Pancreatitis, gallbladder disease, risk of thyroid C-cell tumors."
+        ],
+        "regulations": [
+          "Approved by **ANVISA** and **FDA** for specific indications.",
+          "__Requires controlled medical prescription.__"
+        ]
+      },
+      "sibutramina": {
+        "name": "**Sibutramine**",
+        "description": "A _serotonin, norepinephrine, and dopamine reuptake inhibitor_. Promotes satiety and increases energy expenditure. __Its use is controversial__ due to cardiovascular safety concerns.",
+        "substances": [
+          "**Active Ingredient:** Sibutramine Hydrochloride Monohydrate."
+        ],
+        "effects": [
+          "_Common Effects:_ Dry mouth, constipation, insomnia, increased heart rate, increased blood pressure.",
+          "__Potential Risks:__ Serious cardiovascular events (heart attack, stroke), especially in patients with a history of heart disease."
+        ],
+        "regulations": [
+          "**Restricted use in Brazil** (black box warning, with a term of responsibility).",
+          "__Banned in several countries__ (Europe, USA) due to cardiovascular risks."
+        ]
+      },
+      "anfepramona": {
+        "name": "**Amfepramone** (Diethylpropion)",
+        "description": "A _central nervous system stimulant_, similar to amphetamines. Suppresses appetite. __Its use is highly restricted or prohibited__ in many places due to the potential for abuse and serious side effects.",
+        "substances": [
+          "**Active Ingredient:** Amfepramone Hydrochloride."
+        ],
+        "effects": [
+          "_Common Effects:_ Insomnia, nervousness, agitation, dry mouth, increased blood pressure.",
+          "__Potential Risks:__ Dependence, psychosis, pulmonary hypertension, heart problems."
+        ],
+        "regulations": [
+          "**Prohibited by ANVISA** in Brazil for a period, then released under __extremely strict rules__, but its use is _discouraged_ by most medical societies.",
+          "__Banned in many countries.__"
+        ]
+      }
+    },
+    "importantConsiderations": {
+      "title": "⚠️ _Critical Considerations_ for Use",
+      "quote": "_\"There is no magic pill. Treating obesity and striving for a healthy body involve a multifactorial approach and continuous professional monitoring.\"_",
+      "paragraph1": "The decision to use weight-loss medications should be **carefully evaluated** with a specialist physician, considering health history, risks, and potential benefits. Self-medication is __extremely dangerous__.",
+      "paragraph2": "Medications are generally indicated for specific cases of _obesity or overweight with comorbidities_, and **not as quick aesthetic solutions**. Lifestyle changes, including a balanced diet and physical activity, remain the cornerstone of treatment.",
+      "paragraph3": "It is essential to be aware of __side effects__ and long-term risks, as well as maintaining _regular follow-up_ with health professionals to monitor treatment efficacy and safety."
     }
   },
   "midiaEsteticaPage": {
     "page": {
-      "title": "📺 Media, Aesthetics, and the Culture of the Ideal Body",
-      "subtitle": "Understand how the **media** and **social networks** _profoundly influence_ our body perception, promote __often unattainable aesthetic standards__, and can lead to the pursuit of weight-loss drugs."
+      "title": "📺 **Media** and _Aesthetic Standards_",
+      "subtitle": "Understand the __influence of media and social networks__ on body perception and the pursuit of weight-loss medications."
     },
     "topics": {
       "celebrityInfluence": {
-        "title": "✨ Celebrity Influence and 'Summer Bodies'",
-        "content": "The _constant exposure_ to **celebrity bodies**, often edited or the result of __aesthetic procedures and intense routines__, creates silent pressure. The 'summer body' marketing drives the search for quick fixes, including medications, without considering the __health risks__."
+        "title": "✨ _Celebrity Influence_ and 'Summer Bodies'",
+        "content": "Constant exposure to **celebrity bodies**, often edited or the result of aesthetic procedures and intense routines, creates _unrealistic pressure_ for quick results. Associating medications with public figures can __trivialize their risks__ and promote inappropriate use."
       },
       "filtersAndAI": {
-        "title": "🤖 Filters, Artificial Intelligence, and Reality Distortion",
-        "content": "**Beauty filters** in apps like _Instagram and TikTok_, along with images generated by __Artificial Intelligence__, present a _fabricated reality_. This _digital perfection_ makes it difficult to accept the real body and can __aggravate body dysmorphia__."
+        "title": "🤖 _Filters, AI_, and Unattainable Beauty",
+        "content": "Augmented reality filters and AI-generated images present **digitally perfect beauty standards**, distorting the perception of reality. This _normalization of the 'unattainable'_ contributes to body dissatisfaction and the search for 'miracle' solutions, including medications."
       },
       "digitalPressure": {
-        "title": "📱 Digital Aesthetic Pressure and Mental Health",
-        "content": "The _culture of comparison_ on social media, fueled by **algorithms that prioritize the 'ideal'**, contributes to increased _anxiety, low self-esteem_, and, in more severe cases, __eating disorders__. The incessant search for validation through image can be _devastating_."
+        "title": "📱 __Digital Aesthetic Pressure__ and Social Comparison",
+        "content": "Social networks have become a stage for the **constant display of 'ideal' bodies**. _Social comparison_ is inevitable and can lead to feelings of inadequacy, anxiety, and low self-esteem, especially among young people, driving the demand for quick interventions."
       },
       "mediaLiteracy": {
-        "title": "🧠 Critical Media Literacy: Deconstructing Standards",
-        "content": "Developing a _critical eye_ towards consumed content is **fundamental**. Questioning _who produces the message, with what intention_, and __what interests are at stake__ helps _deconstruct imposed standards_ and build a healthier relationship with one's own body and the media."
+        "title": "🧐 _Critical Media Literacy_ as a Tool",
+        "content": "Developing the **ability to critically analyze** media content is fundamental. Questioning narratives, identifying __commercial interests behind certain 'trends'__, and understanding the construction of aesthetic standards are important steps towards a healthier relationship with the body and media."
       }
     },
     "reflection": {
-      "title": "Critical Reflection",
-      "paragraph": "The _media is not inherently good or bad_, but its impact depends on how we consume it and the __awareness we have of its narratives__. It is necessary to _filter messages_, question the __economic and ideological interests__ behind beauty standards, and seek _more diverse and real representations_ of the human body.",
-      "quote": "_“Beauty is not a state of matter, but a state of mind.”_ - Susan Sontag (adapted)"
+      "title": "💬 _Necessary Reflection_",
+      "paragraph": "Media, in its various forms, not only reflects but also **actively constructs and reinforces beauty ideals**. Being aware of this dynamic is the first step to _challenging harmful narratives_ and cultivating a more critical and compassionate view of our own bodies and those of others. __The pursuit of health should not be confused with the pursuit of an imposed aesthetic standard.__",
+      "quote": "_\"Beauty is a social currency, but its value is defined by who controls the market.\"_"
     }
   },
   "dadosReais": {
     "page": {
-      "title": "📊 Data and Scientific Evidence",
-      "subtitle": "Analysis of **data, scientific studies**, and _statistics_ on the use of weight-loss drugs, their __health impacts__, and the _complex relationship_ with contemporary society."
+      "title": "📊 **Data** and _Evidence_",
+      "subtitle": "Analysis of __data, scientific studies, and statistics__ on the use of weight-loss medications and their impacts."
     },
     "alert": {
-      "title": "⚠️ Attention to Data",
-      "description": "The information presented here is based on _studies and public sources_. It serves to **inform and promote debate**, but __does not replace individualized medical advice__. Each case is _unique_."
-    },
-    "articleCard": {
-      "sourcePrefix": "Source:",
-      "summaryAITitle": "_AI Summary:_ ✨",
-      "loadingSummary": "Summarizing with AI...",
-      "summaryError": "Sorry, could not generate the summary. Please try again later.",
-      "summaryPlaceholder": "_Click the button below to generate a summary of this article using Artificial Intelligence._",
-      "buttonSummarizeAI": "Summarize with AI",
-      "buttonGenerateNewSummary": "Generate New Summary",
-      "buttonReadFull": "Read Full Article",
-      "updatingSummary": "updating...",
-      "toastSummaryGeneratedTitle": "Summary Generated!",
-      "toastSummaryGeneratedDescription": "The article summary was generated by AI.",
-      "toastSummaryUpdatedDescription": "The article summary was updated by AI for the new language.",
-      "toastSummaryErrorTitle": "Summary Error",
-      "toastSummaryErrorDescription": "Could not generate summary."
+      "title": "💡 _Note on Summaries_",
+      "description": "Article summaries are generated by **Artificial Intelligence (AI)** and serve as a starting point. For a complete understanding, __always consult the original article__."
     },
     "sampleArticles": {
       "article1": {
-        "title": "**Global Obesity: A Growing Challenge (WHO)**",
-        "source": "_World Health Organization (WHO)_"
+        "title": "**Global Obesity**: A Growing Challenge (WHO)",
+        "source": "World Health Organization (WHO)"
       },
       "article2": {
-        "title": "**Efficacy of Semaglutide in Obesity (The Lancet)**",
-        "source": "_The Lancet_"
+        "title": "**Efficacy of Semaglutide** in Obesity Treatment (The Lancet)",
+        "source": "The Lancet"
       },
       "article3": {
-        "title": "**Drug Monitoring by ANVISA (Brazil)**",
-        "source": "_National Health Surveillance Agency (ANVISA)_"
+        "title": "**ANVISA Monitoring** of Weight Loss Medications (Brazil)",
+        "source": "ANVISA (National Health Surveillance Agency)"
       },
       "article4": {
-        "title": "**Social Media and Body Image (PubMed Central)**",
-        "source": "_PubMed Central (Meta-analysis)_"
+        "title": "**Social Media and Body Image**: Meta-analysis (PubMed Central)",
+        "source": "PubMed Central (NCBI)"
       }
     },
+    "articleCard": {
+      "sourcePrefix": "Source:",
+      "loadingSummary": "Generating summary...",
+      "summaryAITitle": "📄 _AI Summary_",
+      "updatingSummary": "Updating summary...",
+      "summaryError": "__Error generating summary.__ Please try again later.",
+      "summaryPlaceholder": "_Click below to generate an AI summary or read the full article._",
+      "buttonSummarizeAI": "Summarize with AI ✨",
+      "buttonGenerateNewSummary": "Generate New Summary ✨",
+      "buttonReadFull": "Read Full Article 🔗"
+    },
     "criticalAnalysis": {
-      "title": "Critical Analysis and Contextualization 🧐",
-      "paragraph1": "The **data and studies** presented show a _complex scenario_. On one hand, _new medications_ offer hope for treating **obesity**, a __globally significant__ public health condition. On the other hand, the _intense promotion_ of these drugs, often associated with __unrealistic aesthetic standards__, raises serious ethical and mental health questions.",
-      "paragraph2": "__It is crucial to differentiate__ therapeutic use, _properly monitored by health professionals_, from the indiscriminate pursuit of _quick weight loss_ motivated by **social and media pressure**. The _excessive medicalization_ of bodies that do not fit a standard can have __severe and lasting consequences__.",
-      "quote": "_“Science advances, but wisdom in its application does not always keep pace.”_"
+      "title": "🔬 _Critical Analysis of Data_",
+      "paragraph1": "It is crucial to interpret data and studies with **caution and critical thinking**. Not all studies have the same _level of evidence_, and results can be influenced by various factors, including __funding and methodological biases__.",
+      "paragraph2": "The _increasing availability of information_ requires us to be able to **discern reliable sources** and understand the context in which data are presented. Always ask yourself: _Who produced this information? For what purpose? What are the limitations?_",
+      "quote": "_\"In a world flooded with data, wisdom lies in knowing what to ignore as much as what to absorb.\"_"
+    }
+  },
+   "impactosSociaisPage": {
+    "page": {
+      "title": "🌍 **Social** and Psychological _Impacts_",
+      "subtitle": "Discussion on __self-esteem, eating disorders__, and the search for _acceptance_ in a society obsessed with standards."
+    },
+    "introduction": {
+      "title": "🧠 _The Mind Under Pressure_",
+      "paragraph1": "The relentless pursuit of an **'ideal' body**, often driven by media and social networks, has __profound psychological implications__. Issues like low self-esteem, anxiety, depression, and eating disorders are increasingly common.",
+      "paragraph2": "This space explores how _aesthetic pressure_ affects mental health and social well-being, and the importance of cultivating a **healthier and more compassionate relationship** with one's own body."
+    },
+    "topics": {
+      "autoestima": {
+        "title": "📉 **Self-Esteem** and Body Image",
+        "content": "_Negative body image_ is a significant risk factor for mental health. __Constant comparison__ and the internalization of unattainable standards can undermine self-confidence and self-worth."
+      },
+      "transtornosAlimentares": {
+        "title": "🍽️ __Eating Disorders__: A Warning",
+        "content": "**Anorexia, bulimia, and binge eating disorder** are serious conditions, often triggered or exacerbated by the _pressure to lose weight_ and body dissatisfaction. Unsupervised medication use can __worsen these conditions__."
+      },
+      "estigmaPeso": {
+        "title": "⚖️ _Weight Stigma_ and Fatphobia",
+        "content": "**Prejudice against fat people** (fatphobia) is a social reality that causes __suffering and exclusion__. Excessive medicalization of weight can, paradoxically, _reinforce this stigma_ if not accompanied by a discussion on body diversity and holistic health."
+      },
+      "culturaDieta": {
+        "title": "🥗 __Diet Culture__ and Vicious Cycles",
+        "content": "_'Diet culture'_ promotes the idea that constant food restriction and the pursuit of a thin body are synonymous with health and virtue. This can lead to **cycles of dieting and 'yo-yo effect'**, harming the relationship with food and the body."
+      }
+    },
+    "dataHighlight": {
+      "title": "📊 _Highlighted Data_ (Examples)",
+      "item1_title": "**Increase in Eating Disorders** among Youth",
+      "item1_data": "_Study X (2023)_ indicates an **XX%** increase in diagnoses since the beginning of the pandemic.",
+      "item1_source_placeholder": "[See source 📎]",
+      "item2_title": "__Body Dissatisfaction__ and Social Media Use",
+      "item2_data": "Research Y shows that **YY%** of frequent _Instagram and TikTok_ users report greater body dissatisfaction.",
+      "item2_source_placeholder": "[See source 📎]",
+      "expand_placeholder": "Dive deeper into this data ⏬"
+    },
+    "conclusion": {
+      "title": "💖 _Building a Healthier Relationship_",
+      "text": "Recognizing the __social and psychological impacts__ is the first step towards building a more _inclusive and healthy_ society. Promoting **body diversity**, _acceptance_, and focusing on holistic health, rather than just weight, is fundamental."
     }
   },
   "referenciasPage": {
     "page": {
-      "title": "📚 Sources and References",
-      "subtitle": "Consult the **scientific, institutional, and journalistic sources** that _support the content_ of this site. We believe in __transparency__ and _access to qualified information_."
+      "title": "🔍 **Sources** and _References_",
+      "subtitle": "Consult the bases that support our content and __deepen your knowledge__."
     },
-    "accessLinkTitle": "Access source: {{title}}",
-    "authorInstitutionLabel": "Author/Institution:",
-    "publishedInLabel": "Published in",
-    "noReferencesInCategory": "No references available in this category at the moment.",
-    "noCategories": "No reference categories found.",
-    "iconMap": {
-      "healthOrganizations": "Building",
-      "scientificJournals": "BookOpenCheck",
-      "mediaAndInformation": "Tv",
-      "legalDocuments": "FileText",
-      "socialAndCulturalStudies": "Users",
-      "defaultIcon": "Library"
+    "introduction": "📚 This page gathers the **primary and secondary sources** used in the development of the _Body in Dispute_ project. Here you will find scientific studies, Brazilian legislation, reference works, and media content that underpin our analyses on __body, health, and media.__",
+    "interactiveFeatures": {
+      "title": "⚙️ _Interactive Features_ (Under Development)",
+      "filterPlaceholder": "[🔍 Filter by source type (scientific, legal, cultural, media) - Coming soon!]",
+      "exportPlaceholder": "[⬇️ Export references as PDF/APA/ABNT - Coming soon!]",
+      "tipPlaceholder": "[💡 Critical Reading Tip]",
+      "tipContentExample": "_\"It's not about aesthetics. It's about health, power, and control.\" – Attributed to Susan Bordo._"
     },
-    "categories": {
-      "healthOrganizations": {
-        "id": "healthOrganizations",
-        "iconName": "Building",
-        "title": "🏥 Health and Regulatory Organizations",
-        "description": "_Official sources_ from national and international agencies that regulate and research **health and medications**.",
+    "categoryTitles": {
+      "scientific": "🔬 Scientific and Academic Sources",
+      "legal": "⚖️ Legal and Institutional References",
+      "sociocultural": "📚 Sociocultural and Philosophical References",
+      "media": "🗞️ Media References and Visual Data"
+    },
+    "categories": [
+      {
+        "id": "scientific",
+        "iconName": "FlaskConical",
+        "accentColorClass": "text-blue-600 dark:text-blue-400",
+        "descriptionKey": "referenciasPage.categoryDescriptions.scientific",
         "items": [
           {
-            "id": "oms",
-            "titleKey": "referenciasPage.categories.healthOrganizations.items.oms.title",
-            "authorKey": "referenciasPage.categories.healthOrganizations.items.oms.author",
-            "summaryKey": "referenciasPage.categories.healthOrganizations.items.oms.summary",
-            "typeKey": "referenciasPage.categories.healthOrganizations.items.oms.type",
-            "title": "**World Health Organization (WHO)**",
-            "author": "WHO",
-            "summary": "The leading _international authority_ on public health, providing guidelines, reports, and data on **obesity, chronic diseases**, and medication use.",
-            "url": "https://www.who.int",
-            "type": "Official Body",
-            "year": 2024
+            "id": "ms_protocolo_obesidade",
+            "authorKey": "**Ministry of Health (Brazil)**",
+            "titleKey": "_Clinical Protocol and Therapeutic Guidelines for Obesity (2022)_",
+            "link": "https://www.gov.br/saude/pt-br",
+            "descriptionKey": "📄 Official guidelines for the treatment of obesity in the SUS (Brazilian public health system), including the (limited) role of medications. _Emphasizes lifestyle changes_.",
+            "typeKey": "Official Document",
+            "year": 2022,
+            "publisherKey": "Ministry of Health",
+            "itemIconName": "Building"
           },
           {
-            "id": "anvisa",
-            "titleKey": "referenciasPage.categories.healthOrganizations.items.anvisa.title",
-            "authorKey": "referenciasPage.categories.healthOrganizations.items.anvisa.author",
-            "summaryKey": "referenciasPage.categories.healthOrganizations.items.anvisa.summary",
-            "typeKey": "referenciasPage.categories.healthOrganizations.items.anvisa.type",
-            "title": "**ANVISA (National Health Surveillance Agency)**",
-            "author": "ANVISA",
-            "summary": "Brazilian agency responsible for the _regulation and inspection_ of **medications**, including those used for weight loss. Publishes __standards, alerts, and technical information__.",
-            "url": "https://www.gov.br/anvisa",
-            "type": "Official Body",
-            "year": 2024
+            "id": "who_obesity_report",
+            "authorKey": "**World Health Organization (WHO)**",
+            "titleKey": "_Global Obesity Report (2023)_",
+            "link": "https://www.who.int/health-topics/obesity",
+            "descriptionKey": "📊 Global report on the prevalence of obesity and strategies for prevention and control. __Key epidemiological data.__",
+            "typeKey": "International Report",
+            "year": 2023,
+            "publisherKey": "WHO",
+            "itemIconName": "BarChart3"
           },
           {
-            "id": "fda",
-            "titleKey": "referenciasPage.categories.healthOrganizations.items.fda.title",
-            "authorKey": "referenciasPage.categories.healthOrganizations.items.fda.author",
-            "summaryKey": "referenciasPage.categories.healthOrganizations.items.fda.summary",
-            "typeKey": "referenciasPage.categories.healthOrganizations.items.fda.type",
-            "title": "**FDA (U.S. Food and Drug Administration)**",
-            "author": "FDA",
-            "summary": "Regulatory agency of the **United States**, a global reference in the _approval and monitoring_ of drugs. Its decisions __influence the international market__.",
-            "url": "https://www.fda.gov",
-            "type": "Official Body",
-            "year": 2024
+            "id": "scielo_example_study",
+            "authorKey": "**Silva, J. et al.**",
+            "titleKey": "_Impact of Semaglutide Use in the Brazilian Population with Grade II Obesity (2024)_",
+            "link": "https://www.scielo.org/",
+            "descriptionKey": "🔬 Observational study (fictitious example) on the effects of semaglutide. _Search for real studies for accurate information._",
+            "typeKey": "Scientific Article (Example)",
+            "year": 2024,
+            "publisherKey": "SciELO (Example)",
+            "itemIconName": "Scroll"
           },
           {
-            "id": "ema",
-            "titleKey": "referenciasPage.categories.healthOrganizations.items.ema.title",
-            "authorKey": "referenciasPage.categories.healthOrganizations.items.ema.author",
-            "summaryKey": "referenciasPage.categories.healthOrganizations.items.ema.summary",
-            "typeKey": "referenciasPage.categories.healthOrganizations.items.ema.type",
-            "title": "**EMA (European Medicines Agency)**",
-            "author": "EMA",
-            "summary": "Regulatory agency of the **European Union**, responsible for the _scientific evaluation_ and supervision of medicines in Europe.",
-            "url": "https://www.ema.europa.eu",
-            "type": "Official Body",
-            "year": 2024
-          },
-          {
-            "id": "fiocruz",
-            "titleKey": "referenciasPage.categories.healthOrganizations.items.fiocruz.title",
-            "authorKey": "referenciasPage.categories.healthOrganizations.items.fiocruz.author",
-            "summaryKey": "referenciasPage.categories.healthOrganizations.items.fiocruz.summary",
-            "typeKey": "referenciasPage.categories.healthOrganizations.items.fiocruz.type",
-            "title": "**Fiocruz (Oswaldo Cruz Foundation)**",
-            "author": "Fiocruz",
-            "summary": "Important _public health research and development institution_ in Brazil, with studies on **chronic diseases, epidemiology**, and _social impacts on health_.",
-            "url": "https://portal.fiocruz.br",
-            "type": "Research Institution",
-            "year": 2024
-          },
-          {
-            "id": "cfm",
-            "titleKey": "referenciasPage.categories.healthOrganizations.items.cfm.title",
-            "authorKey": "referenciasPage.categories.healthOrganizations.items.cfm.author",
-            "summaryKey": "referenciasPage.categories.healthOrganizations.items.cfm.summary",
-            "typeKey": "referenciasPage.categories.healthOrganizations.items.cfm.type",
-            "title": "**CFM (Federal Council of Medicine)**",
-            "author": "CFM",
-            "summary": "Body that _regulates and oversees_ **medical practice in Brazil**. Issues __opinions and resolutions__ on the use of medications and treatments.",
-            "url": "https://portal.cfm.org.br",
-            "type": "Professional Council",
-            "year": 2024
+            "id": "abeso_diretrizes",
+            "authorKey": "**ABESO (Brazilian Association for the Study of Obesity and Metabolic Syndrome)**",
+            "titleKey": "_Brazilian Guidelines for Obesity (Most Recent)_",
+            "link": "https://abeso.org.br/",
+            "descriptionKey": "📄 National reference document with __expert recommendations__ for diagnosis and treatment.",
+            "typeKey": "National Guideline",
+            "year": "Consult website",
+            "publisherKey": "ABESO",
+            "itemIconName": "Users"
           }
         ]
       },
-      "scientificJournals": {
-        "id": "scientificJournals",
-        "iconName": "BookOpenCheck",
-        "title": "📚 Scientific Journals and Databases",
-        "description": "_Publications and platforms_ that gather **peer-reviewed research** in medicine, pharmacology, mental health, and social sciences.",
+      {
+        "id": "legal",
+        "iconName": "Gavel",
+        "accentColorClass": "text-green-700 dark:text-green-500",
+        "descriptionKey": "referenciasPage.categoryDescriptions.legal",
         "items": [
           {
-            "id": "pubmed",
-            "titleKey": "referenciasPage.categories.scientificJournals.items.pubmed.title",
-            "authorKey": "referenciasPage.categories.scientificJournals.items.pubmed.author",
-            "summaryKey": "referenciasPage.categories.scientificJournals.items.pubmed.summary",
-            "typeKey": "referenciasPage.categories.scientificJournals.items.pubmed.type",
-            "title": "**PubMed Central**",
-            "author": "NCBI (National Center for Biotechnology Information)",
-            "summary": "_Fundamental database_ for access to **millions of scientific articles** in the biomedical and health fields, including _clinical trials and systematic reviews_.",
-            "url": "https://www.ncbi.nlm.nih.gov/pmc/",
-            "type": "Scientific Database",
-            "year": 2024
+            "id": "anvisa_rdc50_2014",
+            "authorKey": "**ANVISA (National Health Surveillance Agency)**",
+            "titleKey": "__RDC No. 50/2014__",
+            "link": "https://www.in.gov.br/web/dou/-/resolucao-rdc-n-50-de-11-de-setembro-de-2014-34117205",
+            "descriptionKey": "⚖️ _Provides for the control of anorectic substances_. Fundamental standard that __prohibits or regulates__ compounds such as sibutramine, amfepramone, fenproporex, and mazindol in Brazil.",
+            "typeKey": "Regulatory Resolution",
+            "year": 2014,
+            "publisherKey": "ANVISA",
+            "itemIconName": "ShieldAlert"
           },
           {
-            "id": "scielo",
-            "titleKey": "referenciasPage.categories.scientificJournals.items.scielo.title",
-            "authorKey": "referenciasPage.categories.scientificJournals.items.scielo.author",
-            "summaryKey": "referenciasPage.categories.scientificJournals.items.scielo.summary",
-            "typeKey": "referenciasPage.categories.scientificJournals.items.scielo.type",
-            "title": "**SciELO (Scientific Electronic Library Online)**",
-            "author": "SciELO",
-            "summary": "Important _platform for scientific journals_ from **Latin America, Spain, and Portugal**, with vast production in _public health and social sciences_.",
-            "url": "https://www.scielo.org",
-            "type": "Scientific Database",
-            "year": 2024
-          },
-          {
-            "id": "lancet",
-            "titleKey": "referenciasPage.categories.scientificJournals.items.lancet.title",
-            "authorKey": "referenciasPage.categories.scientificJournals.items.lancet.author",
-            "summaryKey": "referenciasPage.categories.scientificJournals.items.lancet.summary",
-            "typeKey": "referenciasPage.categories.scientificJournals.items.lancet.type",
-            "title": "_The Lancet_",
-            "author": "Elsevier",
-            "summary": "One of the _oldest and most respected medical journals_ in the world, publishing **high-impact research** in various specialties.",
-            "url": "https://www.thelancet.com",
-            "type": "Scientific Journal",
-            "year": 2024
-          },
-          {
-            "id": "natureMedicine",
-            "titleKey": "referenciasPage.categories.scientificJournals.items.natureMedicine.title",
-            "authorKey": "referenciasPage.categories.scientificJournals.items.natureMedicine.author",
-            "summaryKey": "referenciasPage.categories.scientificJournals.items.natureMedicine.summary",
-            "typeKey": "referenciasPage.categories.scientificJournals.items.natureMedicine.type",
-            "title": "_Nature Medicine_",
-            "author": "Nature Portfolio",
-            "summary": "Publishes _innovative research_ with **translational applications** in medicine, ranging from _drug discovery_ to __new therapies__.",
-            "url": "https://www.nature.com/nm/",
-            "type": "Scientific Journal",
-            "year": 2024
-          },
-          {
-            "id": "nejm",
-            "titleKey": "referenciasPage.categories.scientificJournals.items.nejm.title",
-            "authorKey": "referenciasPage.categories.scientificJournals.items.nejm.author",
-            "summaryKey": "referenciasPage.categories.scientificJournals.items.nejm.summary",
-            "typeKey": "referenciasPage.categories.scientificJournals.items.nejm.type",
-            "title": "_New England Journal of Medicine (NEJM)_",
-            "author": "Massachusetts Medical Society",
-            "summary": "Internationally _prestigious medical journal_, known for publishing **randomized clinical trials** and _important reviews_.",
-            "url": "https://www.nejm.org",
-            "type": "Scientific Journal",
-            "year": 2024
+            "id": "amb_posicionamento_obesidade",
+            "authorKey": "**AMB (Brazilian Medical Association)**",
+            "titleKey": "_Position on Pharmacological Treatment of Obesity (Most Recent)_",
+            "link": "https://amb.org.br/",
+            "descriptionKey": "🏛️ AMB's opinion on the __ethical and evidence-based use__ of obesity medications. _Important for medical practice_.",
+            "typeKey": "Institutional Opinion",
+            "year": "Consult website",
+            "publisherKey": "AMB",
+            "itemIconName": "Building"
           }
         ]
       },
-      "mediaAndInformation": {
-        "id": "mediaAndInformation",
-        "iconName": "Tv",
-        "title": "📰 Media and Reliable Information",
-        "description": "_Journalistic outlets and entities_ that cover **health, science, and society** topics with _depth, ethics, and clarity_.",
+      {
+        "id": "sociocultural",
+        "iconName": "Landmark",
+        "accentColorClass": "text-purple-600 dark:text-purple-400",
+        "descriptionKey": "referenciasPage.categoryDescriptions.sociocultural",
         "items": [
           {
-            "id": "nexo",
-            "titleKey": "referenciasPage.categories.mediaAndInformation.items.nexo.title",
-            "authorKey": "referenciasPage.categories.mediaAndInformation.items.nexo.author",
-            "summaryKey": "referenciasPage.categories.mediaAndInformation.items.nexo.summary",
-            "typeKey": "referenciasPage.categories.mediaAndInformation.items.nexo.type",
-            "title": "**Nexo Jornal**",
-            "author": "Nexo Jornal",
-            "summary": "Brazilian digital newspaper known for its _explanatory and contextualized content_ on **public policies, science, and culture**.",
-            "url": "https://www.nexojornal.com.br",
-            "type": "Journalism",
-            "year": 2024
+            "id": "naomi_wolf_mito_beleza",
+            "authorKey": "**Naomi Wolf**",
+            "titleKey": "📚 _The Beauty Myth: How Images of Beauty Are Used Against Women_",
+            "link": "https://en.wikipedia.org/wiki/The_Beauty_Myth",
+            "descriptionKey": "<blockquote>\"The more legal and material hindrances women have broken through, the more strictly and heavily and cruelly images of female beauty have come to weigh upon us.\"</blockquote> __Seminal work__ on the _relationship between beauty, power, and social control_.",
+            "typeKey": "Book (Critical Essay)",
+            "year": "1990 (Original)",
+            "publisherKey": "Various publishers",
+            "itemIconName": "BookOpenCheck"
           },
           {
-            "id": "agenciapublica",
-            "titleKey": "referenciasPage.categories.mediaAndInformation.items.agenciapublica.title",
-            "authorKey": "referenciasPage.categories.mediaAndInformation.items.agenciapublica.author",
-            "summaryKey": "referenciasPage.categories.mediaAndInformation.items.agenciapublica.summary",
-            "typeKey": "referenciasPage.categories.mediaAndInformation.items.agenciapublica.type",
-            "title": "**Agência Pública**",
-            "author": "Agência Pública",
-            "summary": "Independent _investigative journalism agency_ in Brazil, focusing on **human rights, health, and social policies**.",
-            "url": "https://apublica.org",
-            "type": "Investigative Journalism",
-            "year": 2024
+            "id": "susan_bordo_unbearable_weight",
+            "authorKey": "**Susan Bordo**",
+            "titleKey": "🧠 _Unbearable Weight: Feminism, Western Culture, and the Body_",
+            "link": "https://en.wikipedia.org/wiki/Unbearable_Weight",
+            "descriptionKey": "Philosophical and cultural analysis of how _female bodies are disciplined_ and shaped by medical, media, and cultural discourses in Western society. __Essential reading__.",
+            "typeKey": "Book (Philosophy/Cultural Studies)",
+            "year": "1993 (Original)",
+            "publisherKey": "University of California Press",
+            "itemIconName": "Brain"
           },
           {
-            "id": "elpais",
-            "titleKey": "referenciasPage.categories.mediaAndInformation.items.elpais.title",
-            "authorKey": "referenciasPage.categories.mediaAndInformation.items.elpais.author",
-            "summaryKey": "referenciasPage.categories.mediaAndInformation.items.elpais.summary",
-            "typeKey": "referenciasPage.categories.mediaAndInformation.items.elpais.type",
-            "title": "**El País Brasil**",
-            "author": "El País",
-            "summary": "Brazilian edition of the _renowned Spanish newspaper_, covering **current affairs, culture, and behavior**.",
-            "url": "https://brasil.elpais.com",
-            "type": "Journalism",
-            "year": 2024
-          },
-          {
-            "id": "bbcbrasil",
-            "titleKey": "referenciasPage.categories.mediaAndInformation.items.bbcbrasil.title",
-            "authorKey": "referenciasPage.categories.mediaAndInformation.items.bbcbrasil.author",
-            "summaryKey": "referenciasPage.categories.mediaAndInformation.items.bbcbrasil.summary",
-            "typeKey": "referenciasPage.categories.mediaAndInformation.items.bbcbrasil.type",
-            "title": "**BBC Brasil**",
-            "author": "BBC",
-            "summary": "Portuguese service of the _British Broadcasting Corporation_, offering **international and Brazilian news and reports** with a _focus on analysis and context_.",
-            "url": "https://www.bbc.com/portuguese",
-            "type": "Journalism",
-            "year": 2024
-          },
-          {
-            "id": "sbem",
-            "titleKey": "referenciasPage.categories.mediaAndInformation.items.sbem.title",
-            "authorKey": "referenciasPage.categories.mediaAndInformation.items.sbem.author",
-            "summaryKey": "referenciasPage.categories.mediaAndInformation.items.sbem.summary",
-            "typeKey": "referenciasPage.categories.mediaAndInformation.items.sbem.type",
-            "title": "**SBEM (Brazilian Society of Endocrinology and Metabology)**",
-            "author": "SBEM",
-            "summary": "Medical entity that brings together _endocrinology specialists_. Publishes **statements, guidelines**, and _educational materials_ on _obesity, diabetes, and hormonal disorders_.",
-            "url": "https://www.endocrino.org.br",
-            "type": "Medical Society",
-            "year": 2024
+            "id": "doc_emagreca_se_for_capaz",
+            "authorKey": "**Globoplay (Example)**",
+            "titleKey": "🎥 _\"Lose Weight If You Can\"_ (Example Documentary)",
+            "link": "https://globoplay.globo.com/",
+            "descriptionKey": "Documentary (fictitious example) exploring the __billion-dollar aesthetics market__ and the risks of procedures and weight-loss drugs. _Seek real documentaries on the subject._",
+            "typeKey": "Documentary (Example)",
+            "year": 2023,
+            "publisherKey": "Globoplay (Example)",
+            "itemIconName": "Film"
           }
         ]
       },
-      "legalDocuments": {
-        "id": "legalDocuments",
-        "iconName": "FileText",
-        "title": "⚖️ Legal Documents and Opinions",
-        "description": "_Laws, resolutions, and official positions_ from **regulatory bodies and medical entities** on the prescription, sale, and advertising of weight-loss drugs.",
+      {
+        "id": "media",
+        "iconName": "Newspaper",
+        "accentColorClass": "text-gray-600 dark:text-gray-400",
+        "descriptionKey": "referenciasPage.categoryDescriptions.media",
         "items": [
           {
-            "id": "rdc50_2014",
-            "titleKey": "referenciasPage.categories.legalDocuments.items.rdc50_2014.title",
-            "authorKey": "referenciasPage.categories.legalDocuments.items.rdc50_2014.author",
-            "summaryKey": "referenciasPage.categories.legalDocuments.items.rdc50_2014.summary",
-            "typeKey": "referenciasPage.categories.legalDocuments.items.rdc50_2014.type",
-            "title": "__Resolution RDC No. 50/2014 (ANVISA)__",
-            "author": "ANVISA",
-            "summary": "Provides for the _control of the substance Sibutramine_, its __addendums and updates__. Defines rules for prescription, recipe retention, and dispensing.",
-            "url": "https://bvsms.saude.gov.br/bvs/saudelegis/anvisa/2014/rdc0050_21_10_2014.html",
-            "type": "Resolution",
-            "year": 2014
-          },
-          {
-            "id": "codigoEticaMedica",
-            "titleKey": "referenciasPage.categories.legalDocuments.items.codigoEticaMedica.title",
-            "authorKey": "referenciasPage.categories.legalDocuments.items.codigoEticaMedica.author",
-            "summaryKey": "referenciasPage.categories.legalDocuments.items.codigoEticaMedica.summary",
-            "typeKey": "referenciasPage.categories.legalDocuments.items.codigoEticaMedica.type",
-            "title": "**Code of Medical Ethics (CFM)**",
-            "author": "Federal Council of Medicine (CFM)",
-            "summary": "_Fundamental document_ that guides the **conduct of doctors in Brazil**. Contains principles on the _doctor-patient relationship, advertising, and prescription_.",
-            "url": "https://portal.cfm.org.br/images/PDF/cem2019.pdf",
-            "type": "Code of Ethics",
-            "year": 2019
-          }
-        ]
-      },
-      "socialAndCulturalStudies": {
-        "id": "socialAndCulturalStudies",
-        "iconName": "Users",
-        "title": "🌍 Socio-Cultural and Critical Studies",
-        "description": "_Books, articles, and documentaries_ that critically analyze the **relationship between body, media, aesthetic standards**, and _medicalization in contemporary society_.",
-        "items": [
-          {
-            "id": "mitoBeleza",
-            "titleKey": "referenciasPage.categories.socialAndCulturalStudies.items.mitoBeleza.title",
-            "authorKey": "referenciasPage.categories.socialAndCulturalStudies.items.mitoBeleza.author",
-            "summaryKey": "referenciasPage.categories.socialAndCulturalStudies.items.mitoBeleza.summary",
-            "typeKey": "referenciasPage.categories.socialAndCulturalStudies.items.mitoBeleza.type",
-            "title": "_The Beauty Myth_ 📚",
-            "author": "Naomi Wolf",
-            "summary": "Seminal work discussing how **female beauty ideals** are _social constructs_ used as a __mechanism of social and economic control__.",
-            "url": "https://en.wikipedia.org/wiki/The_Beauty_Myth",
-            "type": "Book (Reference)",
-            "year": 1990
-          },
-          {
-            "id": "susanBordo",
-            "titleKey": "referenciasPage.categories.socialAndCulturalStudies.items.susanBordo.title",
-            "authorKey": "referenciasPage.categories.socialAndCulturalStudies.items.susanBordo.author",
-            "summaryKey": "referenciasPage.categories.socialAndCulturalStudies.items.susanBordo.summary",
-            "typeKey": "referenciasPage.categories.socialAndCulturalStudies.items.susanBordo.type",
-            "title": "**Susan Bordo's Texts on Body and Culture** 📚",
-            "author": "Susan Bordo",
-            "summary": "Philosopher and cultural theorist who explores the _relationship between the body, consumer culture, and discourses of power_, especially concerning the **female body and eating disorders**.",
-            "url": "https://en.wikipedia.org/wiki/Susan_Bordo",
-            "type": "Author (Reference)",
-            "year": 2024
+            "id": "nexo_reportagem_exemplo",
+            "authorKey": "**Nexo Jornal**",
+            "titleKey": "🗞️ _\"The empire of weight-loss clinics and the risks of 'miracle methods'\"_ (Example)",
+            "link": "https://www.nexojornal.com.br/",
+            "descriptionKey": "Investigative report (fictitious example) on the __proliferation of aesthetic clinics__ and the _sale of unproven treatments_. Important for media literacy.",
+            "typeKey": "Journalistic Report (Example)",
+            "year": 2024,
+            "publisherKey": "Nexo Jornal (Example)",
+            "itemIconName": "FileText"
           }
         ]
       }
+    ],
+    "categoryDescriptions": {
+      "scientific": "Main studies, reports from health organizations, and clinical guidelines.",
+      "legal": "Norms, resolutions, and positions of regulatory bodies and medical associations.",
+      "sociocultural": "Works and authors who critically analyze the relationship between body, culture, and society.",
+      "media": "Reports, documentaries, and media analyses on the topic."
     },
-    "nota": {
-      "title": "📝 Note on Sources",
-      "paragraph": "_We prioritize official, academic, and media sources with recognized credibility._ The list above __is not exhaustive__ but represents the **main types of references** used in constructing the site's content. _We encourage seeking more in-depth knowledge directly from the cited sources._"
-    }
+    "interactiveFeatures": {
+      "viewSummaryPlaceholder": "View summary"
+    },
+    "disclaimer": {
+      "title": "⚠️ _Important Notice_",
+      "text": "All listed sources have been verified and selected based on criteria of **reliability, timeliness, and relevance** to the Brazilian context. This page is _continuously updated_. For suggestions of new sources, __please contact us__ (contact functionality not implemented)."
+    },
+    "loading": "Loading references...",
+    "noCategories": "No reference categories found at the moment.",
+    "noReferencesInCategory": "No references found for this category at the moment."
   },
   "glossarioPage": {
     "page": {
-      "title": "📚 Critical Body Glossary",
-      "subtitle": "Unravel **key terms and concepts** about _body, health, medicalization_, and the __aesthetic standards__ discussed in our contemporary society."
+      "title": "📚 **Critical Body** _Glossary_",
+      "subtitle": "Uncover __key terms and concepts__ about body, health, medicalization, and aesthetic standards."
     },
     "alert": {
-      "title": "💡 Essential Terms",
-      "description": "This glossary presents a _curated selection_ of **important terms** for a critical understanding of the topics covered on the site. _Each concept here is a starting point for deeper reflections._"
+      "title": "💡 _Note on the Glossary_",
+      "description": "This glossary presents a **curated selection of essential terms** for a critical understanding of the topics covered on the site. _It is constantly being updated and expanded._"
     },
     "termSectionTitle": "Fundamental Terms 🧐",
-    "noTerms": "_No terms found. We are working to add more content soon!_",
+    "noTerms": "No terms found at the moment. The glossary is under construction.",
     "terms": [
       {
         "id": "medicalizacao",
         "name": "**Medicalization** 🩺",
-        "definition": "Process by which _non-medical problems_ (social, behavioral, existential) are defined and treated as **medical issues**, often involving the use of __drugs or interventions__. An example is the excessive medicalization of bodies that do not fit _hegemonic aesthetic standards_, treating 'dissatisfaction' as a 'disease' to be cured with weight-loss drugs."
+        "definition": "_Medicalization_ refers to the process by which **non-medical problems** (social, behavioral, existential) come to be defined and treated as _medical issues_, often involving diagnoses and prescription of medications. An example is the increasing medicalization of overweight and body dissatisfaction, where pharmaceutical solutions are sought for issues that may have deep __social, psychological, or cultural roots__."
       },
       {
         "id": "gordofobia",
-        "name": "**Fatphobia** 혐",
-        "definition": "_Aversion, prejudice, or discrimination_ against **fat people**. It manifests in various ways, from __offensive comments and social exclusion__ to _medical negligence and difficulties in accessing basic rights_. Fatphobia is _intrinsically linked_ to the valuation of a **thin body standard** as the only acceptable or healthy one."
+        "name": "**Fatphobia** 🚫",
+        "definition": "It is the **prejudice, discrimination, and stigma** directed at _fat people_. It manifests in various spheres (social, professional, medical) and has __profound negative impacts__ on mental and physical health, hindering access to adequate healthcare and reinforcing _unrealistic aesthetic standards_. Fatphobia __is not concern for health__, but a form of oppression."
       },
       {
         "id": "culturaDieta",
-        "name": "**Diet Culture** 🥗",
-        "definition": "Set of _social beliefs and practices_ that value **weight loss and thinness** above _overall health and well-being_. It promotes the idea that __certain foods are 'good' and others 'bad'__, encourages _constant food restriction_, and associates a person's worth with their __weight and body shape__."
+        "name": "**Diet Culture** 🍽️",
+        "definition": "_Diet culture_ is a belief system that **values weight, shape, and body size above health and well-being**. It equates thinness with health and moral virtue, promotes __food restriction as normal__, and demonizes certain foods. This environment _contributes to body dissatisfaction_, eating disorders, and the relentless pursuit of 'miracle' weight-loss solutions."
       },
       {
-        "id": "glp1",
+        "id": "agonistasGLP1",
         "name": "**GLP-1 Agonists** 💉",
-        "definition": "Class of medications, such as _semaglutide and liraglutide_, that mimic the action of the GLP-1 hormone (glucagon-like peptide-1). Initially developed for **type 2 diabetes**, they have shown __significant effects on weight loss__ by _reducing appetite and slowing gastric emptying_. Their use for weight loss __must be supervised by a doctor__."
+        "definition": "These are a class of medications (_such as semaglutide and liraglutide_) that mimic the action of the GLP-1 hormone, naturally produced in the intestine. **Originally developed for type 2 diabetes**, they also promote _satiety and slow gastric emptying_, leading to weight loss. Their use for weight loss has become popular, but __must be done under strict medical supervision__ due to side effects and potential risks."
       },
       {
         "id": "padraoEstetico",
-        "name": "**Aesthetic Standard** ✨",
-        "definition": "Set of _physical characteristics_ considered **ideal or desirable** in a particular _culture and historical period_. These standards are __socially constructed and variable__, often disseminated by the _media and beauty industry_, and can exert __strong pressure__ on individuals to conform."
+        "name": "**Aesthetic Standard** 🎨",
+        "definition": "An _aesthetic standard_ is a **set of physical characteristics** that a particular culture or society considers _beautiful, desirable, or ideal_ in a specific period. These standards are __socially constructed, historically variable, and often unrealistic or exclusionary__, generating pressure and dissatisfaction for those who do not fit. Media plays a crucial role in the __dissemination and reinforcement__ of these standards."
       },
       {
         "id": "imagemCorporal",
-        "name": "**Body Image** 👤",
-        "definition": "The _subjective perception_ a person has of their **own body**, including _thoughts, feelings, and behaviors_ related to physical appearance. It can be __positive, negative, or neutral__ and is influenced by _internal factors (self-esteem) and external factors (culture, media, experiences)_."
+        "name": "**Body Image** 🖼️",
+        "definition": "Refers to the **subjective perception** a person has of their own body, including _thoughts, feelings, attitudes, and behaviors_ related to physical appearance. A __positive__ body image involves acceptance and appreciation, while a _negative_ body image is associated with dissatisfaction, shame, and can be a risk factor for eating and mood disorders."
       },
       {
         "id": "dismorfiaCorporal",
-        "name": "**Body Dysmorphia** 👁️‍🗨️",
-        "definition": "Mental disorder characterized by _excessive and distressing preoccupation_ with **perceived flaws in physical appearance**, which are _minimal or non-existent_ to others. Individuals with body dysmorphia may develop __repetitive behaviors__ (such as excessive mirror checking) and have their _quality of life significantly affected_."
+        "name": "**Body Dysmorphia** 😟",
+        "definition": "_Body Dysmorphic Disorder (BDD)_ is a mental health condition characterized by **excessive and distressing preoccupation** with one or more _perceived defects in physical appearance_, which are minimal or unnoticeable to others. This preoccupation causes __significant distress__ and interferes with daily life. __It is not mere vanity__, but a disorder that requires specialized treatment."
       },
       {
         "id": "pressaoEstetica",
-        "name": "**Aesthetic Pressure** 🎯",
-        "definition": "The _social and cultural influence_ that **pressures individuals** to conform to _certain beauty standards_. This pressure can come from the __media, social networks, family, friends__, and _society in general_, leading to _body dissatisfaction_ and the pursuit of __interventions to modify appearance__."
+        "name": "**Aesthetic Pressure** 🌪️",
+        "definition": "It is the **social and cultural influence** that _imposes or suggests_ that individuals should conform to certain **beauty standards** to be accepted, valued, or successful. This pressure can come from _media, social networks, family, friends_, and the beauty market, contributing to __body dissatisfaction__ and the pursuit of body modifications, including the use of weight-loss drugs."
       },
       {
         "id": "viesDePeso",
-        "name": "**Weight Bias (Stigma)**⚖️",
-        "definition": "_Negative attitudes, beliefs, and stereotypes_ associated with a **person's weight**, especially directed at individuals with _overweight or obesity_. Weight bias can lead to __discrimination in various contexts__, such as _health, employment, and social relations_, and has __negative impacts on physical and mental health__."
+        "name": "**Weight Bias / Weight Stigma** ⚖️",
+        "definition": "_Weight bias_ (or weight stigma) refers to **negative attitudes, beliefs, and stereotypes** associated with people based on their body weight, especially fat people. This bias can lead to __discrimination in various areas__ (health, employment, education) and has _serious psychological and social impacts_. It is important to differentiate it from genuine health concerns, as weight bias is __harmful and dehumanizing__."
       },
       {
-        "id": "haes",
-        "name": "**Health At Every Size (HAES®)** ❤️‍🩹",
-        "definition": "Approach that promotes _health and well-being_ **regardless of body size**. It emphasizes __body acceptance, intuitive eating, and joyful movement__, rather than focusing on _weight loss as the primary health goal_. __It critiques weight bias__ in healthcare. _HAES® is a registered trademark._"
+        "id": "saudeEmTodosOsTamanhos",
+        "name": "**Health At Every Size (HAES®)** ❤️",
+        "definition": "_Health At Every Size® (HAES®)_ is an evidence-based approach that **challenges the focus on weight as the primary indicator of health**. It promotes _acceptance of body diversity_, respect, intuitive eating, and joyful movement, aiming for __physical and psychological well-being__ regardless of body size. HAES® _criticizes diet culture_ and weight stigma."
       }
     ]
   },
   "mitosVerdadesPage": {
     "page": {
-      "title": "🎯 Myths and Truths about Weight Loss",
-      "subtitle": "Debunking **popular beliefs** and _miraculous promises_ about __weight loss, diets, and medications__ based on _scientific evidence_ and _critical analysis_."
+      "title": "🎯 **Myths** and _Truths_",
+      "subtitle": "Debunking __popular beliefs__ about weight loss, diets, and medications based on evidence."
     },
     "alert": {
-      "title": "🤔 Question Before Believing!",
-      "description": "In this section, we analyze _some of the most common myths_ surrounding the world of weight loss. **Remember:** _critical information_ is your greatest ally in making __conscious decisions about your health__."
+      "title": "💡 _Note on this Section_",
+      "description": "This section presents a **critical analysis of common beliefs** about weight loss and body image. _The goal is to promote evidence-based information and critical thinking._"
     },
-    "itemSectionTitle": "Unveiling Common Myths 👇",
-    "itemDisclaimer": "__Important:__ This information _does not replace a medical or nutritional consultation_. Always seek a qualified professional.",
-    "noItems": "_No myths or truths found. We are working to add more content soon!_",
+    "itemSectionTitle": "Debunking Common Myths 🤔",
+    "noItems": "No myths or truths found at the moment. This section is under construction.",
+    "itemDisclaimer": "_This information is educational and __does not replace individualized medical advice__. Always consult a qualified healthcare professional._",
     "items": [
       {
         "id": "mito1",
-        "myth": "**Myth:** _Weight-loss drugs are the magic and definitive solution for weight loss._ ✨",
-        "truth": "✅ **Truth:** _Medications can be auxiliary tools_, but __they are not magic solutions nor do they replace__ a healthy lifestyle and professional monitoring.",
-        "explanation": "**Weight-loss drugs**, when indicated and prescribed correctly by a doctor, can assist in weight loss in _specific cases_, such as obesity with comorbidities. However, they __generally work best__ when combined with _changes in diet, physical activity, and, if necessary, psychological support_. The idea of a 'magic solution' __ignores the complexity of the human body__ and the _multifactorial factors_ involved in body weight."
+        "myth": "**Myth**: _Weight-loss drugs are the magic and definitive solution to lose weight._ 💊✨",
+        "truth": "**Truth**: _Medications can be useful tools in specific cases, but they __are not magic solutions nor do they replace sustainable lifestyle changes__._",
+        "explanation": "Weight-loss drugs, such as GLP-1 agonists or sibutramine, are generally indicated for _cases of obesity or overweight with significant comorbidities_, and their use should **always be supervised by a doctor**. They can assist in weight loss, but long-term maintenance of results and health depend on a comprehensive approach that includes __a balanced diet, regular physical activity, and often psychological support__. The idea of a 'magic pill' disregards the complexity of the body and health, as well as the __potential side effects and risks__ associated with any medication."
       },
       {
         "id": "mito2",
-        "myth": "**Myth:** _If a weight-loss product is 'natural' or 'plant-based,' it is completely safe and has no risks._ 🌿",
-        "truth": "✅ **Truth:** _'Natural' does not mean harmless_. Natural products can have __side effects, drug interactions__, and even be __toxic in certain doses__.",
-        "explanation": "Many people associate the term 'natural' with the absence of risks, but this is a __dangerous misconception__. Plants contain _active chemical substances_ that can have **potent effects on the body**. Products marketed as 'natural' for weight loss, especially those sold without health regulation, may contain __undeclared ingredients, adulterants, or prohibited substances__. __Always be wary of miraculous promises__ and _consult a healthcare professional_ before using any supplement or product claiming to promote weight loss."
+        "myth": "**Myth**: _If a weight-loss product is 'natural' or 'herbal,' it is completely safe and has no risks._ 🌿🤷‍♀️",
+        "truth": "**Truth**: _The claim 'natural' __does not guarantee safety or absence of side effects__. Many natural products can interact with other medications, have toxicity, or lack proven efficacy._",
+        "explanation": "There is a _false perception_ that everything 'natural' is harmless. However, plants and natural extracts contain **active chemical substances** that can cause adverse reactions, allergies, dangerous drug interactions, and even damage to organs like the liver and kidneys. __ANVISA regulates herbal medicines__, but many 'natural' products sold informally (especially online) __do not undergo quality or safety control__. It is crucial to be wary of miracle promises and seek medical advice before using any weight-loss product, even if labeled 'natural'."
       },
       {
         "id": "mito3",
-        "myth": "**Myth:** _To use a weight-loss drug, a friend's or influencer's recommendation is enough. I don't need a doctor._ 🤳",
-        "truth": "✅ **Truth:** _Self-medication is extremely dangerous_. Weight-loss drugs __require individualized medical evaluation and prescription__, considering the patient's health history.",
-        "explanation": "**Weight-loss medications** have _specific indications, contraindications, and potential serious adverse effects_. Only a **qualified doctor** can assess whether a particular drug is _appropriate and safe_ for you, considering your __health history, other medications in use, and individual needs__. Following _recommendations from laypeople_ or buying medications without a prescription can put __your health at serious risk__."
+        "myth": "**Myth**: _Just take the weight-loss pill; I don't need to change anything else in my diet or exercise routine._ 🛋️🍔",
+        "truth": "**Truth**: _Pharmacological treatment for obesity is __more effective when combined with lifestyle changes__, including diet and physical activity. Medications are adjuncts, not substitutes._",
+        "explanation": "Even the most effective weight-loss medications show better and more sustainable results when associated with an **individualized eating plan** and regular __physical activity__. Medication can help control appetite or increase energy expenditure, but _it does not correct poor eating habits or a sedentary lifestyle_. Furthermore, upon discontinuing the medication, if lifestyle changes are not consolidated, the __risk of weight regain is high__. The focus should be on a multidisciplinary approach to health."
       },
       {
         "id": "mito4",
-        "myth": "**Myth:** _Body image issues and aesthetic pressure only affect people who are overweight or obese._ 🧍‍♀️🧍",
-        "truth": "✅ **Truth:** _Body image dissatisfaction and aesthetic pressure can affect people of all sizes and weights_. These problems are more related to __psychological, social, and cultural factors__.",
-        "explanation": "The _pursuit of an often unrealistic beauty ideal imposed by the media_ is not limited to people with overweight. **Thin individuals** can also suffer from _body dysmorphia, low self-esteem, and eating disorders_ due to __pressure to fit specific standards__ (e.g., extreme thinness, muscle definition, etc.). _Mental health and self-acceptance_ are important for **all bodies**."
+        "myth": "**Myth**: _Only people who are overweight or obese worry about their body image or are affected by aesthetic pressure._ 🤔💭",
+        "truth": "**Truth**: _Concern about body image and aesthetic pressure affect people of __all sizes, weights, and genders__. Body dissatisfaction can exist regardless of weight._",
+        "explanation": "The _pressure for an 'ideal' body_ (thin, toned, young) is so widespread in our culture that it can affect anyone's self-esteem and mental health, **even those considered within a 'normal' or 'healthy' weight** by medical standards. Disorders like __body dysmorphia__ can lead individuals to a distorted perception of their appearance, causing great suffering, regardless of actual weight. The _search for validation through appearance_ is a complex and broad phenomenon."
       },
       {
         "id": "mito5",
-        "myth": "**Myth:** _Beauty filters on social media are just harmless fun and have no real impact._ 📸",
-        "truth": "✅ **Truth:** _Excessive use of filters can distort the perception of reality_, increase __negative social comparison__, and contribute to _dissatisfaction with one's own appearance_.",
-        "explanation": "Although they may seem harmless, **filters that drastically alter appearance** (perfect skin, modified facial features, thinner body) create a _digitally fabricated beauty standard_. Constant exposure to these images _can lead young people and adults_ to feel __inadequate with their real appearance__, fueling the _search for unnecessary aesthetic procedures_ or the use of __risky methods to change the body__."
+        "myth": "**Myth**: _Using weight-loss drugs is always safe if prescribed by a doctor._ 👨‍⚕️✅",
+        "truth": "**Truth**: _Although medical prescription is essential, __every medication has potential side effects and risks__. The decision must be individualized, and continuous monitoring is crucial._",
+        "explanation": "Medical supervision is fundamental to **minimize risks and monitor the response** to treatment, but it does not eliminate the possibility of _adverse effects_. The doctor evaluates the patient's profile, comorbidities, drug interactions, and potential benefits versus risks. However, __side effects can occur__, and some can be serious. It is important for the patient to be aware of this, report any unusual symptoms, and maintain _regular follow-up_ for dose adjustments or discontinuation of the medication, if necessary."
       },
       {
         "id": "mito6",
-        "myth": "**Myth:** _'Detox' diets or those promising very rapid weight loss found online are effective and safe._ 🚀",
-        "truth": "✅ **Truth:** _Extremely restrictive or 'detox' diets without scientific backing are generally unsustainable_, can cause __nutritional deficiencies__, and __negative effects on metabolism and mental health__.",
-        "explanation": "The human body has _organs like the liver and kidneys_ that are **naturally responsible for detoxification**. Trendy 'detox' diets _rarely have scientific proof_ of their benefits and can be __very restrictive in calories and essential nutrients__. Rapid weight loss achieved with them is usually _loss of water and muscle mass_, not fat in a healthy way, and is __difficult to maintain long-term__, potentially leading to the _'yo-yo effect'_."
+        "myth": "**Myth**: _Social media filters are just harmless fun and don't affect how I feel about my appearance._ 🤳😉",
+        "truth": "**Truth**: _Constant exposure to filtered and digitally altered images can __distort the perception of reality and beauty__, contributing to body dissatisfaction and the pursuit of unattainable standards._",
+        "explanation": "Although they may seem harmless, social media filters that alter facial features, skin texture, and body shape create an **idealized and unrealistic representation** of appearance. _Frequent comparison_ with these images can lead to _diminished self-esteem_, increase __concern about non-existent 'flaws'__, and normalize the idea that 'natural' appearance is not good enough. This dynamic can increase vulnerability to aesthetic pressure and the search for quick 'image improvement' solutions."
+      },
+      {
+        "id": "mito7",
+        "myth": "**Myth**: _Detox diets and quick 'cleanses' sold online are effective and safe for losing weight and 'detoxifying' the body._ 🥤✨",
+        "truth": "**Truth**: _Most 'detox' diets __lack scientific evidence__, can be nutritionally unbalanced, and dangerous. The human body already has __efficient detoxification systems__ (liver, kidneys)._",
+        "explanation": "The concept of 'detoxification' through juices, teas, or restrictive diets is largely a **marketing myth**. Our body has complex physiological mechanisms to _eliminate toxins_. Very restrictive diets can lead to __loss of muscle mass, nutritional deficiencies, dehydration__, and a cycle of 'yo-yo effect'. Many promises of rapid weight loss with these products are _unsustainable and can be harmful to health_. Healthy and lasting weight loss involves nutritional re-education and consistent habits, __not quick and restrictive solutions__."
       }
     ]
   },
   "corpoHistoriaCulturaPage": {
     "page": {
-      "title": "🏛️ The Body in History and Culture",
-      "subtitle": "Explore how _beauty standards_ and **body perception** have changed __over time__ and across different **cultures**, revealing the _constructed nature_ of aesthetic ideals."
+      "title": "🏛️ **Body** in _History and Culture_",
+      "subtitle": "Explore how __beauty standards__ and **body perception** have changed _over time_ and across different **cultures**, revealing the _constructed nature_ of aesthetic ideals."
     },
     "alert": {
-      "title": "⏳ A Journey Through Time",
-      "description": "_Beauty is a fluid concept_, shaped by the **social, economic, and cultural values** of each era. This section offers a _brief overview_ of how different societies have __perceived and valued the human body__ throughout history."
+      "title": "💡 _A Journey Through Time_",
+      "description": "This section offers an **overview of how different eras and cultures** have viewed the body and beauty. _It is an initial curation and will be expanded with more examples and in-depth analyses._"
     },
-    "pointSectionTitle": "Historical and Cultural Landmarks 🗺️",
-    "itemDisclaimer": "__Note:__ This is a _simplified representation_ for educational purposes. Each historical period is _complex and multifaceted_.",
-    "noItems": "_No historical or cultural landmarks found. We are working to add more content soon!_",
+    "pointSectionTitle": "🕰️ Historical and Cultural Milestones",
+    "noItems": "No historical or cultural milestones found at the moment. This section is under construction.",
+    "itemDisclaimer": "_This is a simplified interpretation for educational purposes. __The complexity of each historical period is vast and deserves in-depth study.___",
+    "points": [
+      {
+        "id": "greciaAntiga",
+        "lucideIconName": "Scale",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.greciaAntiga.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.greciaAntiga.description"
+      },
+      {
+        "id": "idadeMedia",
+        "lucideIconName": "Shield",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.idadeMedia.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.idadeMedia.description"
+      },
+      {
+        "id": "renascimento",
+        "lucideIconName": "Palette",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.renascimento.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.renascimento.description"
+      },
+      {
+        "id": "seculoXIXVitoriano",
+        "lucideIconName": "Scroll",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.seculoXIXVitoriano.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.seculoXIXVitoriano.description"
+      },
+      {
+        "id": "anos1920Melindrosas",
+        "lucideIconName": "Gem",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.anos1920Melindrosas.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.anos1920Melindrosas.description"
+      },
+      {
+        "id": "anos1950PinUps",
+        "lucideIconName": "Film",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.anos1950PinUps.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.anos1950PinUps.description"
+      },
+      {
+        "id": "anos1960Twiggy",
+        "lucideIconName": "Flower2",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.anos1960Twiggy.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.anos1960Twiggy.description"
+      },
+      {
+        "id": "anos1980Fitness",
+        "lucideIconName": "Dumbbell",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.anos1980Fitness.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.anos1980Fitness.description"
+      },
+      {
+        "id": "anos1990HeroinChic",
+        "lucideIconName": "ImageIcon",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.anos1990HeroinChic.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.anos1990HeroinChic.description"
+      },
+      {
+        "id": "seculoXXIRedesSociais",
+        "lucideIconName": "Smartphone",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.seculoXXIRedesSociais.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.seculoXXIRedesSociais.description"
+      },
+      {
+        "id": "futuroDiversidade",
+        "lucideIconName": "Brain",
+        "titleKey": "corpoHistoriaCulturaPage.pointsData.futuroDiversidade.title",
+        "descriptionKey": "corpoHistoriaCulturaPage.pointsData.futuroDiversidade.description"
+      }
+    ],
     "pointsData": {
       "greciaAntiga": {
-        "title": "**Ancient Greece**: _The Beauty of Proportion and Harmony_ 💪",
-        "description": "In **Ancient Greece**, the ideal of beauty, especially male, was linked to _proportion, symmetry, and physical strength_, as seen in **sculptures of athletes and gods**. The _harmony between body and mind_ (kalokagathia) was valued. Female bodies were often represented with _more curvaceous and softer forms_."
+        "title": "**Ancient Greece** (c. 800 BC - 146 BC): _The Beauty of Proportion and Harmony_ 💪",
+        "description": "In **Ancient Greece**, the ideal of beauty, especially male, was centered on _proportion, symmetry, and muscular harmony_, as seen in sculptures of gods and athletes. The body was seen as a reflection of _order and reason_. __Athletic nudity was celebrated__, and the pursuit of the 'perfect' body was linked to virtue and the integral development of the citizen."
       },
       "idadeMedia": {
-        "title": "**European Middle Ages**: _The Body and Spirituality_ 🙏",
-        "description": "During the **Middle Ages in Europe**, the _emphasis was on spirituality_ and the __denial of carnal pleasures__. The body was seen as a _source of sin_. For women, **paleness and delicacy** were valued, and _curvaceous forms_ could be associated with fertility, but the __ostentation of physical beauty was discouraged__."
+        "title": "**Middle Ages** (c. 5th - 15th cent.): _The Body as a Source of Sin_ ✝️",
+        "description": "With the rise of Christianity, the **perception of the body changed dramatically**. The body came to be seen as a _source of temptation and sin_, something to be __mortified and hidden__. The emphasis was on the _salvation of the soul_, and idealized physical beauty was often associated with spiritual purity and modesty, like the Virgin Mary. __Nudity was taboo__."
       },
       "renascimento": {
-        "title": "**Renaissance**: _The Celebration of Forms and Humanism_ 🎨",
-        "description": "The **Renaissance** brought a _rediscovery of classical ideals_. **Art celebrated the human body** in its _fullness and naturalness_. Female bodies with __generous curves, fair skin, and long, wavy hair__ were frequently depicted, symbolizing _fertility, health, and prosperity_."
+        "title": "**Renaissance** (c. 14th - 16th cent.): _Rediscovery and Celebration of Curves_ 🎨",
+        "description": "The Renaissance marked a **rediscovery of classical Greco-Roman ideals**. Artists like Botticelli and Titian _celebrated fuller, curvier bodies_, especially female, seen as symbols of __fertility, health, and prosperity__. _Physical beauty was valued again_, and human anatomy was studied with scientific and artistic fervor."
       },
-      "seculo19Vitoriano": {
-        "title": "**19th Century (Victorian Era)**: _The Corset and Repression_  corset",
-        "description": "In the **Victorian Era**, the __corset was a central piece__ of female attire, shaping the body to create an _extremely thin waist and a prominent bust_. This reflected **ideals of fragility, domesticity**, and __rigid morality__. _Paleness_ continued to be a sign of status."
+      "seculoXIXVitoriano": {
+        "title": "**19th Century (Victorian Era)**: _The Corset and Repression_ ⏳",
+        "description": "The Victorian Era was marked by **rigid morality and the repression of bodily desires**. The _corset_ became a central piece of women's attire, shaping the body into an __extremely thin-waisted 'hourglass' silhouette__, often with __damage to health__. Paleness was valued as a sign of delicacy and status, and the body was _highly covered and controlled_."
       },
-      "anos1920": {
-        "title": "**1920s (Flappers)**: _The Androgynous Silhouette and Liberation_ 💃",
-        "description": "The **Roaring Twenties** brought a _break from previous standards_. **Flappers** adopted a _more androgynous silhouette_, with __short hair, flattened chests, and straight dresses__ that did not cinch the waist. This symbolized __new female freedom__ and the _rejection of Victorian norms_."
+      "anos1920Melindrosas": {
+        "title": "**1920s (Flappers)**: _Liberation and Androgynous Silhouette_ 💃",
+        "description": "The 'Roaring Twenties' brought a **revolution in customs and fashion**. _Flappers_ adopted a more __androgynous and liberated style__: short hair, straight dresses that didn't cinch the waist, and a _slimmer, more youthful appearance_. There was a __rejection of pronounced curves__ and the corsetry of the previous era, valuing freedom of movement."
       },
-      "anos1950": {
-        "title": "**1950s (Post-War)**: _Voluptuous Curves and Hollywood Glamour_ 🎬",
-        "description": "After World War II, the **1950s** saw the return of the appreciation for _female curves_, with **slim waists and full hips and busts**, personified by _Hollywood icons like Marilyn Monroe_. The image was of __femininity, glamour, and prosperity__."
+      "anos1950PinUps": {
+        "title": "**1950s (Post-War and Pin-ups)**: _Voluptuous Curves and Glamour_ 🎬",
+        "description": "After World War II, there was a **return to valuing curvier, more 'feminine' forms**. Icons like _Marilyn Monroe and pin-ups_ popularized the silhouette of __full breasts, a slim waist, and wide hips__. Beauty was associated with _Hollywood glamour_ and an image of __health and optimism__ in the post-war era."
       },
-      "anos1990": {
-        "title": "**1990s**: _'Heroin Chic' and Extreme Thinness_ ⚖️",
-        "description": "The **1990s** were marked by the _ideal of extreme thinness_, known as **'heroin chic'**. Models with a _pale appearance, dark circles under their eyes, and very thin bodies_ dominated runways and advertising campaigns, generating __much controversy and concerns__ about health and _eating disorders_."
+      "anos1960Twiggy": {
+        "title": "**1960s (Swinging London and Twiggy)**: _Extreme Thinness_ 🇬🇧",
+        "description": "The 1960s brought a **radical change with the rise of model Twiggy**. The ideal of beauty became _extremely thin, almost childlike and androgynous_, with thin legs and no curves. This standard, known as the 'mod look', __profoundly influenced fashion and body perception__, establishing a __new paradigm of thinness__ as synonymous with modernity and youth."
       },
-      "seculo21": {
-        "title": "**21st Century**: _Diversity, Body Positivity, and Social Media Pressure_ 📱",
-        "description": "The **21st century** is _complex and contradictory_. There is a growing movement for __body diversity and body positivity__, but at the same time, **social media intensifies aesthetic pressure** with _filters, edits, and influencer culture_, promoting __often unattainable standards__ and fueling the search for _interventions and medications_."
+      "anos1980Fitness": {
+        "title": "**1980s (Fitness Culture)**: _Athletic and Defined Bodies_ 🏋️‍♀️",
+        "description": "The 1980s saw the **explosion of fitness culture**. _Aerobics, gyms, and the valorization of strong, toned, and tanned bodies_ became the norm. Icons like Jane Fonda popularized the image of the __athletic and healthy woman__. While promoting physical activity, it also __intensified the pressure for a 'perfect' and sculpted body__."
+      },
+      "anos1990HeroinChic": {
+        "title": "**1990s (Heroin Chic)**: _Paleness and Controversial Thinness_ 🚬",
+        "description": "The 1990s were marked by the controversial 'heroin chic' standard. Characterized by **extreme thinness, paleness, dark circles, and a 'disheveled' appearance**, this ideal was __widely criticized for allegedly glamorizing drug use and eating disorders__. _Kate Moss_ was one of the icons of this period. __It represented a dark counterpoint__ to the fitness exuberance of the 80s."
+      },
+      "seculoXXIRedesSociais": {
+        "title": "**21st Century (Digital Age and Social Media)**: _The Edited Body and Algorithmic Pressure_ 📱✨",
+        "description": "The digital age and the rise of **social media (Instagram, TikTok)** brought a new dimension to aesthetic pressure. _Filters, image editing, and algorithms_ promote __often unattainable and homogenized beauty standards__. _Social comparison is constant_, and the pursuit of digital 'perfection' __profoundly impacts self-esteem and body image__, especially among young people."
+      },
+      "futuroDiversidade": {
+        "title": "**Contemporary Times and Future**: _Search for Diversity and Acceptance?_ 💖🌍",
+        "description": "Currently, there is a **growing movement questioning traditional aesthetic standards** and promoting _body diversity, inclusion, and self-acceptance_. Movements like 'body positivity' and the valorization of __Health At Every Size (HAES®)__ are gaining strength. However, the __media and commercial pressure for an 'ideal' body is still very present__, creating a _constant tension_ between imposed beauty ideals and the search for a healthier, more authentic relationship with the body."
       }
     },
-    "points": [
-      {"id": "greciaAntiga", "lucideIconName": "Scale"},
-      {"id": "idadeMedia", "lucideIconName": "Castle"},
-      {"id": "renascimento", "lucideIconName": "Paintbrush"},
-      {"id": "seculo19Vitoriano", "lucideIconName": "Gem" },
-      {"id": "anos1920", "lucideIconName": "Film"},
-      {"id": "anos1950", "lucideIconName": "Tv"},
-      {"id": "anos1990", "lucideIconName": "Users"},
-      {"id": "seculo21", "lucideIconName": "Smartphone"}
-    ]
+    "error": {
+        "invalidPointTitle": "Invalid Point Title",
+        "invalidPointDescription": "Invalid Point Description"
+    }
   },
   "politicaDeUsoPage": {
     "page": {
-      "title": "📜 Terms of Use",
-      "subtitle": "Understand the _terms and conditions_ for using the content and features of the **Body in Dispute** website."
+      "title": "📜 **Terms** of _Site Use_",
+      "subtitle": "Please read the __terms and conditions__ for using the _Body in Dispute_ platform carefully."
     },
     "alert": {
-      "title": "📄 Read Carefully",
-      "description": "By browsing and using this site, you _agree to the terms_ described in this policy. Our goal is to ensure an **informative, respectful, and safe** environment for all users."
+      "title": "💡 _Important Information_",
+      "description": "By browsing this site, you **agree to the terms described here**. This document may be _updated periodically_."
     },
     "sections": {
       "acceptance": {
         "title": "1. Acceptance of Terms",
-        "content": "By accessing the **Body in Dispute** website, you declare that you _have read, understood, and fully accepted_ the terms of this Terms of Use and our Privacy Policy. If you __do not agree__ with any part of these terms, _you should not use the site_."
+        "content": "By accessing and using the **Body in Dispute** website, you _fully agree_ to this Terms of Use and our Privacy Policy (if applicable). If you __do not agree__ with any part of these terms, __you should not use the site__."
       },
       "contentUse": {
         "title": "2. Use of Content",
-        "content": "All content published on **Body in Dispute**, including _texts, images, graphics, and other materials_, is intended for **informative and educational purposes**. It __does not replace professional medical advice, diagnosis, or treatment__. The use of information is the _sole responsibility of the user_. Partial reproduction of content for non-commercial purposes is permitted, __provided the source is cited__ (Body in Dispute) and _the link to the original content is maintained_, where applicable."
+        "content": "All content published on this site, including texts, images, graphics, and logos, is the property of **Body in Dispute** or third parties who have authorized its use, and is protected by copyright laws. The content is made available for _informational and educational purposes_. __Any reproduction, distribution, or modification of the content without prior authorization is strictly prohibited.__ Citations are permitted provided that the source (_Body in Dispute_) is clearly indicated."
       },
       "liability": {
-        "title": "3. Disclaimer of Liability",
-        "content": "**Body in Dispute** strives to provide _accurate and up-to-date information_, however, __it does not guarantee the absence of errors or omissions__. We are not responsible for _any direct or indirect damages_ resulting from the use or inability to use the information contained on the site. The _decision to follow any recommendation_ or use any information is the __sole responsibility of the user__."
+        "title": "3. Medical Disclaimer",
+        "content": "The information contained on the **Body in Dispute** website is for _purely informational and educational purposes_ and __DOES NOT, under any circumstances, replace professional medical advice, diagnosis, or treatment__. Never disregard professional medical advice or delay seeking it because of something you have read on this site. __Self-medication is dangerous__. Always consult a doctor or other qualified health professional to address any questions you may have about a medical condition or treatment."
       },
       "externalLinks": {
         "title": "4. External Links",
-        "content": "The site may contain _links to third-party websites_. These links are provided for __convenience and additional information__. **Body in Dispute** _has no control over the content_ of these external sites and __is not responsible for their policies, practices, or content__."
+        "content": "The site may contain links to third-party websites. These links are provided _solely for your convenience and information_. **Body in Dispute** __is not responsible for the content, accuracy, or privacy policies__ of third-party sites. The inclusion of a link __does not imply endorsement__ of the linked site."
       },
       "modifications": {
         "title": "5. Policy Modifications",
-        "content": "We reserve the _right to modify_ this Terms of Use at **any time**, without prior notice. Changes will take effect _immediately upon their publication_ on the site. We recommend that you __review this policy periodically__."
+        "content": "**Body in Dispute** reserves the right to _modify this Terms of Use_ at any time, without prior notice. Changes will take effect immediately upon their publication on the site. __It is your responsibility to periodically review this policy__ to be aware of any updates."
       },
       "contact": {
         "title": "6. Contact",
-        "content": "For _questions, suggestions, or issues_ related to this Terms of Use, please contact us through the __channels provided in the contact section__ of the site. (Note: _institutional contact functionality not currently implemented_)."
+        "content": "If you have any questions about this Terms of Use, please contact us through the channels provided on the site (contact section, if any). _Currently, there is no direct contact channel implemented in this prototype version._"
       }
-    }
-  },
-  "impactosSociaisPage": {
-    "page": {
-      "title": "🌍 Social and Psychological Impacts",
-      "subtitle": "Explore the _profound consequences_ of the **cult of the ideal body** and **aesthetic pressure** on _mental health, self-esteem, and social interactions_, focusing on recent data and studies."
-    },
-    "alert": {
-      "title": "🧠 Mental Health in Focus",
-      "description": "This section addresses _potentially sensitive topics_ such as **eating disorders, body dysmorphia, and anxiety**. If you feel uncomfortable, _seek support_. The goal is to __inform and promote empathy__."
-    },
-    "topics": {
-      "autoestima": {
-        "title": "📉 Low Self-Esteem and Negative Body Image",
-        "content": "The _constant exposure to often unrealistic and retouched beauty standards_, especially on **social media**, can undermine _self-esteem_ and lead to a **negative body image**. This affects _people of all ages and genders_, generating __chronic dissatisfaction and harmful social comparison__."
-      },
-      "transtornosAlimentares": {
-        "title": "🍽️ Relationship with Eating Disorders",
-        "content": "_Studies indicate_ a correlation between **aesthetic pressure and the development or worsening of eating disorders** such as _anorexia nervosa, bulimia nervosa, and binge eating disorder_. The __incessant pursuit of thinness__ or a 'perfect' body can trigger _dysfunctional and dangerous eating behaviors_."
-      },
-      "ansiedadeDepressao": {
-        "title": "😟 Anxiety, Depression, and Social Isolation",
-        "content": "_Excessive concern with appearance_ and fear of __social judgment__ can lead to **social anxiety, depression, and isolation**. The _difficulty in achieving imposed standards_ can generate feelings of __failure, inadequacy, and hopelessness__."
-      },
-      "medicalizacaoVida": {
-        "title": "💊 Medicalization of Life and Search for Quick Fixes",
-        "content": "_Body dissatisfaction_ driven by media and society often leads to the **medicalization of normal bodies and feelings**. The search for __'quick fixes'__, such as _weight-loss drugs without precise medical indication_ or __invasive aesthetic procedures__, becomes common, __ignoring the risks and the need for a holistic approach to health__."
-      }
-    },
-    "callToAction": {
-      "title": "📊 Dive Deeper into the Data (Example)",
-      "description": "_Interactive charts or summaries of key studies could be presented here_. For example, data on the increase in eating disorder diagnoses in adolescents over the past 5 years, or statistics on the weight-loss drug market. __[View source 📎]__ __[Explore this data further ➡️]__",
-      "placeholder": "(_Chart or study visualization would appear here_)"
-    },
-    "reflection": {
-      "title": "🌱 Cultivating a Healthier Relationship with Your Body",
-      "paragraph1": "_Recognizing the social and psychological impacts_ of aesthetic pressure is the **first step** towards building a _healthier and more compassionate relationship_ with oneself and others. This involves __questioning standards, valuing body diversity__, and seeking _sources of self-esteem_ that go beyond physical appearance.",
-      "paragraph2": "**Seeking professional help** (_psychologists, therapists, behavioral nutritionists_) is essential for those facing significant difficulties with _body image, eating disorders, or psychological distress_ related to aesthetics. __You are not alone in this journey__."
     }
   }
 }
-
-    

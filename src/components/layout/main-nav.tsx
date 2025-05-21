@@ -19,7 +19,7 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
   const rawText = tFunction(textKey, replacementsArg);
 
   if (typeof rawText === 'string') {
-    if (rawText !== textKey && !rawText.startsWith('navigation.') && !rawText.startsWith('footer.')) { // Only format if translation was found and it's not a fallback key itself
+    if (rawText !== textKey && !rawText.startsWith('navigation.') && !rawText.startsWith('footer.')) { 
       return rawText
         .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
         .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
@@ -27,6 +27,7 @@ const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements
     }
     return rawText;
   }
+  console.warn(`[MainNav] Translation for key '${textKey}' was not a string. Received:`, rawText, `Type: ${typeof rawText}. Falling back to key itself.`);
   return String(textKey);
 };
 
@@ -43,6 +44,7 @@ const navItemConfigs: NavItemConfig[] = [
   { href: "/dados-reais", labelKey: "navigation.data" },
   { href: "/mitos-e-verdades", labelKey: "navigation.myths" },
   { href: "/corpo-historia-cultura", labelKey: "navigation.historyCulture" },
+  { href: "/referencias", labelKey: "navigation.references" }, // Adicionado
 ];
 
 function ThemeToggleButtonRedesigned() {
@@ -66,7 +68,7 @@ function ThemeToggleButtonRedesigned() {
   const ariaLabel = isDarkMode ? t('themeToggleButton.switchToLight') : t('themeToggleButton.switchToDark');
   
   return (
-    <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={ariaLabel} title={ariaLabel} className="h-9 w-9">
+    <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={ariaLabel || (isDarkMode ? "Mudar para tema claro" : "Mudar para tema escuro")} title={ariaLabel || (isDarkMode ? "Mudar para tema claro" : "Mudar para tema escuro")} className="h-9 w-9">
       {isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
     </Button>
   );
@@ -115,19 +117,19 @@ export default function MainNav() {
     </DelayedLink>
   );
   
-  const siteTitleHtml = isClient && !isLoadingTranslations ? getFormattedHtml('siteTitle', t) : "Corpo em Disputa";
+  const siteTitleHtml = isClient && !isLoadingTranslations ? getFormattedHtml('siteTitle', t) : "**Corpo em Disputa**";
 
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
         
-        <DelayedLink href="/" className="flex items-center gap-2 group mr-6" onClick={() => setIsSheetOpen(false)}>
+        <DelayedLink href="/" className="mr-4 flex items-center gap-2 group" onClick={() => setIsSheetOpen(false)}>
           <UserCircle className="h-7 w-7 text-primary transition-transform group-hover:opacity-80" />
           <span className="font-bold text-xl text-foreground" dangerouslySetInnerHTML={{ __html: siteTitleHtml }} />
         </DelayedLink>
 
-        <nav className="hidden md:flex items-center space-x-4 lg:space-x-6">
+        <nav className="hidden md:flex items-center space-x-3 lg:space-x-4">
           {navItemConfigs.map((item) => (
             <NavLink key={item.href} href={item.href} labelKey={item.labelKey} />
           ))}
@@ -138,9 +140,9 @@ export default function MainNav() {
             variant="ghost" 
             size="icon" 
             onClick={toggleLanguageHandler} 
-            aria-label={isClient && !isLoadingTranslations ? (language === 'pt' ? t('navigation.changeToEnglish') : t('navigation.changeToPortuguese')) : "Change language"}
+            aria-label={isClient && !isLoadingTranslations ? (language === 'pt' ? t('navigation.changeToEnglish') : t('navigation.changeToPortuguese')) : "Mudar idioma"}
             className="h-9 w-9" 
-            title={isClient && !isLoadingTranslations ? (language === 'pt' ? t('navigation.changeToEnglish') : t('navigation.changeToPortuguese')) : "Change language"}
+            title={isClient && !isLoadingTranslations ? (language === 'pt' ? t('navigation.changeToEnglish') : t('navigation.changeToPortuguese')) : "Mudar idioma"}
           >
             <Languages className="h-5 w-5" />
           </Button>
@@ -149,7 +151,7 @@ export default function MainNav() {
             <SheetTrigger asChild className="md:hidden">
               <Button variant="ghost" size="icon">
                 <Menu className="h-6 w-6" />
-                <span className="sr-only">{isClient && !isLoadingTranslations ? t('navigation.openMenu') : "Open menu"}</span>
+                <span className="sr-only">{isClient && !isLoadingTranslations ? t('navigation.openMenu') : "Abrir menu"}</span>
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[280px] sm:w-[320px] p-0">
@@ -163,18 +165,6 @@ export default function MainNav() {
                     <NavLink key={item.href} href={item.href} labelKey={item.labelKey} />
                   ))}
                 </nav>
-                 <div className="pt-4 mt-2 border-t border-border">
-                    {/* Language toggle already present in the div above this for desktop,
-                        so the sheet version is implicitly handled by the main button logic if needed,
-                        or this separate button can be styled for mobile sheet.
-                        The main language toggle button is outside the md:hidden block, so it will be visible in mobile.
-                        If a dedicated button inside the sheet is desired:
-                    <Button variant="outline" onClick={toggleLanguageHandler} className="w-full">
-                      <Languages className="mr-2 h-5 w-5" />
-                      <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(language === 'pt' ? 'navigation.changeToEnglishSheet' : 'navigation.changeToPortugueseSheet', t) }} />
-                    </Button>
-                    */}
-                  </div>
               </div>
             </SheetContent>
           </Sheet>
@@ -183,4 +173,3 @@ export default function MainNav() {
     </header>
   );
 }
-

@@ -2,7 +2,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, FlaskConical, MonitorSmartphone, BarChart3, BookOpenCheck, CheckCircle, FileText, HandHeart, Users, MessageCircleQuestion, Scale, Library } from "lucide-react";
+import { ArrowRight, FlaskConical, MonitorSmartphone, BarChart3, BookOpenCheck, CheckCircle, FileText, HandHeart, Users, MessageCircleQuestion, Scale, Library, BookOpenText, HelpCircle, GalleryVerticalEnd } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { SectionContainer } from "@/components/shared/section-container";
@@ -24,21 +24,23 @@ interface FeatureConfig {
 
 const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any, replacementsArg?: Record<string, string>): string => {
   if (typeof textKey !== 'string' || !textKey) {
+    // console.warn(`[HomePageClientContent] getFormattedHtml called with invalid key: ${textKey}`);
     return '';
   }
   const rawText = tFunction(textKey, replacementsArg);
 
   if (typeof rawText === 'string') {
-     if (rawText !== textKey && !rawText.startsWith('navigation.') && !rawText.startsWith('footer.')) {
+     // Only apply markdown if a translation was found and it's not a fallback key itself
+     if (rawText !== textKey || !textKey.startsWith('navigation.') && !textKey.startsWith('footer.') && !textKey.startsWith('toast.')) {
       return rawText
         .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
         .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
         .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
     }
-    return rawText;
+    return rawText; // Return rawText (which is the key) if no translation found for this specific namespace
   }
-  console.warn(`[HomePageClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText, `Type: ${typeof rawText}. Falling back to key itself.`);
-  return String(textKey);
+  // console.warn(`[HomePageClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText, `Type: ${typeof rawText}. Falling back to key itself.`);
+  return String(textKey); // Fallback to the original key if rawText is not a string
 };
 
 
@@ -63,12 +65,12 @@ const featureConfigs: FeatureConfig[] = [
     icon: <BarChart3 className="w-12 h-12 mb-4 text-primary" />,
     titleKey: "homePage.features.data.title",
     descriptionKey: "homePage.features.data.description",
-    href: "/dados-reais", // Updated from /impactos-sociais
+    href: "/dados-reais",
     aiHint: "data charts statistics",
     bgColorClass: "bg-block-pink dark:bg-block-pink"
   },
   {
-    icon: <FileText className="w-12 h-12 mb-4 text-primary" />,
+    icon: <BookOpenText className="w-12 h-12 mb-4 text-primary" />,
     titleKey: "homePage.features.glossary.title",
     descriptionKey: "homePage.features.glossary.description",
     href: "/glossario",
@@ -76,7 +78,7 @@ const featureConfigs: FeatureConfig[] = [
     bgColorClass: "bg-block-blue dark:bg-block-blue"
   },
   {
-    icon: <MessageCircleQuestion className="w-12 h-12 mb-4 text-primary" />, // Changed from CheckCircle
+    icon: <HelpCircle className="w-12 h-12 mb-4 text-primary" />, 
     titleKey: "homePage.features.myths.title",
     descriptionKey: "homePage.features.myths.description",
     href: "/mitos-e-verdades",
@@ -84,26 +86,18 @@ const featureConfigs: FeatureConfig[] = [
     bgColorClass: "bg-block-pink dark:bg-block-pink"
   },
   {
-    icon: <Scale className="w-12 h-12 mb-4 text-primary" />, // Changed from BookOpenCheck
+    icon: <GalleryVerticalEnd className="w-12 h-12 mb-4 text-primary" />, 
     titleKey: "homePage.features.historyCulture.title",
     descriptionKey: "homePage.features.historyCulture.description",
     href: "/corpo-historia-cultura",
     aiHint: "historical artifacts",
     bgColorClass: "bg-block-blue dark:bg-block-blue"
-  },
-   { // Added "Fontes e Referências" card as per user prompt to make it more visible
-    icon: <Library className="w-12 h-12 mb-4 text-primary" />,
-    titleKey: "homePage.features.references.title",
-    descriptionKey: "homePage.features.references.description",
-    href: "/referencias",
-    aiHint: "books library knowledge",
-    bgColorClass: "bg-block-pink dark:bg-block-pink"
   }
 ];
 
 
 export default function HomePageClientContent() {
-  const { t, language } = useLanguage();
+  const { t, language, isLoadingTranslations } = useLanguage();
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -113,18 +107,15 @@ export default function HomePageClientContent() {
   const [currentHighlightIndex, setCurrentHighlightIndex] = useState(0);
 
   const tourSections = React.useMemo(() => {
-    const mainFeatures = featureConfigs.filter(f => f.href !== "/referencias"); // Exclude references from tour for brevity
-    return [
-      ...mainFeatures.map(feature => ({
-        titleKey: feature.titleKey,
-        icon: feature.icon,
-        descriptionKey: feature.descriptionKey
-      })),
-    ].map(feature => ({
+    return featureConfigs.map(feature => ({ // Tour all main features
+      titleKey: feature.titleKey,
+      icon: feature.icon,
+      descriptionKey: feature.descriptionKey
+    })).map(feature => ({
       ...feature,
       icon: React.isValidElement(feature.icon) ? feature.icon : <FlaskConical/>
     }));
-  }, [t, language]);
+  }, []); // Removed t and language dependency as keys are static
 
   const handleStartTour = () => {
     setCurrentHighlightIndex(0);
@@ -186,23 +177,33 @@ export default function HomePageClientContent() {
       </div>
     );
   }
+  
+  const heroTitle = getFormattedHtml('homePage.hero.title', t);
+  const heroSubtitle = getFormattedHtml('homePage.hero.subtitle', t);
+  const heroCtaButton = getFormattedHtml('homePage.hero.ctaButton', t);
+  const sectionsTitle = getFormattedHtml('homePage.sectionsTitle', t);
+  const featureButtonText = getFormattedHtml('homePage.featureButton', t);
+  const commitmentTitle = getFormattedHtml('homePage.commitment.title', t);
+  const commitmentText = getFormattedHtml('homePage.commitment.text', t);
+  const commitmentImageAlt = getFormattedHtml('homePage.commitment.imageAlt', t);
+
 
   return (
     <>
       <SectionContainer className="pt-16 pb-10 md:pt-24 md:pb-16 text-center bg-card dark:bg-background">
         <AnimatedScrollWrapper animation="translate-y-up">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl text-foreground">
-            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('homePage.hero.title', t) }} />
+            <span dangerouslySetInnerHTML={{ __html: heroTitle }} />
           </h1>
         </AnimatedScrollWrapper>
         <AnimatedScrollWrapper animation="translate-y-up" delay={0.1}>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground max-w-2xl mx-auto"
-             dangerouslySetInnerHTML={{ __html: getFormattedHtml('homePage.hero.subtitle', t) }}
+             dangerouslySetInnerHTML={{ __html: heroSubtitle }}
            />
         </AnimatedScrollWrapper>
         <AnimatedScrollWrapper animation="fade-in" delay={0.2}>
           <Button size="lg" className="mt-10 hover-scale-103" onClick={handleStartTour}>
-            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('homePage.hero.ctaButton', t) }} /> <ArrowRight className="ml-2 h-5 w-5" />
+            <span dangerouslySetInnerHTML={{ __html: heroCtaButton }} /> <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
         </AnimatedScrollWrapper>
       </SectionContainer>
@@ -210,7 +211,7 @@ export default function HomePageClientContent() {
       <SectionContainer>
         <AnimatedScrollWrapper animation="translate-y-up">
           <h2 className="text-3xl font-bold tracking-tight text-center text-foreground sm:text-4xl mb-16">
-            <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('homePage.sectionsTitle', t) }} />
+            <span dangerouslySetInnerHTML={{ __html: sectionsTitle }} />
           </h2>
         </AnimatedScrollWrapper>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -221,7 +222,7 @@ export default function HomePageClientContent() {
               delay={0.1 * index}
             >
               <Card className={cn(
-                "h-full flex flex-col hover:shadow-xl transition-shadow duration-300 group-hover-scale-102 shadow-md rounded-2xl", // Added rounded-2xl
+                "h-full flex flex-col hover:shadow-xl transition-shadow duration-300 group-hover-scale-102 shadow-md rounded-2xl", 
                 feature.bgColorClass || 'bg-card'
                 )}>
                 <CardHeader className="items-center text-center p-6">
@@ -238,7 +239,7 @@ export default function HomePageClientContent() {
                 <div className="p-6 pt-0">
                   <Button asChild variant="outline" className="w-full hover-scale-103 border-primary text-primary hover:bg-primary hover:text-primary-foreground">
                     <DelayedLink href={feature.href}>
-                      <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('homePage.featureButton', t) }} /> <ArrowRight className="ml-2 h-4 w-4" />
+                      <span dangerouslySetInnerHTML={{ __html: featureButtonText }} /> <ArrowRight className="ml-2 h-4 w-4" />
                     </DelayedLink>
                   </Button>
                 </div>
@@ -252,14 +253,14 @@ export default function HomePageClientContent() {
          <AnimatedScrollWrapper animation="fade-in">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl flex items-center justify-center">
-             <HandHeart className="w-10 h-10 mr-3 text-primary"/> <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('homePage.commitment.title', t) }} />
+             <HandHeart className="w-10 h-10 mr-3 text-primary"/> <span dangerouslySetInnerHTML={{ __html: commitmentTitle }} />
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground"
-             dangerouslySetInnerHTML={{ __html: getFormattedHtml('homePage.commitment.text', t) }}
+             dangerouslySetInnerHTML={{ __html: commitmentText }}
           />
            <Image
             src="https://i.ibb.co/1f6Zn4By/corpo-em-disputa.png"
-            alt={t('homePage.commitment.imageAlt')}
+            alt={commitmentImageAlt}
             width={400}
             height={400}
             className="mt-8 rounded-lg shadow-lg mx-auto group-hover-scale-102"
@@ -271,4 +272,3 @@ export default function HomePageClientContent() {
     </>
   );
 }
-

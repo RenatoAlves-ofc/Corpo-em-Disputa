@@ -1,7 +1,6 @@
 
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { SectionContainer } from "@/components/shared/section-container";
 import { PageHeader } from "@/components/shared/page-header";
@@ -17,8 +16,6 @@ interface MedicationDisplayData {
   nameKey: string;
   descriptionKey: string;
   topics: { titleKey: string; itemsKey: string; icon: JSX.Element }[];
-  originalImageSrc: string;
-  aiHint: string;
   bgColorClass?: string;
 }
 
@@ -26,44 +23,44 @@ const medicationsBaseDetails = [
   {
     id: "semaglutida",
     nameKey: "medicamentosPage.medications.semaglutida.name",
-    aiHint: "modern medicine vial",
-    placeholderImage: "https://placehold.co/600x400.png",
     bgColorClass: "bg-block-pink dark:bg-block-pink"
   },
   {
     id: "liraglutida",
     nameKey: "medicamentosPage.medications.liraglutida.name",
-    aiHint: "sleek injection pen",
-    placeholderImage: "https://placehold.co/600x400.png",
     bgColorClass: "bg-block-blue dark:bg-block-blue"
   },
   {
     id: "sibutramina",
     nameKey: "medicamentosPage.medications.sibutramina.name",
-    aiHint: "pharmaceutical pills bottle",
-    placeholderImage: "https://placehold.co/600x400.png",
     bgColorClass: "bg-block-pink dark:bg-block-pink"
   },
   {
     id: "anfepramona",
     nameKey: "medicamentosPage.medications.anfepramona.name",
-    aiHint: "assorted medical capsules",
-    placeholderImage: "https://placehold.co/600x400.png",
     bgColorClass: "bg-block-blue dark:bg-block-blue"
   },
 ];
 
 // Helper function to safely get and format translated string with markup
 const getFormattedHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any): string => {
+  if (typeof textKey !== 'string' || !textKey) {
+    // console.warn(`[MedicamentosClientContent] getFormattedHtml called with invalid key: ${textKey}`);
+    return '';
+  }
   const rawText = tFunction(textKey);
   if (typeof rawText === 'string') {
-    return rawText
-      .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
-      .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
-      .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
+    // Only apply markdown if a translation was found and it's not a fallback key itself
+     if (rawText !== textKey || !textKey.startsWith('navigation.') && !textKey.startsWith('footer.') && !textKey.startsWith('toast.')) {
+      return rawText
+        .replace(/__(.*?)__/g, '<u class="critical-alert-underline">$1</u>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground/90">$1</strong>')
+        .replace(/_(.*?)_/g, '<em class="concept-italic">$1</em>');
+    }
+    return rawText; 
   }
-  console.warn(`[MedicamentosClientContent] Translation for key '${textKey}' was not a string. Received:`, rawText);
-  return typeof textKey === 'string' ? textKey.replace(/<[^>]*>/g, '') : '';
+  // console.warn(`[MedicamentosClientContent] Translation for key '${textKey}' was NOT a string. Received:`, rawText, `Type: ${typeof rawText}. Fallback to key itself.`);
+  return String(textKey); 
 };
 
 const getFormattedListHtml = (textKey: string, tFunction: (key: string, replacements?: Record<string, string>) => any): string[] => {
@@ -79,7 +76,7 @@ const getFormattedListHtml = (textKey: string, tFunction: (key: string, replacem
       return '';
     });
   }
-  console.warn(`[MedicamentosClientContent] Translation for list key '${textKey}' was not an array. Received:`, rawItems);
+  // console.warn(`[MedicamentosClientContent] Translation for list key '${textKey}' was not an array. Received:`, rawItems);
   return [];
 };
 
@@ -119,8 +116,6 @@ export default function MedicamentosClientContent() {
         nameKey: medBase.nameKey,
         descriptionKey,
         topics,
-        originalImageSrc: medBase.placeholderImage,
-        aiHint: medBase.aiHint,
         bgColorClass: medBase.bgColorClass,
       };
     });
@@ -130,7 +125,7 @@ export default function MedicamentosClientContent() {
   return (
     <SectionContainer>
       <PageHeader
-        title={<><FlaskConical className="inline-block h-10 w-10 mr-3 text-primary" /> <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('medicamentosPage.page.title', t) }} /> 🧪</>}
+        title={<><FlaskConical className="inline-block h-10 w-10 mr-3 text-primary" /> <span dangerouslySetInnerHTML={{ __html: getFormattedHtml('medicamentosPage.page.title', t) }} /></>}
         subtitle={<span dangerouslySetInnerHTML={{ __html: getFormattedHtml('medicamentosPage.page.subtitle', t) }} />}
       />
 
@@ -138,20 +133,10 @@ export default function MedicamentosClientContent() {
         {medicationData.map((med, index) => (
           <AnimatedScrollWrapper key={med.id} delay={index * 0.1}>
             <Card className={cn(
-              "h-full flex flex-col overflow-hidden hover:shadow-xl transition-shadow duration-300 group-hover-scale-102 shadow-md",
+              "h-full flex flex-col overflow-hidden hover:shadow-xl transition-shadow duration-300 group-hover:scale-102 shadow-md",
               med.bgColorClass || 'bg-card'
               )}>
               <CardHeader className="p-6">
-                <div className="relative w-full h-48 mb-4 rounded-md overflow-hidden bg-muted">
-                  <Image
-                    src={med.originalImageSrc}
-                    alt={t('medicamentosPage.medicationCard.imageAlt', { medicationName: t(med.nameKey) })}
-                    fill
-                    objectFit="cover"
-                    className="group-hover-scale-102 transition-transform"
-                    data-ai-hint={med.aiHint}
-                  />
-                </div>
                 <CardTitle className="text-2xl font-bold">
                   <span dangerouslySetInnerHTML={{ __html: getFormattedHtml(med.nameKey, t) }} />
                 </CardTitle>
@@ -223,3 +208,5 @@ export default function MedicamentosClientContent() {
     </SectionContainer>
   );
 }
+
+    
